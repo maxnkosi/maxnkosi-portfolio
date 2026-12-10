@@ -1,5 +1,6 @@
 import { Band, DrawingColumns } from "@/components/Bands";
 import { Logo } from "@/components/Logo";
+import { RefractFilter } from "@/components/PauseOffscreen";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Glow } from "@/components/ShaderBand";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -45,7 +46,7 @@ export default function Home() {
           </section>
       </div>
 
-      <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }} dangerouslySetInnerHTML={{ __html: refractFilter }} />
+      <RefractFilter html={refractFilter} watch="#work" />
 
       <section id="work" className="work" aria-label="Work">
         <ul className="work-grid">

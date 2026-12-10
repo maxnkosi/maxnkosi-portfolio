@@ -16,7 +16,7 @@ html {
 }
 html,
 body {
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -132,7 +132,6 @@ button:focus-visible {
   position: relative;
   z-index: 1;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 .band {
   position: relative;
@@ -156,6 +155,7 @@ button:focus-visible {
   }
 }
 .band > canvas {
+  transform: translateZ(0); /* own compositor layer */
   position: absolute;
   inset: 0;
   width: 100%;
@@ -293,6 +293,8 @@ button:focus-visible {
   pointer-events: none;
 }
 .rail-pin {
+  will-change: transform;
+  contain: layout style;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -332,7 +334,6 @@ button:focus-visible {
   height: 100svh;
   padding-inline: var(--pad-x);
   scroll-snap-align: start;
-  scroll-snap-stop: always;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -530,7 +531,6 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   scroll-snap-align: end;
-  scroll-snap-stop: always;
 }
 .contact {
   position: relative;
