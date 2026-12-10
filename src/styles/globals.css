@@ -111,6 +111,7 @@ button:focus-visible {
   justify-content: center;
   overflow: hidden;
   scroll-snap-align: start;
+  contain: layout paint style; /* canvas 1796928966-900e */
 }
 .biglogo .logo-loop,
 .biglogo .logo {
