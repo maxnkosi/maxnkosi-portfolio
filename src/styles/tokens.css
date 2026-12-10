@@ -1,0 +1,61 @@
+/*
+ * Design tokens, taken from the design canvas (Dec 9 2026).
+ * Dark is the default theme; [data-theme="light"] on <html> switches to light.
+ */
+:root {
+  /* Colour */
+  --bg: #0d0d0e;
+  --fg: #eeeee8;
+  --dim: #a3a39c;
+  --rule: #2c2c2e;
+  --card: #161618;
+  --accent: #ff6a1a;
+  --on-image: #ffffff;
+  --on-image-dim: rgba(255, 255, 255, 0.72);
+  --drawing: #ffffff; /* line drawings in the hero and footer bands */
+
+  /* Type */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --text-body: 17px;
+  --text-small: 13px;
+  --text-meta: 14px;
+  --text-card-title: 18px;
+  --text-display: clamp(36px, 5.6vw, 76px);
+  --text-lede: clamp(17px, 1.6vw, 20px);
+  --text-bio: clamp(15px, 1.2vw, 17px);
+  --leading-body: 1.5;
+  --tracking-display: -0.035em;
+
+  /* Space */
+  --pad-x: clamp(20px, 5vw, 56px);
+  --pad-top: 28px;
+  --pad-bottom: clamp(32px, 4vw, 56px);
+  --grid-gap: clamp(16px, 2vw, 24px);
+  --section-y: clamp(72px, 11vw, 152px);
+
+  /* Shape */
+  --radius-card: 14px;
+  --radius-chip: 10px;
+  --logo-width: 88px;
+  --logo-ratio: 987 / 568;
+  --band-height: 75svh;
+  --tap: 44px;
+
+  /* Motion */
+  --ease-fast: 0.2s ease;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f3f4f4;
+  --fg: #111213;
+  --dim: #5c5f62;
+  --rule: #c3c6c8;
+  --card: #fafafa;
+  --drawing: #111213;
+
+  color-scheme: light;
+}

@@ -1,0 +1,57 @@
+import type { Metadata, Viewport } from "next";
+import "@/styles/globals.css";
+import { inter } from "@/lib/fonts";
+import { metadataBase } from "@/lib/metadata";
+import { SITE_URL, contact, homeDescription, site } from "@/content/site";
+
+export const metadata: Metadata = {
+  metadataBase,
+  title: site.title,
+  description: homeDescription,
+  icons: {
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "64x64" }],
+    apple: "/apple-touch-icon.png",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0d0d0e" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f4f4" },
+  ],
+};
+
+// Applies a saved theme before first paint, so there is no flash.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.jobTitle,
+  url: SITE_URL,
+  image: `${SITE_URL}/og.png`,
+  sameAs: contact.links.map((l) => l.href),
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" data-theme="dark" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
+      </head>
+      <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <div className="root">{children}</div>
+      </body>
+    </html>
+  );
+}

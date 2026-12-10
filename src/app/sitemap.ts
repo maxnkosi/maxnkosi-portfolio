@@ -1,0 +1,11 @@
+import type { MetadataRoute } from "next";
+import { SITE_URL, disciplines } from "@/content/site";
+
+export const dynamic = "force-static";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: `${SITE_URL}/`, changeFrequency: "monthly", priority: 1 },
+    ...disciplines.map((d) => ({ url: `${SITE_URL}/${d.slug}`, changeFrequency: "yearly" as const, priority: 0.6 })),
+  ];
+}
