@@ -3,15 +3,15 @@
 import { useEffect, useRef } from "react";
 
 /*
- * A logo that paints in stroke by stroke (design canvas 1796918027-abe8 and
- * 1796918248-f55f). The SVGs are large, so they load as cached static files
- * from public/ and are inlined on the client, because their stroke
- * animations need them inline. If one can't load, the static masked logo
- * shows instead.
+ * The animated logos from the design canvas (latest port: 1796919765-e7da).
+ * The SVGs are large and carry their own animation CSS in a <style> element,
+ * so they load as cached static files from public/ and are inlined on the
+ * client, keeping the page's own CSS small. If one can't load, the static
+ * masked logo shows instead.
  *
- * - hero: public/logo-paint.svg, plays once on load.
- * - loop: public/logo-loop.svg, loads when near the screen, loops every 9s
- *   and pauses while off screen.
+ * - hero: public/logo-paint.svg, paints in once on load.
+ * - loop: public/logo-loop.svg, a 20s cycle (10s logo, 10s photo); loads
+ *   when near the screen and pauses while off screen.
  */
 export function PaintedLogo({ variant = "hero" }: { variant?: "hero" | "loop" }) {
   const ref = useRef<HTMLDivElement>(null);
