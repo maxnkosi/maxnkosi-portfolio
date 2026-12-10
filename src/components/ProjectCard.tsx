@@ -20,7 +20,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="card-empty">[PROJECT IMAGE]</div>
       )}
       <div className="card-body">
-        <div className="card-head">
+        <div className={project.wordmark ? "card-head card-head--mark" : "card-head"}>
           {project.wordmark ? (
             <h2
               className="card-title card-title--mark"

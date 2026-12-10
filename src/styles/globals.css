@@ -16,7 +16,7 @@ html {
 }
 html,
 body {
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -102,6 +102,55 @@ button:focus-visible {
 .logo:hover {
   background-color: var(--accent);
 }
+/* Full-screen logo section between the work and the end (canvas 1796918248-f55f). */
+.biglogo {
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.biglogo .logo-loop,
+.biglogo .logo {
+  flex: none;
+  width: max(40vw, 220px);
+  aspect-ratio: 987 / 568;
+}
+.logo-loop {
+  color: var(--fg);
+  transition: color var(--ease-fast);
+}
+.logo-loop:hover {
+  color: var(--accent);
+}
+.logo-loop svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.logo-loop.is-offscreen * {
+  animation-play-state: paused !important;
+}
+/* Hero logo: painted in stroke by stroke (canvas 1796918027-abe8). */
+.logo2 {
+  display: block;
+  width: var(--logo-width);
+  aspect-ratio: var(--logo-ratio);
+  color: var(--fg);
+  transition: color var(--ease-fast);
+}
+.logo2:hover {
+  color: var(--accent);
+}
+.logo2 svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
 .toggle {
   appearance: none;
   background: none;
@@ -132,7 +181,6 @@ button:focus-visible {
   position: relative;
   z-index: 1;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 .band {
   position: relative;
@@ -156,6 +204,7 @@ button:focus-visible {
   }
 }
 .band > canvas {
+  transform: translateZ(0); /* own compositor layer */
   position: absolute;
   inset: 0;
   width: 100%;
@@ -239,6 +288,12 @@ button:focus-visible {
   padding: calc(25vh + 76px) 7% 0;
   padding-top: calc(25svh + 76px);
 }
+/* Pinned drawings sit on the bottom edge of the hero band */
+.rail .col {
+  align-items: flex-end;
+  padding: 0 7% calc(25vh + 64px);
+  padding-bottom: calc(25svh + 64px);
+}
 .cols--labels {
   pointer-events: none;
 }
@@ -293,6 +348,8 @@ button:focus-visible {
   pointer-events: none;
 }
 .rail-pin {
+  will-change: transform;
+  contain: layout style;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -332,7 +389,6 @@ button:focus-visible {
   height: 100svh;
   padding-inline: var(--pad-x);
   scroll-snap-align: start;
-  scroll-snap-stop: always;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -443,6 +499,9 @@ button:focus-visible {
   align-items: baseline;
   gap: 4px 10px;
 }
+.card-head--mark {
+  align-items: center;
+}
 .card-title {
   font-size: var(--text-card-title);
   font-weight: var(--weight-regular);
@@ -530,7 +589,6 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   scroll-snap-align: end;
-  scroll-snap-stop: always;
 }
 .contact {
   position: relative;
@@ -701,12 +759,13 @@ button:focus-visible {
     left: 6px;
   }
   .band--hero {
-    height: 37.5vh;
-    height: 37.5svh;
+    height: 45vh;
+    height: 45svh;
     min-height: 200px;
   }
   .rail .col {
-    padding-top: 76px;
+    padding: 0 4% calc(55vh + 40px);
+    padding-bottom: calc(55svh + 40px);
   }
 }
 .dtools-label {

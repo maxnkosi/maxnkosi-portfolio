@@ -143,13 +143,14 @@ export function ShaderBand({ name }: { name: string }) {
     const t0 = performance.now();
 
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = 1; // soft noise field: 1 device pixel per CSS pixel is enough
       cv.width = Math.max(1, Math.round(cv.clientWidth * dpr));
       cv.height = Math.max(1, Math.round(cv.clientHeight * dpr));
       gl.viewport(0, 0, cv.width, cv.height);
     };
 
     let slow = false; // set when frames are too slow (see loop)
+    let frame = 0;
     const isStill = () => slow || reduced.matches;
 
     const draw = () => {
@@ -179,7 +180,9 @@ export function ShaderBand({ name }: { name: string }) {
       gl.uniform1f(ud, document.documentElement.dataset.theme === "light" ? 0 : 1);
       gl.uniform1f(ug, STRIPS);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
-      glowSubscribers.get(name)?.forEach((fn) => fn(cv));
+      // The glows are 24x12 and heavily blurred: refreshing every 4th frame is enough,
+      // and each copy forces a GPU readback.
+      if (still || frame++ % 4 === 0) glowSubscribers.get(name)?.forEach((fn) => fn(cv));
     };
 
     // If the device can't keep up (frames over ~50ms), settle on a still frame.
