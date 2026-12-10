@@ -58,6 +58,10 @@ export default function Home() {
         </ul>
       </section>
 
+      <section className="biglogo" aria-hidden="true">
+        <div className="logo" />
+      </section>
+
       <div className="end">
         <section id="contact" className="contact" aria-labelledby="contact-title">
           <Glow band="footer" from="top" className="glow" />
