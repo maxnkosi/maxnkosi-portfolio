@@ -107,24 +107,28 @@ The grid is 2 per row on desktop and 1 per row under 720px, as designed. A proje
 
 Hosted on Cloudflare Pages, project `maxnkosi-portfolio`, free tier. Build output directory: `out`.
 
-### Current method: Direct Upload
+### How deploys happen (Git integration)
+
+The Pages project is connected to this GitHub repository. Cloudflare builds every push:
+
+- Build command: `npm run build`
+- Build output directory: `out`
+- Environment variable: `NODE_VERSION=22`
+- A push to `main` is the **production** deployment (`https://maxnkosi-portfolio.pages.dev`, and later maxnkosi.com).
+- A push to any other branch gets its own **preview** URL: `https://<branch>.maxnkosi-portfolio.pages.dev`. Slashes in the branch name become dashes.
+
+So the workflow is: work on a branch, check its preview link, then merge to `main` to publish.
+
+### Manual deploy (fallback)
+
+If you ever need to deploy without Git:
 
 ```sh
 npm run build
 npx wrangler pages deploy out --project-name maxnkosi-portfolio --branch <branch>
 ```
 
-- A deploy with `--branch main` is the production deployment.
-- Any other branch gets a preview URL: `https://<branch>.maxnkosi-portfolio.pages.dev`.
-- Authentication: set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (an API token with the "Cloudflare Pages: Edit" permission), or run `npx wrangler login`.
-
-### Optional: Git integration
-
-Connect the GitHub repo in the Cloudflare dashboard (Workers & Pages > project > Settings > Builds) with:
-
-- Build command: `npm run build`
-- Build output directory: `out`
-- Node version: 22
+This needs `wrangler login`, or `CLOUDFLARE_ACCOUNT_ID` plus an API token with "Cloudflare Pages: Edit" in `CLOUDFLARE_API_TOKEN`.
 
 ### Headers
 
@@ -132,14 +136,14 @@ Connect the GitHub repo in the Cloudflare dashboard (Workers & Pages > project >
 
 ### Custom domain
 
-`maxnkosi.com` and `www.maxnkosi.com` are **not attached yet**. The plan, once Max approves the preview:
+`maxnkosi.com` and `www.maxnkosi.com` are **not attached yet**. They still point at the old Framer site. Once Max approves the preview, the plan is:
 
-1. Attach both as custom domains on the Pages project.
-2. Replace the old Framer DNS records.
-3. Redirect `www` to the apex domain.
-4. Turn on Always Use HTTPS.
+1. Attach `maxnkosi.com` to the Pages project as a custom domain.
+2. Replace the old Framer A records with a proxied CNAME to `maxnkosi-portfolio.pages.dev`.
+3. Redirect `www.maxnkosi.com` to `https://maxnkosi.com` with a 301 (a Cloudflare Single Redirect rule that keeps the path and query string).
+4. Keep Always Use HTTPS on (it already is).
 
-No DNS change happens without Max's approval.
+The full step-by-step plan with rollback is in the project files (`website/maxnkosi-cutover-plan.md`). No DNS change happens without Max's approval.
 
 ## Limits
 
