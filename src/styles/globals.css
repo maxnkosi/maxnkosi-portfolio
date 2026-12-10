@@ -102,7 +102,7 @@ button:focus-visible {
 .logo:hover {
   background-color: var(--accent);
 }
-/* Full-screen logo section between the work and the end (canvas 1796918162-267e). */
+/* Full-screen logo section between the work and the end (canvas 1796918248-f55f). */
 .biglogo {
   height: 100vh;
   height: 100svh;
@@ -112,10 +112,68 @@ button:focus-visible {
   overflow: hidden;
   scroll-snap-align: start;
 }
+.biglogo .logo-loop,
 .biglogo .logo {
   flex: none;
   width: max(40vw, 220px);
   aspect-ratio: 987 / 568;
+}
+.logo-loop {
+  color: var(--fg);
+  transition: color var(--ease-fast);
+}
+.logo-loop:hover {
+  color: var(--accent);
+}
+.logo-loop svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* Big logo loop: 14 strokes paint in over a 9s cycle, then fill, then fade
+   (canvas 1796918248-f55f). Each stroke has its own keyframes lb0 to lb13. */
+.logo-loop .lb {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  animation: lb0 9s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+.logo-loop .lbf {
+  opacity: 0;
+  animation: lbf 9s linear infinite;
+}
+.logo-loop .lbg {
+  animation: lbg 9s linear infinite;
+}
+.logo-loop.is-offscreen * {
+  animation-play-state: paused !important;
+}
+@keyframes lb0{0%,3.33%{stroke-dashoffset:1}8.33%,100%{stroke-dashoffset:0}}
+@keyframes lb1{0%,8.78%{stroke-dashoffset:1}12.11%,100%{stroke-dashoffset:0}}
+@keyframes lb2{0%,12.56%{stroke-dashoffset:1}14.22%,100%{stroke-dashoffset:0}}
+@keyframes lb3{0%,14.67%{stroke-dashoffset:1}17.11%,100%{stroke-dashoffset:0}}
+@keyframes lb4{0%,17.56%{stroke-dashoffset:1}20.00%,100%{stroke-dashoffset:0}}
+@keyframes lb5{0%,20.44%{stroke-dashoffset:1}24.89%,100%{stroke-dashoffset:0}}
+@keyframes lb6{0%,25.33%{stroke-dashoffset:1}27.33%,100%{stroke-dashoffset:0}}
+@keyframes lb7{0%,27.78%{stroke-dashoffset:1}30.89%,100%{stroke-dashoffset:0}}
+@keyframes lb8{0%,31.33%{stroke-dashoffset:1}36.89%,100%{stroke-dashoffset:0}}
+@keyframes lb9{0%,37.33%{stroke-dashoffset:1}41.78%,100%{stroke-dashoffset:0}}
+@keyframes lb10{0%,42.22%{stroke-dashoffset:1}44.44%,100%{stroke-dashoffset:0}}
+@keyframes lb11{0%,44.89%{stroke-dashoffset:1}46.22%,100%{stroke-dashoffset:0}}
+@keyframes lb12{0%,48.67%{stroke-dashoffset:1}51.78%,100%{stroke-dashoffset:0}}
+@keyframes lb13{0%,52.22%{stroke-dashoffset:1}55.33%,100%{stroke-dashoffset:0}}
+@keyframes lbf{0%,55.8%{opacity:0}60%,100%{opacity:1}}
+@keyframes lbg{0%,84%{opacity:1}92%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce) {
+  .logo-loop .lb {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .logo-loop .lbf,
+  .logo-loop .lbg {
+    animation: none;
+    opacity: 1;
+  }
 }
 /* Hero logo: painted in stroke by stroke (canvas 1796918027-abe8). */
 .logo2 {

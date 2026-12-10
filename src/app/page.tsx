@@ -59,7 +59,7 @@ export default function Home() {
       </section>
 
       <section className="biglogo" aria-hidden="true">
-        <div className="logo" />
+        <PaintedLogo variant="loop" />
       </section>
 
       <div className="end">
