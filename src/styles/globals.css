@@ -450,6 +450,9 @@ button:focus-visible {
   align-items: baseline;
   gap: 4px 10px;
 }
+.card-head--mark {
+  align-items: center;
+}
 .card-title {
   font-size: var(--text-card-title);
   font-weight: var(--weight-regular);
