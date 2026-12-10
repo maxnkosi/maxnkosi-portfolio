@@ -1,35 +1,50 @@
 /*
  * Logo paint-in animations, copied verbatim from design canvas version
- * 1796918687-0247 (only the hover colour uses the --accent token).
+ * 1796918823-4bd7 (only the hover colour uses the --accent token).
  * Hero: public/logo-paint.svg plays once. Big logo: public/logo-loop.svg
- * loops every 9s. Each stroke draws, then thickens to fill its letter.
+ * loops every 9s. scratchpad port.py regenerates both SVGs from the canvas.
  */
 .logo2{color:var(--fg);transition:color .2s ease}
 .logo2:hover{color:var(--accent)}
+.lp{stroke-dasharray:1 2;stroke-dashoffset:1;animation:ls-draw var(--b) cubic-bezier(.45,0,.3,1) var(--a) forwards}
 .ls{stroke-width:var(--w);stroke-dasharray:1 2;stroke-dashoffset:1;animation:ls-draw var(--b) cubic-bezier(.45,0,.3,1) var(--a) forwards,ls-bleed .3s ease-out var(--c) forwards}
 .lh{animation:lh-out .3s linear var(--a) forwards}
 @keyframes lh-out{to{opacity:0}}
 .lh2{animation:lh2 9s linear infinite}
-@keyframes lh2{0%,55.78%{opacity:1}59.11%,100%{opacity:0}}
+@keyframes lh2{0%,60.78%{opacity:1}64.11%,100%{opacity:0}}
 @keyframes ls-draw{to{stroke-dashoffset:0}}
 @keyframes ls-bleed{to{stroke-width:calc(var(--w)*1.4)}}
-@keyframes bs0{0%,3.33%{stroke-dashoffset:1;stroke-width:76px}8.33%{stroke-dashoffset:0;stroke-width:76px}11.67%,100%{stroke-dashoffset:0;stroke-width:106px}}
-@keyframes bs1{0%,8.78%{stroke-dashoffset:1;stroke-width:76px}12.11%{stroke-dashoffset:0;stroke-width:76px}15.44%,100%{stroke-dashoffset:0;stroke-width:106px}}
-@keyframes bs2{0%,12.56%{stroke-dashoffset:1;stroke-width:58px}14.22%{stroke-dashoffset:0;stroke-width:58px}17.56%,100%{stroke-dashoffset:0;stroke-width:81px}}
-@keyframes bs3{0%,14.67%{stroke-dashoffset:1;stroke-width:80px}17.11%{stroke-dashoffset:0;stroke-width:80px}20.44%,100%{stroke-dashoffset:0;stroke-width:112px}}
-@keyframes bs4{0%,17.56%{stroke-dashoffset:1;stroke-width:80px}20.00%{stroke-dashoffset:0;stroke-width:80px}23.33%,100%{stroke-dashoffset:0;stroke-width:112px}}
-@keyframes bs5{0%,20.44%{stroke-dashoffset:1;stroke-width:82px}24.89%{stroke-dashoffset:0;stroke-width:82px}28.22%,100%{stroke-dashoffset:0;stroke-width:115px}}
-@keyframes bs6{0%,25.33%{stroke-dashoffset:1;stroke-width:64px}27.33%{stroke-dashoffset:0;stroke-width:64px}30.67%,100%{stroke-dashoffset:0;stroke-width:90px}}
-@keyframes bs7{0%,27.78%{stroke-dashoffset:1;stroke-width:70px}30.89%{stroke-dashoffset:0;stroke-width:70px}34.22%,100%{stroke-dashoffset:0;stroke-width:98px}}
-@keyframes bs8{0%,31.33%{stroke-dashoffset:1;stroke-width:92px}36.89%{stroke-dashoffset:0;stroke-width:92px}40.22%,100%{stroke-dashoffset:0;stroke-width:129px}}
-@keyframes bs9{0%,37.33%{stroke-dashoffset:1;stroke-width:86px}41.78%{stroke-dashoffset:0;stroke-width:86px}45.11%,100%{stroke-dashoffset:0;stroke-width:120px}}
-@keyframes bs10{0%,42.22%{stroke-dashoffset:1;stroke-width:74px}44.44%{stroke-dashoffset:0;stroke-width:74px}47.78%,100%{stroke-dashoffset:0;stroke-width:104px}}
-@keyframes bs11{0%,44.89%{stroke-dashoffset:1;stroke-width:128px}46.22%{stroke-dashoffset:0;stroke-width:128px}49.56%,100%{stroke-dashoffset:0;stroke-width:179px}}
-@keyframes bs12{0%,48.67%{stroke-dashoffset:1;stroke-width:68px}51.78%{stroke-dashoffset:0;stroke-width:68px}55.11%,100%{stroke-dashoffset:0;stroke-width:95px}}
-@keyframes bs13{0%,52.22%{stroke-dashoffset:1;stroke-width:68px}55.33%{stroke-dashoffset:0;stroke-width:68px}58.67%,100%{stroke-dashoffset:0;stroke-width:95px}}
+@keyframes bp0{0%,3.33%{stroke-dashoffset:1}8.33%,100%{stroke-dashoffset:0}}
+@keyframes bs0{0%,8.33%{stroke-dashoffset:1;stroke-width:76px}13.33%{stroke-dashoffset:0;stroke-width:76px}16.67%,100%{stroke-dashoffset:0;stroke-width:106px}}
+@keyframes bp1{0%,8.78%{stroke-dashoffset:1}12.11%,100%{stroke-dashoffset:0}}
+@keyframes bs1{0%,13.78%{stroke-dashoffset:1;stroke-width:76px}17.11%{stroke-dashoffset:0;stroke-width:76px}20.44%,100%{stroke-dashoffset:0;stroke-width:106px}}
+@keyframes bp2{0%,12.56%{stroke-dashoffset:1}14.22%,100%{stroke-dashoffset:0}}
+@keyframes bs2{0%,17.56%{stroke-dashoffset:1;stroke-width:58px}19.22%{stroke-dashoffset:0;stroke-width:58px}22.56%,100%{stroke-dashoffset:0;stroke-width:81px}}
+@keyframes bp3{0%,14.67%{stroke-dashoffset:1}17.11%,100%{stroke-dashoffset:0}}
+@keyframes bs3{0%,19.67%{stroke-dashoffset:1;stroke-width:80px}22.11%{stroke-dashoffset:0;stroke-width:80px}25.44%,100%{stroke-dashoffset:0;stroke-width:112px}}
+@keyframes bp4{0%,17.56%{stroke-dashoffset:1}20.00%,100%{stroke-dashoffset:0}}
+@keyframes bs4{0%,22.56%{stroke-dashoffset:1;stroke-width:80px}25.00%{stroke-dashoffset:0;stroke-width:80px}28.33%,100%{stroke-dashoffset:0;stroke-width:112px}}
+@keyframes bp5{0%,20.44%{stroke-dashoffset:1}24.89%,100%{stroke-dashoffset:0}}
+@keyframes bs5{0%,25.44%{stroke-dashoffset:1;stroke-width:82px}29.89%{stroke-dashoffset:0;stroke-width:82px}33.22%,100%{stroke-dashoffset:0;stroke-width:115px}}
+@keyframes bp6{0%,25.33%{stroke-dashoffset:1}27.33%,100%{stroke-dashoffset:0}}
+@keyframes bs6{0%,30.33%{stroke-dashoffset:1;stroke-width:64px}32.33%{stroke-dashoffset:0;stroke-width:64px}35.67%,100%{stroke-dashoffset:0;stroke-width:90px}}
+@keyframes bp7{0%,27.78%{stroke-dashoffset:1}30.89%,100%{stroke-dashoffset:0}}
+@keyframes bs7{0%,32.78%{stroke-dashoffset:1;stroke-width:70px}35.89%{stroke-dashoffset:0;stroke-width:70px}39.22%,100%{stroke-dashoffset:0;stroke-width:98px}}
+@keyframes bp8{0%,31.33%{stroke-dashoffset:1}36.89%,100%{stroke-dashoffset:0}}
+@keyframes bs8{0%,36.33%{stroke-dashoffset:1;stroke-width:92px}41.89%{stroke-dashoffset:0;stroke-width:92px}45.22%,100%{stroke-dashoffset:0;stroke-width:129px}}
+@keyframes bp9{0%,37.33%{stroke-dashoffset:1}41.78%,100%{stroke-dashoffset:0}}
+@keyframes bs9{0%,42.33%{stroke-dashoffset:1;stroke-width:86px}46.78%{stroke-dashoffset:0;stroke-width:86px}50.11%,100%{stroke-dashoffset:0;stroke-width:120px}}
+@keyframes bp10{0%,42.22%{stroke-dashoffset:1}44.44%,100%{stroke-dashoffset:0}}
+@keyframes bs10{0%,47.22%{stroke-dashoffset:1;stroke-width:74px}49.44%{stroke-dashoffset:0;stroke-width:74px}52.78%,100%{stroke-dashoffset:0;stroke-width:104px}}
+@keyframes bp11{0%,44.89%{stroke-dashoffset:1}46.22%,100%{stroke-dashoffset:0}}
+@keyframes bs11{0%,49.89%{stroke-dashoffset:1;stroke-width:128px}51.22%{stroke-dashoffset:0;stroke-width:128px}54.56%,100%{stroke-dashoffset:0;stroke-width:179px}}
+@keyframes bp12{0%,48.67%{stroke-dashoffset:1}51.78%,100%{stroke-dashoffset:0}}
+@keyframes bs12{0%,53.67%{stroke-dashoffset:1;stroke-width:68px}56.78%{stroke-dashoffset:0;stroke-width:68px}60.11%,100%{stroke-dashoffset:0;stroke-width:95px}}
+@keyframes bp13{0%,52.22%{stroke-dashoffset:1}55.33%,100%{stroke-dashoffset:0}}
+@keyframes bs13{0%,57.22%{stroke-dashoffset:1;stroke-width:68px}60.33%{stroke-dashoffset:0;stroke-width:68px}63.67%,100%{stroke-dashoffset:0;stroke-width:95px}}
 @keyframes lbg{0%,84%{opacity:1}92%,100%{opacity:0}}
 .lb{stroke-dasharray:1 2;stroke-dashoffset:1;animation:lbg 9s cubic-bezier(.45,0,.3,1) infinite}
 .lbg{animation:lbg 9s linear infinite}
 .biglogo svg{color:var(--fg);transition:color .2s ease}
 .biglogo svg:hover{color:var(--accent)}
-@media (prefers-reduced-motion:reduce){.ls,.lb{animation:none;stroke-dashoffset:0;stroke-width:130px}.lbg{animation:none;opacity:1}.lh,.lh2{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.ls,.lb,.lp{animation:none;stroke-dashoffset:0;stroke-width:130px}.lbg{animation:none;opacity:1}.lh,.lh2{animation:none;opacity:0}}
