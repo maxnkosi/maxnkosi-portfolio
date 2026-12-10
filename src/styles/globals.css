@@ -509,7 +509,6 @@ button:focus-visible {
 }
 .card--image .card-top {
   color: var(--on-image);
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
 }
 .card-category {
   font-size: var(--text-small);
@@ -517,6 +516,18 @@ button:focus-visible {
 }
 .card--image .card-category {
   color: var(--on-image-dim);
+}
+/* Dark text and logo on a light image (canvas 1796929495-ae5c) */
+.card.card--light .card-top,
+.card.card--light .card-body {
+  color: #111111;
+}
+.card.card--light .card-category {
+  color: rgba(17, 17, 17, 0.62);
+}
+.card.card--light .card-role,
+.card.card--light .card-meta {
+  color: rgba(17, 17, 17, 0.66);
 }
 .card-head {
   display: flex;
@@ -557,54 +568,47 @@ button:focus-visible {
   color: var(--on-image-dim);
 }
 
-/* Progressive blur under the text on image cards */
-.card-blur {
+/* Progressive blur under the text on image cards (canvas 1796929495-ae5c).
+   Each layer is a direct child of the card so the backdrop blur renders. */
+.pbk {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 29%;
+  height: 38%;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.72));
 }
-.card-blur span {
-  position: absolute;
-  inset: 0;
+.pbk1 {
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  -webkit-mask: linear-gradient(to bottom, transparent 0%, #000 28%);
+  mask: linear-gradient(to bottom, transparent 0%, #000 28%);
 }
-.card-blur span:nth-child(1) {
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-  -webkit-mask: linear-gradient(to bottom, transparent 0%, #000 30%);
-  mask: linear-gradient(to bottom, transparent 0%, #000 30%);
+.pbk2 {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  -webkit-mask: linear-gradient(to bottom, transparent 22%, #000 52%);
+  mask: linear-gradient(to bottom, transparent 22%, #000 52%);
 }
-.card-blur span:nth-child(2) {
-  -webkit-mask: linear-gradient(to bottom, transparent 25%, #000 55%);
-  mask: linear-gradient(to bottom, transparent 25%, #000 55%);
+.pbk3 {
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  -webkit-mask: linear-gradient(to bottom, transparent 46%, #000 76%);
+  mask: linear-gradient(to bottom, transparent 46%, #000 76%);
 }
-.card-blur span:nth-child(3) {
-  -webkit-mask: linear-gradient(to bottom, transparent 50%, #000 80%);
-  mask: linear-gradient(to bottom, transparent 50%, #000 80%);
+.pbk4 {
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  -webkit-mask: linear-gradient(to bottom, transparent 68%, #000 100%);
+  mask: linear-gradient(to bottom, transparent 68%, #000 100%);
 }
-.card-blur span:nth-child(4) {
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  -webkit-mask: linear-gradient(to bottom, transparent 70%, #000 100%);
-  mask: linear-gradient(to bottom, transparent 70%, #000 100%);
+.card--light .pbk3 {
+  -webkit-backdrop-filter: blur(9px) contrast(0.6) brightness(1.25);
+  backdrop-filter: blur(9px) contrast(0.6) brightness(1.25);
 }
-.card-blur span:nth-child(2),
-.card-blur span:nth-child(3) {
-  -webkit-backdrop-filter: url(#refract) blur(6px);
-  backdrop-filter: url(#refract) blur(6px);
-}
-.card-blur::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  -webkit-backdrop-filter: blur(18px) brightness(1.7) saturate(1.8);
-  backdrop-filter: blur(18px) brightness(1.7) saturate(1.8);
-  -webkit-mask: linear-gradient(to bottom, transparent 0%, #000 8%, transparent 30%);
-  mask: linear-gradient(to bottom, transparent 0%, #000 8%, transparent 30%);
-  opacity: 0.55;
+.card--light .pbk4 {
+  -webkit-backdrop-filter: blur(18px) contrast(0.25) brightness(1.7);
+  backdrop-filter: blur(18px) contrast(0.25) brightness(1.7);
 }
 
 /* ---------------------------------------------------------------- Contact + footer */

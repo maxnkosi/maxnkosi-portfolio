@@ -52,8 +52,10 @@ export type Project = {
   /** Key of an image in assets/projects/ (file name without extension). */
   image?: string;
   imageAlt?: string;
-  /** CSS object-position for the image inside the 4:3 card. */
+  /** CSS object-position for the image inside the card. */
   imagePosition?: string;
+  /** True when the image is light, so the text and logo on it are dark. */
+  lightImage?: boolean;
 };
 
 export const projects: Project[] = [
@@ -64,6 +66,7 @@ export const projects: Project[] = [
     summary: "[ONE LINE ABOUT WETILITY]",
     year: "[YEAR]",
     image: "wetility",
+    lightImage: true,
     imageAlt: "Wetility project screen",
   },
   {

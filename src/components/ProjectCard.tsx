@@ -5,16 +5,13 @@ import { ProjectImage } from "./ProjectImage";
 export function ProjectCard({ project }: { project: Project }) {
   const hasImage = Boolean(project.image);
   return (
-    <article className={hasImage ? "card card--image" : "card"}>
+    <article className={hasImage ? (project.lightImage ? "card card--image card--light" : "card card--image") : "card"}>
       {project.image ? (
         <>
           <ProjectImage image={project.image} alt={project.imageAlt ?? ""} position={project.imagePosition} />
-          <div className="card-blur" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
+          {[1, 2, 3, 4].map((n) => (
+            <div key={n} className={`pbk pbk${n}`} aria-hidden="true" />
+          ))}
         </>
       ) : (
         <div className="card-empty">[PROJECT IMAGE]</div>
