@@ -494,6 +494,30 @@ button:focus-visible {
 .card--image .card-body {
   color: var(--on-image);
 }
+/* Top bar: client logo or name left, category right (canvas 1796929096-edaa) */
+.card-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: 20px 22px 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: var(--fg);
+}
+.card--image .card-top {
+  color: var(--on-image);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+}
+.card-category {
+  font-size: var(--text-small);
+  color: var(--dim);
+}
+.card--image .card-category {
+  color: var(--on-image-dim);
+}
 .card-head {
   display: flex;
   flex-wrap: wrap;

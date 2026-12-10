@@ -45,6 +45,8 @@ export type Project = {
   /** Optional wordmark, a file in src/design/brand/ (used instead of the name). */
   wordmark?: string;
   role: string;
+  /** Project category, shown top right on the card. Placeholder until Max supplies it. */
+  category?: string;
   summary: string;
   year: string;
   /** Key of an image in assets/projects/ (file name without extension). */

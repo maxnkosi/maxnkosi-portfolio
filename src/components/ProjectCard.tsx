@@ -19,16 +19,19 @@ export function ProjectCard({ project }: { project: Project }) {
       ) : (
         <div className="card-empty">[PROJECT IMAGE]</div>
       )}
+      <div className="card-top">
+        {project.wordmark ? (
+          <h2
+            className="card-title card-title--mark"
+            dangerouslySetInnerHTML={{ __html: designSvg("brand", project.wordmark) }}
+          />
+        ) : (
+          <h2 className="card-title">{project.name}</h2>
+        )}
+        <span className="card-category">{project.category ?? "[PROJECT CATEGORY]"}</span>
+      </div>
       <div className="card-body">
         <div className={project.wordmark ? "card-head card-head--mark" : "card-head"}>
-          {project.wordmark ? (
-            <h2
-              className="card-title card-title--mark"
-              dangerouslySetInnerHTML={{ __html: designSvg("brand", project.wordmark) }}
-            />
-          ) : (
-            <h2 className="card-title">{project.name}</h2>
-          )}
           <span className="card-role">{project.role}</span>
         </div>
         <div className="card-meta">
