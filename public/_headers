@@ -1,0 +1,21 @@
+# Cloudflare Pages response headers (see README "Deployment").
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Fingerprinted build output: cache forever.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Generated images carry their width in the name; refresh weekly.
+/img/*
+  Cache-Control: public, max-age=604800
+
+/drawings/*
+  Cache-Control: public, max-age=86400
+
+/logo.svg
+  Cache-Control: public, max-age=86400
