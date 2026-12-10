@@ -1,5 +1,5 @@
 import { Band, DrawingColumns } from "@/components/Bands";
-import { Logo } from "@/components/Logo";
+import { PaintedLogo } from "@/components/PaintedLogo";
 import { RefractFilter } from "@/components/PauseOffscreen";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Glow } from "@/components/ShaderBand";
@@ -26,7 +26,7 @@ export default function Home() {
         <header id="top" className="hero">
           <Band name="hero" hero drawings={false}>
             <div className="hero-bar">
-              <Logo />
+              <PaintedLogo />
               <ThemeToggle />
             </div>
           </Band>

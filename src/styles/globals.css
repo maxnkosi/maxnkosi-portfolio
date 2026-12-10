@@ -95,36 +95,58 @@ button:focus-visible {
   width: var(--logo-width);
   aspect-ratio: var(--logo-ratio);
   background: var(--fg);
-  -webkit-mask:
-    url(/logo.svg) left center / contain no-repeat,
-    linear-gradient(100deg, #000 0, #000 44%, transparent 56%) 100% 0 / 300% 100% no-repeat;
-  mask:
-    url(/logo.svg) left center / contain no-repeat,
-    linear-gradient(100deg, #000 0, #000 44%, transparent 56%) 100% 0 / 300% 100% no-repeat;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  animation: logo-paint 1.8s cubic-bezier(0.6, 0, 0.2, 1) 0.25s both;
+  -webkit-mask: url(/logo.svg) left center / contain no-repeat;
+  mask: url(/logo.svg) left center / contain no-repeat;
   transition: background-color var(--ease-fast);
-}
-@keyframes logo-paint {
-  from {
-    -webkit-mask-position: left center, 100% 0;
-    mask-position: left center, 100% 0;
-  }
-  to {
-    -webkit-mask-position: left center, 0% 0;
-    mask-position: left center, 0% 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .logo {
-    animation: none;
-    -webkit-mask-position: left center, 0% 0;
-    mask-position: left center, 0% 0;
-  }
 }
 .logo:hover {
   background-color: var(--accent);
+}
+/* Hero logo: painted in stroke by stroke (canvas 1796918027-abe8). */
+.logo2 {
+  display: block;
+  width: var(--logo-width);
+  aspect-ratio: var(--logo-ratio);
+  color: var(--fg);
+  transition: color var(--ease-fast);
+}
+.logo2:hover {
+  color: var(--accent);
+}
+.logo2 svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.logo2 .ls {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  animation: ls-draw var(--b) cubic-bezier(0.45, 0, 0.3, 1) var(--a) forwards;
+}
+.logo2 .lsf {
+  opacity: 0;
+  animation: ls-fill 0.35s ease var(--a) forwards;
+}
+@keyframes ls-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ls-fill {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo2 .ls {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .logo2 .lsf {
+    animation: none;
+    opacity: 1;
+  }
 }
 .toggle {
   appearance: none;
