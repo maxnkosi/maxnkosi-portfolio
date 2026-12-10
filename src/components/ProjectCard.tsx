@@ -5,30 +5,30 @@ import { ProjectImage } from "./ProjectImage";
 export function ProjectCard({ project }: { project: Project }) {
   const hasImage = Boolean(project.image);
   return (
-    <article className={hasImage ? "card card--image" : "card"}>
+    <article className={hasImage ? (project.lightImage ? "card card--image card--light" : "card card--image") : "card"}>
       {project.image ? (
         <>
           <ProjectImage image={project.image} alt={project.imageAlt ?? ""} position={project.imagePosition} />
-          <div className="card-blur" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
+          {[1, 2, 3, 4].map((n) => (
+            <div key={n} className={`pbk pbk${n}`} aria-hidden="true" />
+          ))}
         </>
       ) : (
         <div className="card-empty">[PROJECT IMAGE]</div>
       )}
+      <div className="card-top">
+        {project.wordmark ? (
+          <h2
+            className="card-title card-title--mark"
+            dangerouslySetInnerHTML={{ __html: designSvg("brand", project.wordmark) }}
+          />
+        ) : (
+          <h2 className="card-title">{project.name}</h2>
+        )}
+        <span className="card-category">{project.category ?? "[PROJECT CATEGORY]"}</span>
+      </div>
       <div className="card-body">
         <div className={project.wordmark ? "card-head card-head--mark" : "card-head"}>
-          {project.wordmark ? (
-            <h2
-              className="card-title card-title--mark"
-              dangerouslySetInnerHTML={{ __html: designSvg("brand", project.wordmark) }}
-            />
-          ) : (
-            <h2 className="card-title">{project.name}</h2>
-          )}
           <span className="card-role">{project.role}</span>
         </div>
         <div className="card-meta">

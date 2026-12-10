@@ -34,20 +34,28 @@ export function PaintedLogo({ variant = "hero" }: { variant?: "hero" | "loop" })
         live = false;
       };
     }
-    const io = new IntersectionObserver(
+    // Load early (half a screen ahead); run the animations only while the
+    // section is within 120px of the screen (canvas 1796928966-900e).
+    const load = new IntersectionObserver(
       ([entry]) => {
-        el.classList.toggle("is-offscreen", !entry.isIntersecting);
         if (entry.isIntersecting && !el.dataset.loaded) {
           el.dataset.loaded = "1";
           inject();
+          load.disconnect();
         }
       },
       { rootMargin: "50% 0px" },
     );
-    io.observe(el);
+    const run = new IntersectionObserver(
+      ([entry]) => el.classList.toggle("is-offscreen", !entry.isIntersecting),
+      { rootMargin: "120px 0px" },
+    );
+    load.observe(el);
+    run.observe(el);
     return () => {
       live = false;
-      io.disconnect();
+      load.disconnect();
+      run.disconnect();
     };
   }, [variant]);
   return variant === "loop" ? (
