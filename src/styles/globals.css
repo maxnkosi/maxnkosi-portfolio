@@ -102,7 +102,7 @@ button:focus-visible {
 .logo:hover {
   background-color: var(--accent);
 }
-/* Full-screen oversized logo between the work and the end (canvas 1796918127-3229). */
+/* Full-screen logo section between the work and the end (canvas 1796918162-267e). */
 .biglogo {
   height: 100vh;
   height: 100svh;
@@ -114,8 +114,7 @@ button:focus-visible {
 }
 .biglogo .logo {
   flex: none;
-  width: max(120vw, 110vh);
-  width: max(120vw, 110svh);
+  width: max(40vw, 220px);
   aspect-ratio: 987 / 568;
 }
 /* Hero logo: painted in stroke by stroke (canvas 1796918027-abe8). */
