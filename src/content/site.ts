@@ -1,0 +1,175 @@
+// All site copy lives here, taken word for word from the design canvas
+// ("Max Nkosi site concept: Design Generalist", Dec 9 2026). Text in
+// [SQUARE BRACKETS] is a placeholder in the design itself: replace it here
+// once the design gives the real copy.
+
+export const SITE_URL = "https://maxnkosi.com";
+
+export const site = {
+  name: "Max Nkosi",
+  title: "Max Nkosi, Design Generalist",
+  jobTitle: "Design generalist",
+  handle: "@maxnkosi_",
+  email: "[YOUR EMAIL]",
+  copyright: "© 2026 Max Nkosi",
+} as const;
+
+export const intro = {
+  headline: "Design generalist.",
+  tagline: "Designing products and telling stories like every project is a debut album.",
+  bio: "Max Nkosi is a design generalist working across product design, systems design, engineering and business design. He was the sole product designer on Wetility and Imali SA. His work runs from interface and prototype to 3D and video. Open to client projects, collaborations and talks.",
+} as const;
+
+export const contact = {
+  headline: "Let's make the next one.",
+  line: "Projects, collabs, talks: DMs open.",
+  links: [
+    { label: "Instagram", href: "https://www.instagram.com/maxnkosi_" },
+    { label: "TikTok", href: "https://www.tiktok.com/@maxnkosi_" },
+    { label: "YouTube", href: "https://www.youtube.com/@maxnkosi_" },
+    { label: "GitHub", href: "https://github.com/maxnkosi" },
+  ],
+} as const;
+
+/** Meta description for the home page (the first sentence of the bio). */
+export const homeDescription =
+  "Max Nkosi is a design generalist working across product design, systems design, engineering and business design.";
+
+// ---------------------------------------------------------------------------
+// Projects: the work grid, two per row. See README "Adding a project".
+// ---------------------------------------------------------------------------
+
+export type Project = {
+  /** Shown as the card heading. */
+  name: string;
+  /** Optional wordmark, a file in src/design/brand/ (used instead of the name). */
+  wordmark?: string;
+  role: string;
+  summary: string;
+  year: string;
+  /** Key of an image in assets/projects/ (file name without extension). */
+  image?: string;
+  imageAlt?: string;
+  /** CSS object-position for the image inside the 4:3 card. */
+  imagePosition?: string;
+};
+
+export const projects: Project[] = [
+  {
+    name: "Wetility",
+    wordmark: "wetility",
+    role: "Sole product designer",
+    summary: "[ONE LINE ABOUT WETILITY]",
+    year: "[YEAR]",
+    image: "wetility",
+    imageAlt: "Wetility project screen",
+  },
+  {
+    name: "Imali",
+    role: "Sole product designer",
+    summary: "[ONE LINE ABOUT IMALI]",
+    year: "[YEAR]",
+    image: "imali",
+    imageAlt: "Imali project screen",
+    imagePosition: "center top",
+  },
+  { name: "[PROJECT 3]", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT THIS PROJECT]", year: "[YEAR]" },
+  { name: "[PROJECT 4]", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT THIS PROJECT]", year: "[YEAR]" },
+  { name: "[PROJECT 5]", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT THIS PROJECT]", year: "[YEAR]" },
+  { name: "[PROJECT 6]", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT THIS PROJECT]", year: "[YEAR]" },
+];
+
+// ---------------------------------------------------------------------------
+// Disciplines: the five line drawings in the hero and footer bands. Each one
+// opens its own page.
+// ---------------------------------------------------------------------------
+
+export type Discipline = {
+  slug: string;
+  /** File in public/drawings/ (without .svg) */
+  drawing: string;
+  title: string;
+  description: string;
+  practices: string[];
+  /** Files in src/design/icons/, with their display names. */
+  tools: { icon: string; name: string }[];
+  projectsNote: string;
+};
+
+export const disciplines: Discipline[] = [
+  {
+    slug: "systems-design",
+    drawing: "systems",
+    title: "Systems design",
+    description:
+      "Systems design sets out how the parts of a product work together. It covers the services, data and rules behind the screens, and makes that structure clear enough to build and to change.",
+    practices: ["Service and data mapping", "Flows, states and edge cases", "Design systems and component rules"],
+    tools: [
+      { icon: "figma", name: "Figma" },
+      { icon: "notion", name: "Notion" },
+      { icon: "obsidian", name: "Obsidian" },
+      { icon: "github", name: "GitHub" },
+    ],
+    projectsNote: "[PROJECTS THAT USED THIS]",
+  },
+  {
+    slug: "engineering",
+    drawing: "engineering",
+    title: "Engineering",
+    description:
+      "Engineering turns a design into something that works. It covers how the parts are built, how they fit together and how the result is tested against the brief.",
+    practices: ["Feasibility and constraints", "Build and assembly", "Testing against the brief"],
+    tools: [
+      { icon: "github", name: "GitHub" },
+      { icon: "xcode", name: "Xcode" },
+      { icon: "replit", name: "Replit" },
+      { icon: "claude", name: "Claude" },
+    ],
+    projectsNote: "[PROJECTS THAT USED THIS]",
+  },
+  {
+    slug: "business-design",
+    drawing: "business",
+    title: "Business design",
+    description:
+      "Business design tests whether a product can pay for itself. It covers who the customer is, what they will pay for, what it costs to deliver and how the product grows.",
+    practices: ["Business model and value proposition", "Pricing and unit costs", "Growth and channels"],
+    tools: [
+      { icon: "notion", name: "Notion" },
+      { icon: "google-sheets", name: "Google Sheets" },
+      { icon: "google-slides", name: "Google Slides" },
+      { icon: "figma", name: "Figma" },
+    ],
+    projectsNote: "[PROJECTS THAT USED THIS]",
+  },
+  {
+    slug: "prototyping",
+    drawing: "prototyping",
+    title: "Prototyping",
+    description:
+      "Prototyping makes an idea testable before it is built in full. It covers quick working versions of a product, on screen or in hardware, used to check the idea with real people.",
+    practices: ["Clickable and coded prototypes", "Hardware and electronics mock-ups", "Testing and iteration"],
+    tools: [
+      { icon: "figma", name: "Figma" },
+      { icon: "xcode", name: "Xcode" },
+      { icon: "replit", name: "Replit" },
+      { icon: "freecad", name: "FreeCAD" },
+    ],
+    projectsNote: "[PROJECTS THAT USED THIS]",
+  },
+  {
+    slug: "3d-product",
+    drawing: "product",
+    title: "3D product",
+    description:
+      "3D product work shows a product as a physical object before it exists. It covers modelling the parts, fitting them together and rendering the result for review or launch.",
+    practices: ["Part and assembly modelling", "Exploded and section views", "Renders and animation"],
+    tools: [
+      { icon: "blender", name: "Blender" },
+      { icon: "cinema-4d", name: "Cinema 4D" },
+      { icon: "freecad", name: "FreeCAD" },
+      { icon: "davinci-resolve", name: "DaVinci Resolve" },
+    ],
+    projectsNote: "[PROJECTS THAT USED THIS]",
+  },
+];
