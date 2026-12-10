@@ -239,6 +239,12 @@ button:focus-visible {
   padding: calc(25vh + 76px) 7% 0;
   padding-top: calc(25svh + 76px);
 }
+/* Pinned drawings sit on the bottom edge of the hero band */
+.rail .col {
+  align-items: flex-end;
+  padding: 0 7% calc(25vh + 64px);
+  padding-bottom: calc(25svh + 64px);
+}
 .cols--labels {
   pointer-events: none;
 }
@@ -701,12 +707,13 @@ button:focus-visible {
     left: 6px;
   }
   .band--hero {
-    height: 37.5vh;
-    height: 37.5svh;
+    height: 45vh;
+    height: 45svh;
     min-height: 200px;
   }
   .rail .col {
-    padding-top: 76px;
+    padding: 0 4% calc(55vh + 40px);
+    padding-bottom: calc(55svh + 40px);
   }
 }
 .dtools-label {
