@@ -456,7 +456,7 @@ button:focus-visible {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 4 / 5;
   background: var(--card);
   border: 1px solid var(--rule);
   border-radius: var(--radius-card);
