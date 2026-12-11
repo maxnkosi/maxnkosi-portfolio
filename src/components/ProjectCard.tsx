@@ -22,6 +22,11 @@ export function ProjectCard({ project }: { project: Project }) {
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className={`pbk pbk${n}`} aria-hidden="true" />
           ))}
+          {project.explore && (
+            <button type="button" className="xbtn">
+              Explore
+            </button>
+          )}
         </>
       ) : (
         <div className="card-empty">[PROJECT IMAGE]</div>

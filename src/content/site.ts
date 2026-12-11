@@ -78,6 +78,8 @@ export type Project = {
   darkenBlur?: boolean;
   /** Live HTML thumbnail shown over the image, from public/embeds. */
   embed?: { src: string; title: string };
+  /** Show the "Explore" button on the card (no action until project pages exist). */
+  explore?: boolean;
 };
 
 export const projects: Project[] = [
@@ -124,6 +126,7 @@ export const projects: Project[] = [
     image: "audi-etron",
     imageAlt: "Audi eTron project image",
     embed: { src: "/embeds/audi-hmi.html", title: "Audi e-tron HMI, live instrument cluster" },
+    explore: true,
   },
   { name: "Skye.ai", role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
   {
