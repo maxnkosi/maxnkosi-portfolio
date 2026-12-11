@@ -612,6 +612,14 @@ button:focus-visible {
   -webkit-backdrop-filter: blur(18px) contrast(0.25) brightness(1.7);
   backdrop-filter: blur(18px) contrast(0.25) brightness(1.7);
 }
+.card--darken-blur .pbk3 {
+  -webkit-backdrop-filter: blur(9px) brightness(0.78);
+  backdrop-filter: blur(9px) brightness(0.78);
+}
+.card--darken-blur .pbk4 {
+  -webkit-backdrop-filter: blur(18px) brightness(0.5);
+  backdrop-filter: blur(18px) brightness(0.5);
+}
 
 /* ---------------------------------------------------------------- Contact + footer */
 .end {

@@ -58,6 +58,8 @@ export type Project = {
   darkTop?: boolean;
   /** Image cards: dark text at the bottom, with the lightened blur (the image is light there). */
   darkBottom?: boolean;
+  /** Image cards: darken the blur under white text where the image bottom is light. */
+  darkenBlur?: boolean;
 };
 
 export const projects: Project[] = [
@@ -73,7 +75,14 @@ export const projects: Project[] = [
     darkTop: true,
     darkBottom: true,
   },
-  { name: "N1 AI controller", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT N1 AI CONTROLLER]", year: "[YEAR]" },
+  {
+    name: "N1 AI controller",
+    role: "[YOUR ROLE]",
+    summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
+    year: "[YEAR]",
+    image: "n1-ai-controller",
+    imageAlt: "N1 AI controller project image",
+  },
   {
     name: "Capitec Bank App",
     role: "[YOUR ROLE]",
@@ -104,11 +113,25 @@ export const projects: Project[] = [
     year: "[YEAR]",
     image: "grandeur-gin",
     imageAlt: "Grandeur Gin project image",
-    darkBottom: true,
   },
   { name: "VW Polo", role: "[YOUR ROLE]", category: "Product photography", summary: "[ONE LINE ABOUT VW POLO]", year: "2023" },
-  { name: "AC Wines", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT AC WINES]", year: "[YEAR]" },
-  { name: "uQiqa", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT uQiqa]", year: "[YEAR]" },
+  {
+    name: "AC Wines",
+    role: "Sole product designer",
+    summary: "[ONE LINE ABOUT AC WINES]",
+    year: "[YEAR]",
+    image: "ac-wines",
+    imageAlt: "AC Wines project image",
+    darkenBlur: true,
+  },
+  {
+    name: "uQiqa",
+    role: "[YOUR ROLE]",
+    summary: "[ONE LINE ABOUT uQiqa]",
+    year: "[YEAR]",
+    image: "uqiqa",
+    imageAlt: "uQiqa project image",
+  },
 ];
 
 // ---------------------------------------------------------------------------

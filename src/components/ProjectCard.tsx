@@ -8,6 +8,7 @@ export function ProjectCard({ project }: { project: Project }) {
     cls.push("card--image");
     if (project.darkTop) cls.push("card--dark-top");
     if (project.darkBottom) cls.push("card--dark-bottom");
+    if (project.darkenBlur) cls.push("card--darken-blur");
   }
   return (
     <article className={cls.join(" ")}>
