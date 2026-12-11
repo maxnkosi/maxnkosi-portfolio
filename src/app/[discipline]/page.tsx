@@ -60,7 +60,15 @@ export default async function DisciplinePage({ params }: { params: Promise<Param
               ))}
             </ul>
           </div>
-          <p className="dsmall">{d.projectsNote}</p>
+          <p className="dsmall">
+            {typeof d.projects === "string" ? (
+              d.projects
+            ) : (
+              <>
+                Projects: <span className="dfg">{d.projects.join(", ")}</span>
+              </>
+            )}
+          </p>
         </div>
       </div>
     </main>

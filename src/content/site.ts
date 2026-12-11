@@ -31,6 +31,22 @@ export const contact = {
   ],
 } as const;
 
+/** The contact page (/contact). Rows are label, value and optional link. */
+export const contactPage = {
+  headline: "Let's make the next one.",
+  line: "Projects, collabs, talks: DMs open.",
+  rows: [
+    { label: "Email", value: "[YOUR EMAIL]" },
+    { label: "Phone", value: "[YOUR PHONE NUMBER]" },
+    { label: "Instagram", value: "@maxnkosi_", href: "https://www.instagram.com/maxnkosi_" },
+    { label: "TikTok", value: "@maxnkosi_", href: "https://www.tiktok.com/@maxnkosi_" },
+    { label: "YouTube", value: "@maxnkosi_", href: "https://www.youtube.com/@maxnkosi_" },
+    { label: "LinkedIn", value: "Makabongwe Hlomendlini [LINKEDIN URL]" },
+    { label: "GitHub", value: "maxnkosi", href: "https://github.com/maxnkosi" },
+    { label: "Location", value: "[YOUR LOCATION]" },
+  ] as { label: string; value: string; href?: string }[],
+} as const;
+
 /** Meta description for the home page (the first sentence of the bio). */
 export const homeDescription =
   "Max Nkosi is a design generalist working across product design, systems design, engineering and business design.";
@@ -79,6 +95,7 @@ export const projects: Project[] = [
     name: "N1 AI controller",
     wordmark: "normol",
     role: "[YOUR ROLE]",
+    category: "3D product",
     summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
     year: "[YEAR]",
     image: "n1-ai-controller",
@@ -134,6 +151,7 @@ export const projects: Project[] = [
   {
     name: "AC Wines",
     role: "Sole product designer",
+    category: "3D product",
     summary: "[ONE LINE ABOUT AC WINES]",
     year: "[YEAR]",
     image: "ac-wines",
@@ -143,6 +161,7 @@ export const projects: Project[] = [
   {
     name: "uQiqa",
     role: "[YOUR ROLE]",
+    category: "Artwork",
     summary: "[ONE LINE ABOUT uQiqa]",
     year: "[YEAR]",
     image: "uqiqa",
@@ -164,7 +183,8 @@ export type Discipline = {
   practices: string[];
   /** Files in src/design/icons/, with their display names. */
   tools: { icon: string; name: string }[];
-  projectsNote: string;
+  /** Project names shown after "Projects:"; a string is a placeholder line. */
+  projects: string[] | string;
 };
 
 export const disciplines: Discipline[] = [
@@ -181,7 +201,7 @@ export const disciplines: Discipline[] = [
       { icon: "obsidian", name: "Obsidian" },
       { icon: "github", name: "GitHub" },
     ],
-    projectsNote: "[PROJECTS THAT USED THIS]",
+    projects: ["Wetility", "Capitec Bank App", "Skye.ai"],
   },
   {
     slug: "engineering",
@@ -196,7 +216,7 @@ export const disciplines: Discipline[] = [
       { icon: "replit", name: "Replit" },
       { icon: "claude", name: "Claude" },
     ],
-    projectsNote: "[PROJECTS THAT USED THIS]",
+    projects: "[PROJECTS THAT USED THIS]",
   },
   {
     slug: "business-design",
@@ -211,7 +231,7 @@ export const disciplines: Discipline[] = [
       { icon: "google-slides", name: "Google Slides" },
       { icon: "figma", name: "Figma" },
     ],
-    projectsNote: "[PROJECTS THAT USED THIS]",
+    projects: ["KUDUSURE"],
   },
   {
     slug: "prototyping",
@@ -226,7 +246,7 @@ export const disciplines: Discipline[] = [
       { icon: "replit", name: "Replit" },
       { icon: "freecad", name: "FreeCAD" },
     ],
-    projectsNote: "[PROJECTS THAT USED THIS]",
+    projects: ["Audi eTron"],
   },
   {
     slug: "3d-product",
@@ -241,6 +261,6 @@ export const disciplines: Discipline[] = [
       { icon: "freecad", name: "FreeCAD" },
       { icon: "davinci-resolve", name: "DaVinci Resolve" },
     ],
-    projectsNote: "[PROJECTS THAT USED THIS]",
+    projects: ["N1 AI controller", "Grandeur Gin", "AC Wines"],
   },
 ];

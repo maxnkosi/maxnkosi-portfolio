@@ -755,6 +755,33 @@ button:focus-visible {
 .dsmall {
   font-size: var(--text-small);
 }
+.dfg {
+  color: var(--fg);
+}
+/* Contact page list and the Contact links (canvas 1796992594-e133) */
+.clist a {
+  color: var(--fg);
+  transition: color var(--ease-fast);
+}
+.clist a:hover {
+  color: var(--accent);
+}
+.ctab {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--fg);
+  font-size: var(--text-small);
+  transition: color var(--ease-fast);
+}
+.ctab:hover {
+  color: var(--accent);
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
 .dtools-label {
   margin-bottom: 12px;
 }
