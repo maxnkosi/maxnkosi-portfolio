@@ -84,16 +84,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "N1 AI controller",
-    wordmark: "normol",
-    role: "[YOUR ROLE]",
-    category: "3D product",
-    summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
-    year: "[YEAR]",
-    image: "n1-ai-controller",
-    imageAlt: "N1 AI controller project image",
-  },
-  {
     name: "Wetility",
     wordmark: "wetility",
     role: "Sole Product Designer",
@@ -104,6 +94,16 @@ export const projects: Project[] = [
     imageAlt: "Wetility project screen",
     darkTop: true,
     darkBottom: true,
+  },
+  {
+    name: "N1 AI controller",
+    wordmark: "normol",
+    role: "[YOUR ROLE]",
+    category: "3D product",
+    summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
+    year: "[YEAR]",
+    image: "n1-ai-controller",
+    imageAlt: "N1 AI controller project image",
   },
   {
     name: "Capitec Bank App",
