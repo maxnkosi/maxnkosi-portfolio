@@ -77,6 +77,7 @@ export const projects: Project[] = [
   },
   {
     name: "N1 AI controller",
+    wordmark: "normol",
     role: "[YOUR ROLE]",
     summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
     year: "[YEAR]",
@@ -105,7 +106,14 @@ export const projects: Project[] = [
     imageAlt: "Audi eTron project image",
   },
   { name: "Skye.ai", role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
-  { name: "KUDUSURE", role: "[YOUR ROLE]", category: "Brand identity", summary: "[ONE LINE ABOUT KUDUSURE]", year: "2026" },
+  {
+    name: "KUDUSURE",
+    wordmark: "kudusure",
+    role: "[YOUR ROLE]",
+    category: "Brand identity",
+    summary: "[ONE LINE ABOUT KUDUSURE]",
+    year: "2026",
+  },
   {
     name: "Grandeur Gin",
     role: "[YOUR ROLE]",
