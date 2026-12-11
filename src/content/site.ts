@@ -106,17 +106,6 @@ export const projects: Project[] = [
     darkBottom: true,
   },
   {
-    name: "Audi eTron",
-    wordmark: "audi",
-    role: "[YOUR ROLE]",
-    category: "HMI design concept",
-    summary: "[ONE LINE ABOUT AUDI ETRON]",
-    year: "[YEAR]",
-    image: "audi-etron",
-    imageAlt: "Audi eTron project image",
-    embed: { src: "/embeds/audi-hmi.html", title: "Audi e-tron HMI, live instrument cluster" },
-    explore: true,
-  },  {
     name: "Capitec Bank App",
     wordmark: "capitec",
     role: "[YOUR ROLE]",
@@ -129,7 +118,18 @@ export const projects: Project[] = [
     darkBottom: true,
   },
 
-  { name: "Skye.ai", role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
+  {
+    name: "Audi eTron",
+    wordmark: "audi",
+    role: "[YOUR ROLE]",
+    category: "HMI design concept",
+    summary: "[ONE LINE ABOUT AUDI ETRON]",
+    year: "[YEAR]",
+    image: "audi-etron",
+    imageAlt: "Audi eTron project image",
+    embed: { src: "/embeds/audi-hmi.html", title: "Audi e-tron HMI, live instrument cluster" },
+    explore: true,
+  },  { name: "Skye.ai", role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
   {
     name: "KUDUSURE",
     wordmark: "kudusure",
