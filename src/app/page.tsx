@@ -62,6 +62,11 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <div className="work-more">
+          <button type="button" className="vbtn">
+            View All Projects
+          </button>
+        </div>
       </section>
 
       <section className="biglogo" aria-hidden="true">
