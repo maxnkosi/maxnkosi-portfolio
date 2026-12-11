@@ -106,17 +106,6 @@ export const projects: Project[] = [
     imageAlt: "N1 AI controller project image",
   },
   {
-    name: "Capitec Bank App",
-    role: "[YOUR ROLE]",
-    category: "App design case study",
-    summary: "[ONE LINE ABOUT CAPITEC BANK APP]",
-    year: "2023",
-    image: "capitec",
-    imageAlt: "Capitec Bank App project image",
-    darkTop: true,
-    darkBottom: true,
-  },
-  {
     name: "Audi eTron",
     wordmark: "audi",
     role: "[YOUR ROLE]",
@@ -127,7 +116,18 @@ export const projects: Project[] = [
     imageAlt: "Audi eTron project image",
     embed: { src: "/embeds/audi-hmi.html", title: "Audi e-tron HMI, live instrument cluster" },
     explore: true,
+  },  {
+    name: "Capitec Bank App",
+    role: "[YOUR ROLE]",
+    category: "App design case study",
+    summary: "[ONE LINE ABOUT CAPITEC BANK APP]",
+    year: "2023",
+    image: "capitec",
+    imageAlt: "Capitec Bank App project image",
+    darkTop: true,
+    darkBottom: true,
   },
+
   { name: "Skye.ai", role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
   {
     name: "KUDUSURE",
