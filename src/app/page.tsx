@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Band, DrawingColumns } from "@/components/Bands";
 import { PaintedLogo } from "@/components/PaintedLogo";
 import { RefractFilter } from "@/components/PauseOffscreen";
@@ -27,7 +28,12 @@ export default function Home() {
           <Band name="hero" hero drawings={false}>
             <div className="hero-bar">
               <PaintedLogo />
-              <ThemeToggle />
+              <div className="hero-actions">
+                <Link href="/contact" className="ctab">
+                  Contact
+                </Link>
+                <ThemeToggle />
+              </div>
             </div>
           </Band>
         </header>
@@ -78,6 +84,11 @@ export default function Home() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link href="/contact" className="ctab">
+                  All contact details
+                </Link>
+              </li>
             </ul>
           </div>
         </section>

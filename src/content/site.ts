@@ -15,7 +15,7 @@ export const site = {
 } as const;
 
 export const intro = {
-  headline: "Design generalist.",
+  headline: "Design Generalist.",
   tagline: "Designing products and telling stories like every project is a debut album.",
   bio: "Max Nkosi is a design generalist working across product design, systems design, engineering and business design. He was the sole product designer on Wetility and Imali SA. His work runs from interface and prototype to 3D and video. Open to client projects, collaborations and talks.",
 } as const;
@@ -29,6 +29,22 @@ export const contact = {
     { label: "YouTube", href: "https://www.youtube.com/@maxnkosi_" },
     { label: "GitHub", href: "https://github.com/maxnkosi" },
   ],
+} as const;
+
+/** The contact page (/contact). Rows are label, value and optional link. */
+export const contactPage = {
+  headline: "Let's make the next one.",
+  line: "Projects, collabs, talks: DMs open.",
+  rows: [
+    { label: "Email", value: "[YOUR EMAIL]" },
+    { label: "Phone", value: "[YOUR PHONE NUMBER]" },
+    { label: "Instagram", value: "@maxnkosi_", href: "https://www.instagram.com/maxnkosi_" },
+    { label: "TikTok", value: "@maxnkosi_", href: "https://www.tiktok.com/@maxnkosi_" },
+    { label: "YouTube", value: "@maxnkosi_", href: "https://www.youtube.com/@maxnkosi_" },
+    { label: "LinkedIn", value: "Makabongwe Hlomendlini [LINKEDIN URL]" },
+    { label: "GitHub", value: "maxnkosi", href: "https://github.com/maxnkosi" },
+    { label: "Location", value: "[YOUR LOCATION]" },
+  ] as { label: string; value: string; href?: string }[],
 } as const;
 
 /** Meta description for the home page (the first sentence of the bio). */
@@ -54,34 +70,111 @@ export type Project = {
   imageAlt?: string;
   /** CSS object-position for the image inside the card. */
   imagePosition?: string;
-  /** True when the image is light, so the text and logo on it are dark. */
-  lightImage?: boolean;
+  /** Image cards: dark text and logo in the top bar (the image is light there). */
+  darkTop?: boolean;
+  /** Image cards: dark text at the bottom, with the lightened blur (the image is light there). */
+  darkBottom?: boolean;
+  /** Image cards: darken the blur under white text where the image bottom is light. */
+  darkenBlur?: boolean;
+  /** Live HTML thumbnail shown over the image, from public/embeds. */
+  embed?: { src: string; title: string };
+  /** Show the "Explore" button on the card (no action until project pages exist). */
+  explore?: boolean;
 };
 
 export const projects: Project[] = [
   {
     name: "Wetility",
     wordmark: "wetility",
-    role: "Sole product designer",
+    role: "Sole Product Designer",
+    category: "Website case study",
     summary: "[ONE LINE ABOUT WETILITY]",
-    year: "[YEAR]",
+    year: "2025",
     image: "wetility",
-    lightImage: true,
     imageAlt: "Wetility project screen",
+    darkTop: true,
+    darkBottom: true,
   },
   {
-    name: "Imali",
-    role: "Sole product designer",
-    summary: "[ONE LINE ABOUT IMALI]",
+    name: "N1 AI controller",
+    wordmark: "normol",
+    role: "[YOUR ROLE]",
+    category: "3D product",
+    summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
     year: "[YEAR]",
-    image: "imali",
-    imageAlt: "Imali project screen",
-    imagePosition: "center top",
+    image: "n1-ai-controller",
+    imageAlt: "N1 AI controller project image",
   },
-  { name: "[PROJECT 3]", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT THIS PROJECT]", year: "[YEAR]" },
-  { name: "[PROJECT 4]", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT THIS PROJECT]", year: "[YEAR]" },
-  { name: "[PROJECT 5]", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT THIS PROJECT]", year: "[YEAR]" },
-  { name: "[PROJECT 6]", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT THIS PROJECT]", year: "[YEAR]" },
+  {
+    name: "Capitec Bank App",
+    role: "[YOUR ROLE]",
+    category: "App design case study",
+    summary: "[ONE LINE ABOUT CAPITEC BANK APP]",
+    year: "2023",
+    image: "capitec",
+    imageAlt: "Capitec Bank App project image",
+    darkTop: true,
+    darkBottom: true,
+  },
+  {
+    name: "Audi eTron",
+    wordmark: "audi",
+    role: "[YOUR ROLE]",
+    category: "HMI design concept",
+    summary: "[ONE LINE ABOUT AUDI ETRON]",
+    year: "[YEAR]",
+    image: "audi-etron",
+    imageAlt: "Audi eTron project image",
+    embed: { src: "/embeds/audi-hmi.html", title: "Audi e-tron HMI, live instrument cluster" },
+    explore: true,
+  },
+  { name: "Skye.ai", role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
+  {
+    name: "KUDUSURE",
+    wordmark: "kudusure",
+    role: "[YOUR ROLE]",
+    category: "Brand identity",
+    summary: "[ONE LINE ABOUT KUDUSURE]",
+    year: "2026",
+  },
+  {
+    name: "Grandeur Gin",
+    role: "[YOUR ROLE]",
+    category: "Redesign",
+    summary: "[ONE LINE ABOUT GRANDEUR GIN]",
+    year: "[YEAR]",
+    image: "grandeur-gin",
+    imageAlt: "Grandeur Gin project image",
+  },
+  {
+    name: "VW Polo",
+    wordmark: "volkswagen",
+    role: "[YOUR ROLE]",
+    category: "Product photography",
+    summary: "[ONE LINE ABOUT VW POLO]",
+    year: "2023",
+    image: "vw-polo",
+    imageAlt: "VW Polo product photo",
+  },
+  {
+    name: "AC Wines",
+    role: "Sole Product Designer",
+    category: "3D product",
+    summary: "[ONE LINE ABOUT AC WINES]",
+    year: "[YEAR]",
+    image: "ac-wines",
+    imageAlt: "AC Wines project image",
+    darkenBlur: true,
+  },
+  {
+    name: "uQiqa",
+    role: "[YOUR ROLE]",
+    category: "Artwork",
+    summary: "[ONE LINE ABOUT uQiqa]",
+    year: "[YEAR]",
+    image: "uqiqa",
+    imageAlt: "uQiqa project image",
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -98,7 +191,8 @@ export type Discipline = {
   practices: string[];
   /** Files in src/design/icons/, with their display names. */
   tools: { icon: string; name: string }[];
-  projectsNote: string;
+  /** Project names shown after "Projects:"; a string is a placeholder line. */
+  projects: string[] | string;
 };
 
 export const disciplines: Discipline[] = [
@@ -115,7 +209,7 @@ export const disciplines: Discipline[] = [
       { icon: "obsidian", name: "Obsidian" },
       { icon: "github", name: "GitHub" },
     ],
-    projectsNote: "[PROJECTS THAT USED THIS]",
+    projects: ["Wetility", "Capitec Bank App", "Skye.ai"],
   },
   {
     slug: "engineering",
@@ -130,7 +224,7 @@ export const disciplines: Discipline[] = [
       { icon: "replit", name: "Replit" },
       { icon: "claude", name: "Claude" },
     ],
-    projectsNote: "[PROJECTS THAT USED THIS]",
+    projects: "[PROJECTS THAT USED THIS]",
   },
   {
     slug: "business-design",
@@ -145,7 +239,7 @@ export const disciplines: Discipline[] = [
       { icon: "google-slides", name: "Google Slides" },
       { icon: "figma", name: "Figma" },
     ],
-    projectsNote: "[PROJECTS THAT USED THIS]",
+    projects: ["KUDUSURE"],
   },
   {
     slug: "prototyping",
@@ -160,7 +254,7 @@ export const disciplines: Discipline[] = [
       { icon: "replit", name: "Replit" },
       { icon: "freecad", name: "FreeCAD" },
     ],
-    projectsNote: "[PROJECTS THAT USED THIS]",
+    projects: ["Audi eTron"],
   },
   {
     slug: "3d-product",
@@ -175,6 +269,6 @@ export const disciplines: Discipline[] = [
       { icon: "freecad", name: "FreeCAD" },
       { icon: "davinci-resolve", name: "DaVinci Resolve" },
     ],
-    projectsNote: "[PROJECTS THAT USED THIS]",
+    projects: ["N1 AI controller", "Grandeur Gin", "AC Wines"],
   },
 ];

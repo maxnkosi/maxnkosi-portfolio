@@ -511,22 +511,22 @@ button:focus-visible {
   color: var(--on-image);
 }
 .card-category {
-  font-size: var(--text-small);
+  font-size: 12px;
   color: var(--dim);
 }
 .card--image .card-category {
   color: var(--on-image-dim);
 }
-/* Dark text and logo on a light image (canvas 1796929495-ae5c) */
-.card.card--light .card-top,
-.card.card--light .card-body {
+/* Dark text and logo where the image is light (canvas 1796989970-761b) */
+.card.card--dark-top .card-top,
+.card.card--dark-bottom .card-body {
   color: #111111;
 }
-.card.card--light .card-category {
+.card.card--dark-top .card-category {
   color: rgba(17, 17, 17, 0.62);
 }
-.card.card--light .card-role,
-.card.card--light .card-meta {
+.card.card--dark-bottom .card-role,
+.card.card--dark-bottom .card-meta {
   color: rgba(17, 17, 17, 0.66);
 }
 .card-head {
@@ -575,7 +575,7 @@ button:focus-visible {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 38%;
+  height: 19%;
   pointer-events: none;
 }
 .pbk1 {
@@ -602,13 +602,21 @@ button:focus-visible {
   -webkit-mask: linear-gradient(to bottom, transparent 68%, #000 100%);
   mask: linear-gradient(to bottom, transparent 68%, #000 100%);
 }
-.card--light .pbk3 {
+.card--dark-bottom .pbk3 {
   -webkit-backdrop-filter: blur(9px) contrast(0.6) brightness(1.25);
   backdrop-filter: blur(9px) contrast(0.6) brightness(1.25);
 }
-.card--light .pbk4 {
+.card--dark-bottom .pbk4 {
   -webkit-backdrop-filter: blur(18px) contrast(0.25) brightness(1.7);
   backdrop-filter: blur(18px) contrast(0.25) brightness(1.7);
+}
+.card--darken-blur .pbk3 {
+  -webkit-backdrop-filter: blur(9px) brightness(0.78);
+  backdrop-filter: blur(9px) brightness(0.78);
+}
+.card--darken-blur .pbk4 {
+  -webkit-backdrop-filter: blur(18px) brightness(0.5);
+  backdrop-filter: blur(18px) brightness(0.5);
 }
 
 /* ---------------------------------------------------------------- Contact + footer */
@@ -745,6 +753,33 @@ button:focus-visible {
 .dsmall {
   font-size: var(--text-small);
 }
+.dfg {
+  color: var(--fg);
+}
+/* Contact page list and the Contact links (canvas 1796992594-e133) */
+.clist a {
+  color: var(--fg);
+  transition: color var(--ease-fast);
+}
+.clist a:hover {
+  color: var(--accent);
+}
+.ctab {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--fg);
+  font-size: var(--text-small);
+  transition: color var(--ease-fast);
+}
+.ctab:hover {
+  color: var(--accent);
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
 .dtools-label {
   margin-bottom: 12px;
 }
@@ -814,3 +849,10 @@ button:focus-visible {
   position: relative;
   overflow-x: clip;
 }
+.card-embed{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:block;opacity:0;transition:opacity .5s}
+.card-embed.is-ready{opacity:1}
+@media (prefers-reduced-motion:reduce){.card-embed{transition:none}}
+/* Explore button on the Audi card (canvas 1797008388-dd84); no action until project pages exist */
+.xbtn{position:absolute;left:50%;top:13%;transform:translateX(-50%);z-index:2;font:400 13px/1 var(--font-sans);color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:10px 18px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:color .2s ease,border-color .2s ease}
+.xbtn:hover{color:#ff6a1a;border-color:#ff6a1a}
+.xbtn:focus-visible{outline:2px solid #ff6a1a;outline-offset:2px}

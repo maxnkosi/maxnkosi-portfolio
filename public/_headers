@@ -19,3 +19,9 @@
 
 /logo.svg
   Cache-Control: public, max-age=86400
+
+# Live project thumbnails are framed by the home page, so allow same-origin framing.
+/embeds/*
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+  Cache-Control: public, max-age=86400
