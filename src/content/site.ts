@@ -96,6 +96,7 @@ export const projects: Project[] = [
   },
   {
     name: "Audi eTron",
+    wordmark: "audi",
     role: "[YOUR ROLE]",
     category: "HMI design concept",
     summary: "[ONE LINE ABOUT AUDI ETRON]",
@@ -114,7 +115,14 @@ export const projects: Project[] = [
     image: "grandeur-gin",
     imageAlt: "Grandeur Gin project image",
   },
-  { name: "VW Polo", role: "[YOUR ROLE]", category: "Product photography", summary: "[ONE LINE ABOUT VW POLO]", year: "2023" },
+  {
+    name: "VW Polo",
+    wordmark: "volkswagen",
+    role: "[YOUR ROLE]",
+    category: "Product photography",
+    summary: "[ONE LINE ABOUT VW POLO]",
+    year: "2023",
+  },
   {
     name: "AC Wines",
     role: "Sole product designer",
