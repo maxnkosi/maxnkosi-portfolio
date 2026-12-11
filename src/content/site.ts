@@ -54,8 +54,10 @@ export type Project = {
   imageAlt?: string;
   /** CSS object-position for the image inside the card. */
   imagePosition?: string;
-  /** True when the image is light, so the text and logo on it are dark. */
-  lightImage?: boolean;
+  /** Image cards: dark text and logo in the top bar (the image is light there). */
+  darkTop?: boolean;
+  /** Image cards: dark text at the bottom, with the lightened blur (the image is light there). */
+  darkBottom?: boolean;
 };
 
 export const projects: Project[] = [
@@ -63,25 +65,50 @@ export const projects: Project[] = [
     name: "Wetility",
     wordmark: "wetility",
     role: "Sole product designer",
+    category: "Website case study",
     summary: "[ONE LINE ABOUT WETILITY]",
-    year: "[YEAR]",
+    year: "2025",
     image: "wetility",
-    lightImage: true,
     imageAlt: "Wetility project screen",
+    darkTop: true,
+    darkBottom: true,
+  },
+  { name: "N1 AI controller", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT N1 AI CONTROLLER]", year: "[YEAR]" },
+  {
+    name: "Capitec Bank App",
+    role: "[YOUR ROLE]",
+    category: "App design case study",
+    summary: "[ONE LINE ABOUT CAPITEC BANK APP]",
+    year: "2023",
+    image: "capitec",
+    imageAlt: "Capitec Bank App project image",
+    darkTop: true,
+    darkBottom: true,
   },
   {
-    name: "Imali",
-    role: "Sole product designer",
-    summary: "[ONE LINE ABOUT IMALI]",
+    name: "Audi eTron",
+    role: "[YOUR ROLE]",
+    category: "HMI design concept",
+    summary: "[ONE LINE ABOUT AUDI ETRON]",
     year: "[YEAR]",
-    image: "imali",
-    imageAlt: "Imali project screen",
-    imagePosition: "center top",
+    image: "audi-etron",
+    imageAlt: "Audi eTron project image",
   },
-  { name: "[PROJECT 3]", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT THIS PROJECT]", year: "[YEAR]" },
-  { name: "[PROJECT 4]", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT THIS PROJECT]", year: "[YEAR]" },
-  { name: "[PROJECT 5]", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT THIS PROJECT]", year: "[YEAR]" },
-  { name: "[PROJECT 6]", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT THIS PROJECT]", year: "[YEAR]" },
+  { name: "Skye.ai", role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
+  { name: "KUDUSURE", role: "[YOUR ROLE]", category: "Brand identity", summary: "[ONE LINE ABOUT KUDUSURE]", year: "2026" },
+  {
+    name: "Grandeur Gin",
+    role: "[YOUR ROLE]",
+    category: "Redesign",
+    summary: "[ONE LINE ABOUT GRANDEUR GIN]",
+    year: "[YEAR]",
+    image: "grandeur-gin",
+    imageAlt: "Grandeur Gin project image",
+    darkBottom: true,
+  },
+  { name: "VW Polo", role: "[YOUR ROLE]", category: "Product photography", summary: "[ONE LINE ABOUT VW POLO]", year: "2023" },
+  { name: "AC Wines", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT AC WINES]", year: "[YEAR]" },
+  { name: "uQiqa", role: "[YOUR ROLE]", summary: "[ONE LINE ABOUT uQiqa]", year: "[YEAR]" },
 ];
 
 // ---------------------------------------------------------------------------

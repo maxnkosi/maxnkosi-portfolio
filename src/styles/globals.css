@@ -511,22 +511,24 @@ button:focus-visible {
   color: var(--on-image);
 }
 .card-category {
-  font-size: var(--text-small);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--dim);
 }
 .card--image .card-category {
   color: var(--on-image-dim);
 }
-/* Dark text and logo on a light image (canvas 1796929495-ae5c) */
-.card.card--light .card-top,
-.card.card--light .card-body {
+/* Dark text and logo where the image is light (canvas 1796989970-761b) */
+.card.card--dark-top .card-top,
+.card.card--dark-bottom .card-body {
   color: #111111;
 }
-.card.card--light .card-category {
+.card.card--dark-top .card-category {
   color: rgba(17, 17, 17, 0.62);
 }
-.card.card--light .card-role,
-.card.card--light .card-meta {
+.card.card--dark-bottom .card-role,
+.card.card--dark-bottom .card-meta {
   color: rgba(17, 17, 17, 0.66);
 }
 .card-head {
@@ -602,11 +604,11 @@ button:focus-visible {
   -webkit-mask: linear-gradient(to bottom, transparent 68%, #000 100%);
   mask: linear-gradient(to bottom, transparent 68%, #000 100%);
 }
-.card--light .pbk3 {
+.card--dark-bottom .pbk3 {
   -webkit-backdrop-filter: blur(9px) contrast(0.6) brightness(1.25);
   backdrop-filter: blur(9px) contrast(0.6) brightness(1.25);
 }
-.card--light .pbk4 {
+.card--dark-bottom .pbk4 {
   -webkit-backdrop-filter: blur(18px) contrast(0.25) brightness(1.7);
   backdrop-filter: blur(18px) contrast(0.25) brightness(1.7);
 }

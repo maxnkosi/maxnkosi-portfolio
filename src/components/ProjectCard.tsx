@@ -3,9 +3,14 @@ import { designSvg } from "@/lib/design";
 import { ProjectImage } from "./ProjectImage";
 
 export function ProjectCard({ project }: { project: Project }) {
-  const hasImage = Boolean(project.image);
+  const cls = ["card"];
+  if (project.image) {
+    cls.push("card--image");
+    if (project.darkTop) cls.push("card--dark-top");
+    if (project.darkBottom) cls.push("card--dark-bottom");
+  }
   return (
-    <article className={hasImage ? (project.lightImage ? "card card--image card--light" : "card card--image") : "card"}>
+    <article className={cls.join(" ")}>
       {project.image ? (
         <>
           <ProjectImage image={project.image} alt={project.imageAlt ?? ""} position={project.imagePosition} />
