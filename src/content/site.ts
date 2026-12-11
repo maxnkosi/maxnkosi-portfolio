@@ -15,7 +15,7 @@ export const site = {
 } as const;
 
 export const intro = {
-  headline: "Design generalist.",
+  headline: "Design Generalist.",
   tagline: "Designing products and telling stories like every project is a debut album.",
   bio: "Max Nkosi is a design generalist working across product design, systems design, engineering and business design. He was the sole product designer on Wetility and Imali SA. His work runs from interface and prototype to 3D and video. Open to client projects, collaborations and talks.",
 } as const;
@@ -76,13 +76,15 @@ export type Project = {
   darkBottom?: boolean;
   /** Image cards: darken the blur under white text where the image bottom is light. */
   darkenBlur?: boolean;
+  /** Live HTML thumbnail shown over the image, from public/embeds. */
+  embed?: { src: string; title: string };
 };
 
 export const projects: Project[] = [
   {
     name: "Wetility",
     wordmark: "wetility",
-    role: "Sole product designer",
+    role: "Sole Product Designer",
     category: "Website case study",
     summary: "[ONE LINE ABOUT WETILITY]",
     year: "2025",
@@ -121,6 +123,7 @@ export const projects: Project[] = [
     year: "[YEAR]",
     image: "audi-etron",
     imageAlt: "Audi eTron project image",
+    embed: { src: "/embeds/audi-hmi.html", title: "Audi e-tron HMI, live instrument cluster" },
   },
   { name: "Skye.ai", role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
   {
@@ -147,10 +150,12 @@ export const projects: Project[] = [
     category: "Product photography",
     summary: "[ONE LINE ABOUT VW POLO]",
     year: "2023",
+    image: "vw-polo",
+    imageAlt: "VW Polo product photo",
   },
   {
     name: "AC Wines",
-    role: "Sole product designer",
+    role: "Sole Product Designer",
     category: "3D product",
     summary: "[ONE LINE ABOUT AC WINES]",
     year: "[YEAR]",

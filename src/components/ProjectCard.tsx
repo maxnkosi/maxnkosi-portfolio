@@ -15,6 +15,9 @@ export function ProjectCard({ project }: { project: Project }) {
       {project.image ? (
         <>
           <ProjectImage image={project.image} alt={project.imageAlt ?? ""} position={project.imagePosition} />
+          {project.embed && (
+            <iframe className="card-embed" src={project.embed.src} title={project.embed.title} loading="lazy" />
+          )}
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className={`pbk pbk${n}`} aria-hidden="true" />
           ))}
