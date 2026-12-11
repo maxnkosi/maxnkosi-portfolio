@@ -118,6 +118,7 @@ export const projects: Project[] = [
     explore: true,
   },  {
     name: "Capitec Bank App",
+    wordmark: "capitec",
     role: "[YOUR ROLE]",
     category: "App design case study",
     summary: "[ONE LINE ABOUT CAPITEC BANK APP]",
