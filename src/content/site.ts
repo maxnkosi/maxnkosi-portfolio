@@ -194,7 +194,7 @@ export type Discipline = {
   practices: string[];
   /** Files in src/design/icons/, with their display names. */
   tools: { icon: string; name: string }[];
-  /** Project names shown after "Projects:"; a string is a placeholder line. */
+  /** Project names (matching the work cards) shown in the Related projects row; a string is a placeholder. */
   projects: string[] | string;
 };
 
@@ -214,7 +214,8 @@ export const disciplines: Discipline[] = [
       { icon: "replit", name: "Replit" },
       { icon: "claude", name: "Claude" },
     ],
-    projects: "[PROJECTS THAT USED THIS]",
+    // KUDUSURE here is pending Max's confirmation (canvas 1797059210-e3f7).
+    projects: ["KUDUSURE"],
   },
   {
     slug: "systems-design",
