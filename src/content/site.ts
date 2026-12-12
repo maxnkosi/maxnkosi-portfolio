@@ -16,7 +16,7 @@ export const site = {
 
 export const intro = {
   headline: "Design Generalist.",
-  bio: "Max Nkosi is a design generalist working across product design, systems design, engineering and business design. He was the sole product designer on Wetility and Imali SA. His work runs from interface and prototype to 3D and video. Open to client projects, collaborations and talks.",
+  bio: "Max Nkosi is a design generalist in Johannesburg. He works across brand, systems, prototyping, business and product design, and builds his concepts as working prototypes: a live EV cluster in HTML, a desk controller for AI agents, a brand mark that runs in the browser. He was the sole product designer on Wetility. Open to client projects, collaborations and talks.",
 } as const;
 
 export const contact = {
@@ -48,7 +48,7 @@ export const contactPage = {
 
 /** Meta description for the home page (the first sentence of the bio). */
 export const homeDescription =
-  "Max Nkosi is a design generalist working across product design, systems design, engineering and business design.";
+  "Max Nkosi is a design generalist in Johannesburg.";
 
 // ---------------------------------------------------------------------------
 // Projects: the work grid, two per row. See README "Adding a project".
@@ -78,7 +78,7 @@ export type Project = {
   /** Image cards: darken the blur under white text where the image bottom is light. */
   darkenBlur?: boolean;
   /** Live HTML thumbnail shown over the image, from public/embeds. */
-  embed?: { src: string; title: string; /** The embed draws its own top bar and text: hide the card's. */ ownChrome?: boolean; /** Clicks inside this selector stay in the embed instead of opening href. */ pass?: string };
+  embed?: { src: string; title: string; /** The embed draws its own top bar and text: hide the card's. */ ownChrome?: boolean; /** Clicks inside this selector stay in the embed instead of opening href. */ pass?: string; /** CSS injected into the embed. */ css?: string };
   /** Show the "Explore" button on the card (no action until project pages exist). */
   explore?: boolean;
   /**
@@ -87,6 +87,8 @@ export type Project = {
    * empty lists for VW Polo and uQiqa still need Max to confirm.
    */
   cats?: string[];
+  /** false: shown on /projects only, not in the home grid (canvas 1797092859-ce0c). */
+  home?: boolean;
   /** Project page this card opens (whole card, Explore button and clicks in the live embed). */
   href?: string;
 };
@@ -103,6 +105,8 @@ export const projects: Project[] = [
     imageAlt: "Wetility project screen",
     darkTop: true,
     darkBottom: true,
+    // Live thumbnail over the image (canvas 1797092859-ce0c); a click anywhere opens the page.
+    embed: { src: "/embeds/wetility-thumbnail.html?embed", title: "Wetility, live card", ownChrome: true, css: ".hint{display:none !important}" },
   },
   {
     slug: "n1-ai-controller", href: "/projects/n1-ai-controller", name: "N1 AI controller", cats: ["product"],
@@ -113,6 +117,7 @@ export const projects: Project[] = [
     year: "2026",
     image: "n1-ai-controller",
     imageAlt: "N1 AI controller project image",
+    embed: { src: "/embeds/n1-thumbnail.html?embed", title: "N1 AI controller, live card", ownChrome: true },
   },
   {
     name: "Audi eTron", cats: ["prototyping"],
@@ -139,7 +144,7 @@ export const projects: Project[] = [
     darkTop: true,
     darkBottom: true,
   },
-  { slug: "skye-ai", href: "/projects/skye-ai", name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
+  { slug: "skye-ai", href: "/projects/skye-ai", home: false, name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
   {
     name: "KUDUSURE", cats: ["business", "engineering"],
     wordmark: "kudusure",
@@ -364,6 +369,45 @@ export const projectPageSections = [
   { heading: "Process", body: "[PROCESS NOTES]" },
   { heading: "Outcome", body: "[OUTCOME]" },
 ];
+
+/** Extras for generic project pages (canvas 1797092859-ce0c). With boards, the cover and the
+ *  [PROJECT IMAGES] box are dropped. Boards are 3840x2560, served as-is. */
+export const projectPageExtras: Record<string, {
+  stage?: { src: string; title: string; css: string; pill: string; hint: string };
+  boards?: { src: string; alt: string }[];
+}> = {
+  "n1-ai-controller": {
+    stage: {
+      src: "/embeds/n1-live.html",
+      title: "N1 AI controller, interactive model",
+      css: ".bar-top{display:none !important}",
+      pill: "Interactive model · Click the knob",
+      hint: "Live model. Click the knob to approve the waiting agent and the keys to switch views. Click inside, then scroll or use the arrow keys to turn the knob.",
+    },
+    boards: [
+      { src: "/projects/n1/n1-01-main.webp", alt: "Board: N1. A desk controller for your AI agents." },
+      { src: "/projects/n1/n1-02-layout.webp", alt: "Board: One knob, six keys, one screen. The N1 seen from above." },
+      { src: "/projects/n1/n1-03-glance.webp", alt: "Board: Who needs you, at a glance. Close-ups of the side screen and the knob display." },
+      { src: "/projects/n1/n1-04-metal.webp", alt: "Board: Brushed metal, soft edges. Two angles on the aluminium body." },
+      { src: "/projects/n1/n1-05-profile.webp", alt: "Board: Low on the desk. The N1 in profile." },
+      { src: "/projects/n1/n1-06-night.webp", alt: "Board: Made for late nights. The white N1 under a single light." },
+      { src: "/projects/n1/n1-07-desk.webp", alt: "Board: One cable, then it stays put. The N1 on a desk with its cable." },
+    ],
+  },
+  wetility: {
+    boards: [
+      { src: "/projects/wetility/wetility-01-wetility.webp", alt: "Board: Wetility, website case study, 2025. The design system in layers." },
+      { src: "/projects/wetility/wetility-02-system.webp", alt: "Board: One system, two modes. Colour, type and components in light and dark." },
+      { src: "/projects/wetility/wetility-03-icons.webp", alt: "Board: Icons drawn on one grid." },
+      { src: "/projects/wetility/wetility-04-navigation.webp", alt: "Board: Navigation that knows the roof. Main and secondary navigation." },
+      { src: "/projects/wetility/wetility-05-cards.webp", alt: "Board: Finance you can hold. The wallet and the PACE MONO plan card." },
+      { src: "/projects/wetility/wetility-06-selector.webp", alt: "Board: Power, one tap at a time. The power selector." },
+      { src: "/projects/wetility/wetility-07-journey.webp", alt: "Board: Mobile first, end to end. Five mobile screens." },
+      { src: "/projects/wetility/wetility-08-devices.webp", alt: "Board: One build, every screen. The site on a phone and a laptop." },
+      { src: "/projects/wetility/wetility-09-inhand.webp", alt: "Board: Designed for the phone it will be bought on. The site in hand." },
+    ],
+  },
+};
 
 // About page (canvas 1797061608-88da). Bracketed values are the canvas's placeholders.
 export const aboutPage = {

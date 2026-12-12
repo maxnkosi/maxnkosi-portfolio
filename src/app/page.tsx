@@ -52,7 +52,7 @@ export default function Home() {
 
       <section id="work" className="work" aria-label="Work">
         <ul className="work-grid">
-          {projects.map((p) => (
+          {projects.filter((p) => p.home !== false).map((p) => (
             <li key={p.name} style={{ display: "contents" }}>
               <ProjectCard project={p} />
             </li>

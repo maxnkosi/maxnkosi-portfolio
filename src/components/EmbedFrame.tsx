@@ -15,6 +15,7 @@ export function EmbedFrame({
   pass,
   pointer,
   css,
+  intercept,
   decorative,
   className = "card-embed",
 }: {
@@ -27,6 +28,8 @@ export function EmbedFrame({
   className?: string;
   /** CSS injected into the (same-origin) embed's document once it loads. */
   css?: string;
+  /** With href: catch every click in the capture phase, so the embed never reacts to it. */
+  intercept?: boolean;
   /** Background only: hidden from assistive tech, out of the tab order, no pointer events. */
   decorative?: boolean;
 }) {
@@ -65,12 +68,12 @@ export function EmbedFrame({
       if (!doc) return;
       wired.current = true;
       doc.documentElement.style.cursor = "pointer";
-      if (pass) {
+      if (pass !== undefined || intercept) {
         doc.addEventListener(
           "click",
           (ev) => {
             const t = ev.target as Element | null;
-            if (t?.closest?.(pass)) return;
+            if (pass && t?.closest?.(pass)) return;
             ev.stopPropagation();
             ev.preventDefault();
             router.push(href);

@@ -30,6 +30,8 @@ export function ProjectCard({ project }: { project: Project }) {
               title={project.embed.title}
               href={project.href}
               pass={project.embed.pass}
+              css={project.embed.css}
+              intercept={project.embed.ownChrome}
             />
           )}
           {chrome &&

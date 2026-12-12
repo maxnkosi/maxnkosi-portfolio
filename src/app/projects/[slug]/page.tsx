@@ -2,8 +2,9 @@ import { notFound } from "next/navigation";
 import { BackLink } from "@/components/BackLink";
 import { Logo } from "@/components/Logo";
 import { MenuButton } from "@/components/Menu";
+import { LiveStage } from "@/components/LiveStage";
 import { ProjectImage } from "@/components/ProjectImage";
-import { projectPageSections, projects, site } from "@/content/site";
+import { projectPageExtras, projectPageSections, projects, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 const pages = projects.filter((p) => p.slug);
@@ -22,12 +23,13 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata({ title: `${p.name}, ${site.name}`, description: `${p.name}: ${p.category ?? ""}`, path: `/projects/${slug}` });
 }
 
-// Generic project page, one template for the card-only projects (canvas 1797084639-5550, section.pgen).
+// Generic project page, one template for the card-only projects (canvas 1797084639-5550 and 1797092859-ce0c, section.pgen).
 // Everything comes from the project's card or is a placeholder.
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const p = pages.find((x) => x.slug === slug);
   if (!p) notFound();
+  const extra = projectPageExtras[slug] ?? {};
   const meta = [
     { label: "Category", value: p.category ?? "[PROJECT CATEGORY]" },
     { label: "Scope", value: "[SCOPE]" },
@@ -57,27 +59,47 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </ul>
       </div>
-      {p.image ? (
-        <figure className="pcover">
-          <ProjectImage
-            image={p.image}
-            alt={p.imageAlt ?? ""}
-            position={p.imagePosition}
-            priority
-            sizes="(max-width: 720px) calc(100vw - 40px), 640px"
-            className="pcover-media"
-          />
-        </figure>
-      ) : (
-        <figure className="pcover pcph">
-          <span>[PROJECT IMAGE]</span>
-        </figure>
+      {extra.stage && (
+        <div>
+          <LiveStage src={extra.stage.src} title={extra.stage.title} css={extra.stage.css} pill={extra.stage.pill} />
+          <p className="phint">{extra.stage.hint}</p>
+        </div>
       )}
-      <div className="pgal">
-        <figure className="pcph pwideph">
-          <span>[PROJECT IMAGES]</span>
-        </figure>
-      </div>
+      {extra.boards ? (
+        <div className="pgal pboards">
+          {extra.boards.map((b) => (
+            <figure className="pwide" key={b.src}>
+              {/* Boards ship unchanged (no resizing or re-encoding), so a plain img. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={b.src} alt={b.alt} width={3840} height={2560} loading="lazy" decoding="async" />
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <>
+          {p.image ? (
+            <figure className="pcover">
+              <ProjectImage
+                image={p.image}
+                alt={p.imageAlt ?? ""}
+                position={p.imagePosition}
+                priority
+                sizes="(max-width: 720px) calc(100vw - 40px), 640px"
+                className="pcover-media"
+              />
+            </figure>
+          ) : (
+            <figure className="pcover pcph">
+              <span>[PROJECT IMAGE]</span>
+            </figure>
+          )}
+          <div className="pgal">
+            <figure className="pcph pwideph">
+              <span>[PROJECT IMAGES]</span>
+            </figure>
+          </div>
+        </>
+      )}
       <div className="psecs">
         {projectPageSections.map((s) => (
           <div key={s.heading}>
