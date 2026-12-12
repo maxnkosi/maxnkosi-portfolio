@@ -293,12 +293,16 @@ export const audiPage = {
   poster: "audi-etron",
   embed: { src: "/embeds/audi-hmi-cluster.html", title: "Audi e-tron HMI cluster, live prototype" },
   hint: "Live prototype. Press Start to switch the car on, then hold the pedals (or the up and down arrow keys) to accelerate and brake. Switch between the Drive, Map, Media and Drive Mode views; Drive Mode has Eco, Comfort and Sport.",
-  // Max's finished mockup boards (canvas 1797056436-b6f2), served as-is from public/projects/audi/.
+  // Max's finished mockup boards (canvas 1797058127-7f0e), served as-is from public/projects/audi/.
   boards: [
     { src: "/projects/audi/audi-etron-hud-02-cabin.webp", alt: "Board: Only what the road needs. The cluster in Comfort mode at 187 km/h, seen over the steering wheel rim." },
-    { src: "/projects/audi/audi-etron-hud-03-wake.webp", alt: "Board: It wakes in white. The cluster going from Off to Self-check to Ready." },
+    { src: "/projects/audi/audi-etron-hud-03-wake.webp", alt: "Board: It wakes in white. The cluster going from Wake to Self-check to Ready." },
     { src: "/projects/audi/audi-etron-hud-04-modes.webp", alt: "Board: Three tempers. One face. The cluster in Sport, Comfort and Eco, stacked." },
     { src: "/projects/audi/audi-etron-hud-05-sport.webp", alt: "Board: It does not raise its voice. The cluster in Sport mode at 269 km/h." },
+    { src: "/projects/audi/audi-etron-hud-06-map.webp", alt: "Board: It knows the street. The cluster in Comfort mode with a street map drawn between the dials." },
+    { src: "/projects/audi/audi-etron-hud-07-media.webp", alt: "Board: Music, between the dials. The cluster showing the track playing, with its cover, title and progress line." },
+    { src: "/projects/audi/audi-etron-hud-08-sport-mode.webp", alt: "Board: Everything it has, at a glance. The Sport Mode view with G-force, battery and motor temperature, launch status and live power." },
+    { src: "/projects/audi/audi-etron-hud-09-warning-lamps.webp", alt: "Board: Every lamp, once. The cluster at rest with the full set of warning lamps lit." },
   ],
   sections: [
     { heading: "Brief", body: "[THE BRIEF]" },
