@@ -5,7 +5,7 @@ import { PaintedLogo } from "@/components/PaintedLogo";
 import { RefractFilter } from "@/components/PauseOffscreen";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Glow } from "@/components/ShaderBand";
-import { contact, homeDescription, intro, projects, site } from "@/content/site";
+import { contact, homeDescription, homeProjects, intro, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({ title: site.title, description: homeDescription, path: "/" });
@@ -52,7 +52,7 @@ export default function Home() {
 
       <section id="work" className="work" aria-label="Work">
         <ul className="work-grid">
-          {projects.filter((p) => p.home !== false).map((p) => (
+          {homeProjects.map((p) => (
             <li key={p.name} style={{ display: "contents" }}>
               <ProjectCard project={p} />
             </li>

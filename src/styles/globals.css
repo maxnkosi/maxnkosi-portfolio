@@ -1453,3 +1453,10 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 /* Wetility project page is white in both themes (canvas 1797093183-f543) */
 .ppage[data-d="wetility"]{background:#fff;color:#111;--fg:#111;--dim:rgba(17,17,17,.6);--rule:rgba(17,17,17,.12);--card:#f2f2f2;color-scheme:light}
 html:has(.ppage[data-d="wetility"]),html:has(.ppage[data-d="wetility"]) body{background:#fff}
+
+/* Live Wetility boards (canvas 1797093388-779d): the HTML board, 1920x1280, scaled over its webp poster. */
+.ppage .lboard{position:relative;aspect-ratio:3/2;overflow:hidden}
+.ppage .lboard>img{display:block;width:100%;height:100%;object-fit:cover}
+.lboard-frame{position:absolute;top:0;left:0;width:1920px;height:1280px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .4s ease;color-scheme:normal}
+.lboard-frame.is-ready{opacity:1}
+@media (prefers-reduced-motion:reduce){.lboard-frame{transition:none}}

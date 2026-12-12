@@ -371,11 +371,16 @@ export const projectPageSections = [
   { heading: "Outcome", body: "[OUTCOME]" },
 ];
 
+/** Home card order (canvas 1797093521-87b8): KUDUSURE and Capitec swap places on Home only; /projects keeps the list order. */
+export const homeOrder = ["Wetility", "N1 AI controller", "Audi eTron", "KUDUSURE", "Capitec Bank App", "Grandeur Gin", "VW Polo", "AC Wines", "uQiqa"];
+export const homeProjects = homeOrder.map((n) => projects.find((p) => p.name === n)!).filter((p) => p && p.home !== false);
+
 /** Extras for generic project pages (canvas 1797092859-ce0c). With boards, the cover and the
  *  [PROJECT IMAGES] box are dropped. Boards are 3840x2560, served as-is. */
 export const projectPageExtras: Record<string, {
   stage?: { src: string; title: string; css: string; pill: string; hint: string };
-  boards?: { src: string; alt: string }[];
+  /** live: a same-origin 1920x1280 HTML board drawn over the webp poster (canvas 1797093388-779d). */
+  boards?: { src: string; alt: string; live?: string }[];
 }> = {
   "n1-ai-controller": {
     stage: {
@@ -397,15 +402,15 @@ export const projectPageExtras: Record<string, {
   },
   wetility: {
     boards: [
-      { src: "/projects/wetility/wetility-01-wetility.webp", alt: "Board: Wetility, website case study, 2025. The design system in layers." },
-      { src: "/projects/wetility/wetility-02-system.webp", alt: "Board: One system, two modes. Colour, type and components in light and dark." },
-      { src: "/projects/wetility/wetility-03-icons.webp", alt: "Board: Icons drawn on one grid." },
-      { src: "/projects/wetility/wetility-04-navigation.webp", alt: "Board: Navigation that knows the roof. Main and secondary navigation." },
-      { src: "/projects/wetility/wetility-05-cards.webp", alt: "Board: Finance you can hold. The wallet and the PACE MONO plan card." },
-      { src: "/projects/wetility/wetility-06-selector.webp", alt: "Board: Power, one tap at a time. The power selector." },
-      { src: "/projects/wetility/wetility-07-journey.webp", alt: "Board: Mobile first, end to end. Five mobile screens." },
-      { src: "/projects/wetility/wetility-08-devices.webp", alt: "Board: One build, every screen. The site on a phone and a laptop." },
-      { src: "/projects/wetility/wetility-09-inhand.webp", alt: "Board: Designed for the phone it will be bought on. The site in hand." },
+      { src: "/projects/wetility/wetility-01-wetility.webp", live: "/embeds/wetility/wetility-board-01-wetility.html", alt: "Board: Wetility, website case study, 2025. The design system in layers." },
+      { src: "/projects/wetility/wetility-02-system.webp", live: "/embeds/wetility/wetility-board-02-system.html", alt: "Board: One system, two modes. Colour, type and components in light and dark." },
+      { src: "/projects/wetility/wetility-03-icons.webp", live: "/embeds/wetility/wetility-board-03-icons.html", alt: "Board: Icons drawn on one grid." },
+      { src: "/projects/wetility/wetility-04-navigation.webp", live: "/embeds/wetility/wetility-board-04-navigation.html", alt: "Board: Navigation that knows the roof. Main and secondary navigation." },
+      { src: "/projects/wetility/wetility-05-cards.webp", live: "/embeds/wetility/wetility-board-05-cards.html", alt: "Board: Finance you can hold. The wallet and the PACE MONO plan card." },
+      { src: "/projects/wetility/wetility-06-selector.webp", live: "/embeds/wetility/wetility-board-06-selector.html", alt: "Board: Power, one tap at a time. The power selector." },
+      { src: "/projects/wetility/wetility-07-journey.webp", live: "/embeds/wetility/wetility-board-07-journey.html", alt: "Board: Mobile first, end to end. Five mobile screens." },
+      { src: "/projects/wetility/wetility-08-devices.webp", live: "/embeds/wetility/wetility-board-08-devices.html", alt: "Board: One build, every screen. The site on a phone and a laptop." },
+      { src: "/projects/wetility/wetility-09-inhand.webp", live: "/embeds/wetility/wetility-board-09-inhand.html", alt: "Board: Designed for the phone it will be bought on. The site in hand." },
     ],
   },
 };

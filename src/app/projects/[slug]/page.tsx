@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { BackLink } from "@/components/BackLink";
 import { Logo } from "@/components/Logo";
 import { MenuButton } from "@/components/Menu";
+import { LiveBoard } from "@/components/LiveBoard";
 import { LiveStage } from "@/components/LiveStage";
 import { ProjectImage } from "@/components/ProjectImage";
 import { projectPageExtras, projectPageSections, projects, site } from "@/content/site";
@@ -67,7 +68,9 @@ export default async function ProjectPage({ params }: Props) {
       )}
       {extra.boards ? (
         <div className="pgal pboards">
-          {extra.boards.map((b) => (
+          {extra.boards.map((b) => b.live ? (
+            <LiveBoard key={b.src} src={b.src} alt={b.alt} live={b.live} />
+          ) : (
             <figure className="pwide" key={b.src}>
               {/* Boards ship unchanged (no resizing or re-encoding), so a plain img. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
