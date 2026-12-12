@@ -11,65 +11,48 @@ export const metadata = pageMetadata({
   path: `/projects/${page.slug}`,
 });
 
-// Mirrors the KUDUSURE project page in the design canvas (version 1797064621-6ae6).
+// Mirrors the KUDUSURE project page in the design canvas (version 1797064714-0fac).
 export default function KudusurePage() {
+  const [first, ...rest] = page.boards;
   return (
     <main id="main" className="dpage ppage">
-      <div className="dtop">
-        <Logo href="/" />
-        <div className="dtr">
-          <BackLink />
-          <MenuButton />
+      {/* Brand band: top bar, header and the live board 01 (canvas 1797064714-0fac). */}
+      <div className="kband">
+        <div className="dtop">
+          <Logo href="/" />
+          <div className="dtr">
+            <BackLink />
+            <MenuButton />
+          </div>
         </div>
-      </div>
-      <div className="phead">
-        <div>
-          <h1>{page.title}</h1>
-          <p className="plead">{page.lead}</p>
+        <div className="phead">
+          <div>
+            <h1>{page.title}</h1>
+            <p className="plead">{page.lead}</p>
+          </div>
+          <ul className="pmeta">
+            {page.meta.map((m) => (
+              <li key={m.label}>
+                <span>{m.label}</span>
+                <span>{m.value}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="pmeta">
-          {page.meta.map((m) => (
-            <li key={m.label}>
-              <span>{m.label}</span>
-              <span>{m.value}</span>
-            </li>
-          ))}
-        </ul>
+        <figure className="pwide klive">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={first.src} alt={first.alt} width={3840} height={2560} decoding="async" />
+          <EmbedFrame src={page.live.src} title={page.live.title} pointer className="kembed" />
+        </figure>
       </div>
       <div className="pgal pboards">
-        {page.boards.map((b, i) =>
-          i === 0 ? (
-            <figure className="pwide klive" key={b.src}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={b.src}
-                alt={b.alt}
-                width={3840}
-                height={2560}
-                decoding="async"
-              />
-              <EmbedFrame
-                src={page.live.src}
-                title={page.live.title}
-                pointer
-                className="kembed"
-              />
-            </figure>
-          ) : (
-            <figure className="pwide" key={b.src}>
-              {/* Boards ship unchanged (no resizing or re-encoding), so a plain img. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={b.src}
-                alt={b.alt}
-                width={3840}
-                height={2560}
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-          ),
-        )}
+        {rest.map((b) => (
+          <figure className="pwide" key={b.src}>
+            {/* Boards ship unchanged (no resizing or re-encoding), so a plain img. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={b.src} alt={b.alt} width={3840} height={2560} loading="lazy" decoding="async" />
+          </figure>
+        ))}
       </div>
       <div className="psecs">
         {page.sections.map((s) => (
