@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kudusure</title>
+<meta name="claude:search" content="A live 4:5 portfolio project card for maxnkosi.com showing the Kudusure brand identity: the lime logo assembles on deep teal over slowly breathing topographic contour lines, leans toward the pointer, and flips between the teal and lime colourways on click.">
+<style>
+  :root { --teal: #0c4651; --lime: #e6ff2a; }
+  html, body { margin: 0; height: 100%; background: #000; }
+  body { display: grid; place-items: center; overflow: hidden; font-family: Inter, "Inter Fallback", system-ui, sans-serif; }
+
+  /* ---- maxnkosi.com project card: 4:5, 14px radius, 1px #2c2c2e ---- */
+  .card { position: relative; width: min(100vw, 80vh); aspect-ratio: 4 / 5; border-radius: 14px; border: 1px solid #2c2c2e; background: var(--teal); overflow: hidden; isolation: isolate; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  html.embed .card { width: 100vw; height: 100vh; aspect-ratio: auto; border: 0; border-radius: 0; }
+  .card:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+  .stage, .scene, .scene svg, .topo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .topo { pointer-events: none; }
+  .scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 28.15%; z-index: 1; pointer-events: none;
+           background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.55)); transition: opacity .6s; }
+  .card-top, .card-body { position: absolute; left: 0; right: 0; z-index: 2; padding: 0 23px; color: rgba(255,255,255,.72); font-size: 13px; line-height: 1.3; pointer-events: none; transition: color .5s; }
+  .card-top { top: 21px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .card-title { margin: 0; font: 400 18px/1.2 Inter, "Inter Fallback", system-ui, sans-serif; letter-spacing: -.01em; color: #fff; transition: color .5s; }
+  .card-category { padding-top: 4px; }
+  .card-body { bottom: 21px; }
+  .card-role { display: block; margin-bottom: 12px; }
+  .card-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; }
+  .card-meta p { margin: 0; }
+  .hint { position: absolute; right: 23px; bottom: 50px; z-index: 2; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.45); opacity: 0; transition: opacity .4s, color .5s; pointer-events: none; }
+  .card:hover .hint { opacity: 1; }
+  .card.lime .card-top, .card.lime .card-body { color: rgba(12,70,81,.78); }
+  .card.lime .card-title { color: var(--teal); }
+  .card.lime .hint { color: rgba(12,70,81,.55); }
+  .card.lime .scrim { opacity: 0; }
+
+  /* ---- colourways ---- */
+  .scene.teal { --g: var(--teal); --f: var(--lime); --s: rgba(230,255,42,.055); }
+  .scene.lime { --g: var(--lime); --f: var(--teal); --s: rgba(12,70,81,.07); }
+  .scene { background: var(--g); }
+  .scene .mark, .scene .word { fill: var(--f); }
+  .scene.top { clip-path: circle(0 at var(--cx, 50%) var(--cy, 50%)); }
+  .scene.top.open { transition: clip-path .9s cubic-bezier(.7,0,.2,1); clip-path: circle(150% at var(--cx, 50%) var(--cy, 50%)); }
+
+  /* ---- logo build ---- */
+  .pc, .lt { transform-box: fill-box; }
+  .sq { transform-origin: 50% 50%; }
+  .cm { transform-origin: 50% 0%; }
+  .cv { transform-origin: 0% 50%; }
+  .lt { transform-origin: 50% 100%; }
+  .play .sq { animation: sqIn .7s cubic-bezier(.3,1.6,.5,1) both; }
+  .play .cm { animation: cmIn .8s .18s cubic-bezier(.3,1.5,.5,1) both; }
+  .play .cv { animation: cvIn .9s .34s cubic-bezier(.2,1.3,.3,1) both; }
+  .play .lt { animation: ltIn .8s calc(.62s + var(--i) * .055s) cubic-bezier(.2,.9,.25,1) both; }
+  @keyframes sqIn { from { transform: scale(0) rotate(-90deg); } to { transform: none; } }
+  @keyframes cmIn { from { transform: translateY(-120px) scale(.4); opacity: 0; } 40% { opacity: 1; } to { transform: none; } }
+  @keyframes cvIn { from { transform: translateX(-60px) scaleX(0); } to { transform: none; } }
+  @keyframes ltIn { from { transform: translateY(150px); } to { transform: none; } }
+
+  /* idle: the chevron nudges forward now and then; hover sends a wave through the word */
+  .live .cv { animation: nudge 6s 1.2s ease-in-out infinite; }
+  @keyframes nudge { 0%, 84%, 100% { transform: none; } 88% { transform: translateX(9px); } 92% { transform: translateX(-2px); } 95% { transform: none; } }
+  .wave .lt { animation: wave .9s calc(var(--i) * .05s) cubic-bezier(.3,.7,.3,1); }
+  @keyframes wave { 0%, 100% { transform: none; } 35% { transform: translateY(-14px); } 65% { transform: translateY(3px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .play .sq, .play .cm, .play .cv, .play .lt, .live .cv, .wave .lt { animation: none !important; }
+    .scene.top.open { transition: none; }
+  }
+</style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<article class="card" tabindex="0" aria-label="Kudusure brand identity: the logo assembles on deep teal and follows the pointer. Click or press Enter to flip between the teal and lime colourways.">
+  <div class="stage">
+    <div class="scene teal"><canvas class="topo" aria-hidden="true"></canvas><svg viewBox="0 0 1080 1350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g transform="translate(180 611)"><g class="mag">
+    <g class="mark">
+      <g class="pc sq"><path d="M0 0H45.3974V45.3974H0V0Z"/></g>
+      <g class="pc cm"><path d="M22.7 70.293C35.235 70.293 45.3965 80.4545 45.3965 92.9894L45.3974 102.071H45.3796C44.9006 116.694 32.8977 128.401 18.1586 128.401V115.234C7.79823 113.133 4.75766e-05 103.974 0 92.993V92.9894C0 80.4545 10.1615 70.2931 22.6965 70.293H22.7Z"/></g>
+      <g class="pc cv"><path d="M141.698 32.1003L109.598 64.2005L141.698 96.3008L109.598 128.4L45.3975 64.2005L109.598 0L141.698 32.1003Z"/></g>
+    </g>
+    <g class="word"><clipPath id="wclip-teal"><rect x="150" y="-40" width="600" height="190"/></clipPath>
+      <g clip-path="url(#wclip-teal)"><path class="lt" style="--i:0" d="M198.074 127.343C185.68 127.343 176.134 123.882 169.434 116.959C162.735 109.926 159.385 100.155 159.385 87.6499V42.4297H179.484V90.4971C179.484 96.0799 181.214 100.546 184.675 103.896C188.137 107.245 192.603 108.92 198.074 108.92C203.545 108.92 208.011 107.245 211.472 103.896C214.934 100.546 216.664 96.0799 216.664 90.4971V42.4297H236.762V87.6499C236.762 100.155 233.412 109.926 226.713 116.959C220.014 123.882 210.467 127.343 198.074 127.343Z"/><path class="lt" style="--i:1" d="M287.837 42.4311H308.938V0.560547H329.037V126.34H308.938V121.65C305.701 123.771 302.128 125.279 298.22 126.172C294.424 126.954 290.628 127.344 286.832 127.344C279.573 127.344 273.209 126.117 267.738 123.66C262.267 121.203 257.745 117.966 254.172 113.946C250.599 109.927 247.919 105.349 246.133 100.212C244.346 95.0763 243.453 89.7728 243.453 84.3016C243.453 78.4956 244.403 73.0804 246.301 68.0558C248.199 62.9198 250.99 58.4535 254.674 54.6573C258.359 50.861 262.938 47.9022 268.408 45.7808C273.991 43.5477 280.467 42.4311 287.837 42.4311ZM289.008 108.921C292.917 108.921 296.099 108.252 298.555 106.912C301.123 105.572 303.188 103.897 304.752 101.887C306.315 99.7658 307.376 97.4769 307.934 95.0205C308.604 92.5641 308.938 90.2194 308.938 87.9863V60.8541H285.491C280.579 60.8541 276.448 62.0823 273.098 64.5388C269.748 66.8835 267.292 69.8424 265.729 73.4154C264.165 76.8767 263.44 80.7287 263.551 84.9716C263.663 89.1028 264.668 92.955 266.566 96.5279C268.464 99.9892 271.256 102.948 274.94 105.404C278.736 107.749 283.426 108.921 289.008 108.921Z"/><path class="lt" style="--i:2" d="M374.552 127.343C362.158 127.343 352.612 123.882 345.912 116.959C339.213 109.926 335.863 100.155 335.863 87.6499V42.4297H355.96V90.4971C355.96 96.0799 357.692 100.546 361.153 103.896C364.615 107.245 369.081 108.92 374.552 108.92C380.023 108.92 384.489 107.245 387.95 103.896C391.412 100.546 393.142 96.0799 393.142 90.4971V42.4297H413.24V87.6499C413.24 100.155 409.89 109.926 403.191 116.959C396.492 123.882 386.945 127.343 374.552 127.343Z"/><path class="lt" style="--i:3" d="M440.029 64.8738C440.029 66.7719 441.202 68.3351 443.546 69.5633C446.003 70.7915 449.017 71.9638 452.59 73.0804C456.275 74.197 460.183 75.4251 464.315 76.765C468.557 77.9932 472.465 79.6681 476.038 81.7895C479.723 83.911 482.737 86.6465 485.082 89.9961C487.539 93.2341 488.766 97.3096 488.766 102.222C488.766 105.684 488.096 108.977 486.757 112.104C485.416 115.23 483.239 117.966 480.225 120.31C477.322 122.655 473.47 124.497 468.668 125.837C463.979 127.177 458.285 127.847 451.585 127.847C448.682 127.847 445.668 127.68 442.541 127.344C439.415 127.121 436.4 126.731 433.497 126.172C430.595 125.614 427.859 124.944 425.291 124.162C422.722 123.381 420.49 122.487 418.592 121.483L426.463 103.897C427.915 104.567 429.701 105.237 431.822 105.907C434.055 106.577 436.345 107.191 438.689 107.749C441.146 108.196 443.491 108.587 445.723 108.921C448.068 109.257 450.022 109.424 451.585 109.424C457.949 109.424 462.36 108.921 464.817 107.917C467.384 106.8 468.668 105.07 468.668 102.725C468.668 100.827 467.44 99.3193 464.984 98.2028C462.64 97.0862 459.624 96.0255 455.94 95.0206C452.367 94.0158 448.459 92.8992 444.216 91.6709C440.085 90.3311 436.177 88.6562 432.493 86.6465C428.92 84.6367 425.904 82.0686 423.449 78.9423C421.104 75.816 419.931 71.7965 419.931 66.8836C419.931 62.194 420.881 58.2304 422.779 54.9923C424.788 51.6427 427.413 48.963 430.65 46.9532C434 44.8317 437.852 43.3244 442.207 42.4312C446.673 41.4263 451.418 40.9238 456.442 40.9238C462.137 41.0355 467.161 41.6496 471.516 42.7662C475.982 43.8826 480.169 45.4459 484.077 47.4557L476.205 64.8738C473.972 63.4223 470.734 62.1383 466.491 61.0217C462.36 59.9052 457.615 59.3468 452.255 59.3468C450.915 59.3468 449.519 59.4586 448.068 59.6818C446.617 59.9052 445.277 60.2401 444.048 60.6867C442.932 61.1334 441.983 61.6917 441.202 62.3615C440.42 63.0315 440.029 63.8689 440.029 64.8738Z"/><path class="lt" style="--i:4" d="M532.548 127.343C520.154 127.343 510.607 123.882 503.908 116.959C497.208 109.926 493.859 100.155 493.859 87.6499V42.4297H513.957V90.4971C513.957 96.0799 515.688 100.546 519.149 103.896C522.61 107.245 527.076 108.92 532.548 108.92C538.019 108.92 542.485 107.245 545.946 103.896C549.408 100.546 551.138 96.0799 551.138 90.4971V42.4297H571.236V87.6499C571.236 100.155 567.886 109.926 561.186 116.959C554.488 123.882 544.941 127.343 532.548 127.343Z"/><path class="lt" style="--i:5" d="M577.927 126.17V65.2072C577.927 58.508 579.993 53.0369 584.124 48.7941C588.255 44.5511 594.34 42.4297 602.379 42.4297H627.502V60.8527H605.394C602.715 60.8527 600.817 61.4668 599.699 62.695C598.583 63.9233 598.024 65.5422 598.024 67.5521V126.17H577.927Z"/><path class="lt" style="--i:6" d="M719.319 96.8624C718.203 100.994 716.471 104.957 714.126 108.754C711.894 112.438 708.991 115.677 705.418 118.468C701.957 121.259 697.825 123.492 693.024 125.167C688.222 126.73 682.751 127.512 676.61 127.512C668.907 127.512 662.263 126.283 656.68 123.827C651.097 121.371 646.463 118.132 642.779 114.113C639.206 109.982 636.526 105.348 634.74 100.212C633.065 94.9643 632.228 89.6049 632.228 84.1337C632.228 78.6627 633.065 73.3591 634.74 68.2229C636.526 62.9752 639.206 58.3415 642.779 54.322C646.463 50.1907 651.097 46.8969 656.68 44.4405C662.263 41.9841 668.907 40.7559 676.61 40.7559C683.868 40.7559 690.177 41.9841 695.536 44.4405C700.896 46.8969 705.305 50.1907 708.767 54.322C712.34 58.3415 714.964 62.9752 716.639 68.2229C718.426 73.3591 719.319 78.6627 719.319 84.1337C719.319 85.1387 719.263 86.1994 719.151 87.3159C719.039 88.3208 718.928 89.3258 718.816 90.3306H652.661C653.889 95.3551 656.457 99.7654 660.364 103.562C664.273 107.246 669.688 109.089 676.61 109.089C681.97 109.089 686.436 107.972 690.009 105.739C693.582 103.394 696.318 100.435 698.216 96.8624H719.319ZM697.546 73.5824C695.983 69.4512 693.415 66.0457 689.842 63.366C686.381 60.5746 681.97 59.179 676.61 59.179C670.693 59.179 665.836 60.5746 662.039 63.366C658.355 66.1573 655.675 69.5628 654 73.5824H697.546Z"/></g></g>
+  </g></g>
+</svg></div>
+    <div class="scene lime"><canvas class="topo" aria-hidden="true"></canvas><svg viewBox="0 0 1080 1350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g transform="translate(180 611)"><g class="mag">
+    <g class="mark">
+      <g class="pc sq"><path d="M0 0H45.3974V45.3974H0V0Z"/></g>
+      <g class="pc cm"><path d="M22.7 70.293C35.235 70.293 45.3965 80.4545 45.3965 92.9894L45.3974 102.071H45.3796C44.9006 116.694 32.8977 128.401 18.1586 128.401V115.234C7.79823 113.133 4.75766e-05 103.974 0 92.993V92.9894C0 80.4545 10.1615 70.2931 22.6965 70.293H22.7Z"/></g>
+      <g class="pc cv"><path d="M141.698 32.1003L109.598 64.2005L141.698 96.3008L109.598 128.4L45.3975 64.2005L109.598 0L141.698 32.1003Z"/></g>
+    </g>
+    <g class="word"><clipPath id="wclip-lime"><rect x="150" y="-40" width="600" height="190"/></clipPath>
+      <g clip-path="url(#wclip-lime)"><path class="lt" style="--i:0" d="M198.074 127.343C185.68 127.343 176.134 123.882 169.434 116.959C162.735 109.926 159.385 100.155 159.385 87.6499V42.4297H179.484V90.4971C179.484 96.0799 181.214 100.546 184.675 103.896C188.137 107.245 192.603 108.92 198.074 108.92C203.545 108.92 208.011 107.245 211.472 103.896C214.934 100.546 216.664 96.0799 216.664 90.4971V42.4297H236.762V87.6499C236.762 100.155 233.412 109.926 226.713 116.959C220.014 123.882 210.467 127.343 198.074 127.343Z"/><path class="lt" style="--i:1" d="M287.837 42.4311H308.938V0.560547H329.037V126.34H308.938V121.65C305.701 123.771 302.128 125.279 298.22 126.172C294.424 126.954 290.628 127.344 286.832 127.344C279.573 127.344 273.209 126.117 267.738 123.66C262.267 121.203 257.745 117.966 254.172 113.946C250.599 109.927 247.919 105.349 246.133 100.212C244.346 95.0763 243.453 89.7728 243.453 84.3016C243.453 78.4956 244.403 73.0804 246.301 68.0558C248.199 62.9198 250.99 58.4535 254.674 54.6573C258.359 50.861 262.938 47.9022 268.408 45.7808C273.991 43.5477 280.467 42.4311 287.837 42.4311ZM289.008 108.921C292.917 108.921 296.099 108.252 298.555 106.912C301.123 105.572 303.188 103.897 304.752 101.887C306.315 99.7658 307.376 97.4769 307.934 95.0205C308.604 92.5641 308.938 90.2194 308.938 87.9863V60.8541H285.491C280.579 60.8541 276.448 62.0823 273.098 64.5388C269.748 66.8835 267.292 69.8424 265.729 73.4154C264.165 76.8767 263.44 80.7287 263.551 84.9716C263.663 89.1028 264.668 92.955 266.566 96.5279C268.464 99.9892 271.256 102.948 274.94 105.404C278.736 107.749 283.426 108.921 289.008 108.921Z"/><path class="lt" style="--i:2" d="M374.552 127.343C362.158 127.343 352.612 123.882 345.912 116.959C339.213 109.926 335.863 100.155 335.863 87.6499V42.4297H355.96V90.4971C355.96 96.0799 357.692 100.546 361.153 103.896C364.615 107.245 369.081 108.92 374.552 108.92C380.023 108.92 384.489 107.245 387.95 103.896C391.412 100.546 393.142 96.0799 393.142 90.4971V42.4297H413.24V87.6499C413.24 100.155 409.89 109.926 403.191 116.959C396.492 123.882 386.945 127.343 374.552 127.343Z"/><path class="lt" style="--i:3" d="M440.029 64.8738C440.029 66.7719 441.202 68.3351 443.546 69.5633C446.003 70.7915 449.017 71.9638 452.59 73.0804C456.275 74.197 460.183 75.4251 464.315 76.765C468.557 77.9932 472.465 79.6681 476.038 81.7895C479.723 83.911 482.737 86.6465 485.082 89.9961C487.539 93.2341 488.766 97.3096 488.766 102.222C488.766 105.684 488.096 108.977 486.757 112.104C485.416 115.23 483.239 117.966 480.225 120.31C477.322 122.655 473.47 124.497 468.668 125.837C463.979 127.177 458.285 127.847 451.585 127.847C448.682 127.847 445.668 127.68 442.541 127.344C439.415 127.121 436.4 126.731 433.497 126.172C430.595 125.614 427.859 124.944 425.291 124.162C422.722 123.381 420.49 122.487 418.592 121.483L426.463 103.897C427.915 104.567 429.701 105.237 431.822 105.907C434.055 106.577 436.345 107.191 438.689 107.749C441.146 108.196 443.491 108.587 445.723 108.921C448.068 109.257 450.022 109.424 451.585 109.424C457.949 109.424 462.36 108.921 464.817 107.917C467.384 106.8 468.668 105.07 468.668 102.725C468.668 100.827 467.44 99.3193 464.984 98.2028C462.64 97.0862 459.624 96.0255 455.94 95.0206C452.367 94.0158 448.459 92.8992 444.216 91.6709C440.085 90.3311 436.177 88.6562 432.493 86.6465C428.92 84.6367 425.904 82.0686 423.449 78.9423C421.104 75.816 419.931 71.7965 419.931 66.8836C419.931 62.194 420.881 58.2304 422.779 54.9923C424.788 51.6427 427.413 48.963 430.65 46.9532C434 44.8317 437.852 43.3244 442.207 42.4312C446.673 41.4263 451.418 40.9238 456.442 40.9238C462.137 41.0355 467.161 41.6496 471.516 42.7662C475.982 43.8826 480.169 45.4459 484.077 47.4557L476.205 64.8738C473.972 63.4223 470.734 62.1383 466.491 61.0217C462.36 59.9052 457.615 59.3468 452.255 59.3468C450.915 59.3468 449.519 59.4586 448.068 59.6818C446.617 59.9052 445.277 60.2401 444.048 60.6867C442.932 61.1334 441.983 61.6917 441.202 62.3615C440.42 63.0315 440.029 63.8689 440.029 64.8738Z"/><path class="lt" style="--i:4" d="M532.548 127.343C520.154 127.343 510.607 123.882 503.908 116.959C497.208 109.926 493.859 100.155 493.859 87.6499V42.4297H513.957V90.4971C513.957 96.0799 515.688 100.546 519.149 103.896C522.61 107.245 527.076 108.92 532.548 108.92C538.019 108.92 542.485 107.245 545.946 103.896C549.408 100.546 551.138 96.0799 551.138 90.4971V42.4297H571.236V87.6499C571.236 100.155 567.886 109.926 561.186 116.959C554.488 123.882 544.941 127.343 532.548 127.343Z"/><path class="lt" style="--i:5" d="M577.927 126.17V65.2072C577.927 58.508 579.993 53.0369 584.124 48.7941C588.255 44.5511 594.34 42.4297 602.379 42.4297H627.502V60.8527H605.394C602.715 60.8527 600.817 61.4668 599.699 62.695C598.583 63.9233 598.024 65.5422 598.024 67.5521V126.17H577.927Z"/><path class="lt" style="--i:6" d="M719.319 96.8624C718.203 100.994 716.471 104.957 714.126 108.754C711.894 112.438 708.991 115.677 705.418 118.468C701.957 121.259 697.825 123.492 693.024 125.167C688.222 126.73 682.751 127.512 676.61 127.512C668.907 127.512 662.263 126.283 656.68 123.827C651.097 121.371 646.463 118.132 642.779 114.113C639.206 109.982 636.526 105.348 634.74 100.212C633.065 94.9643 632.228 89.6049 632.228 84.1337C632.228 78.6627 633.065 73.3591 634.74 68.2229C636.526 62.9752 639.206 58.3415 642.779 54.322C646.463 50.1907 651.097 46.8969 656.68 44.4405C662.263 41.9841 668.907 40.7559 676.61 40.7559C683.868 40.7559 690.177 41.9841 695.536 44.4405C700.896 46.8969 705.305 50.1907 708.767 54.322C712.34 58.3415 714.964 62.9752 716.639 68.2229C718.426 73.3591 719.319 78.6627 719.319 84.1337C719.319 85.1387 719.263 86.1994 719.151 87.3159C719.039 88.3208 718.928 89.3258 718.816 90.3306H652.661C653.889 95.3551 656.457 99.7654 660.364 103.562C664.273 107.246 669.688 109.089 676.61 109.089C681.97 109.089 686.436 107.972 690.009 105.739C693.582 103.394 696.318 100.435 698.216 96.8624H719.319ZM697.546 73.5824C695.983 69.4512 693.415 66.0457 689.842 63.366C686.381 60.5746 681.97 59.179 676.61 59.179C670.693 59.179 665.836 60.5746 662.039 63.366C658.355 66.1573 655.675 69.5628 654 73.5824H697.546Z"/></g></g>
+  </g></g>
+</svg></div>
+  </div>
+  <div class="scrim"></div>
+  <div class="card-top"><h2 class="card-title">KUDUSURE</h2><span class="card-category">Brand identity</span></div>
+  <span class="hint">Click to flip</span>
+  <div class="card-body"><span class="card-role">Brand identity and motion</span><div class="card-meta"><p>A brand mark, built live in HTML</p><span>2026</span></div></div>
+</article>
+<script>
+(() => {
+  const card = document.querySelector('.card');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lime = false, busy = false;
+  const base = () => card.querySelector('.scene:not(.top)');
+
+  // build plays on load, then idles
+  const intro = (sc) => { sc.classList.remove('live'); sc.classList.add('play'); setTimeout(() => { sc.classList.remove('play'); sc.classList.add('live'); }, 1800); };
+  card.querySelector('.scene.lime').classList.add('top');
+  intro(card.querySelector('.scene.teal'));
+
+  // pointer: the mark leans toward the pointer (eased)
+  let tx = 0, ty = 0, x = 0, y = 0, inside = false;
+  card.addEventListener('pointermove', (e) => {
+    const r = card.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; inside = true;
+  });
+  card.addEventListener('pointerleave', () => { tx = ty = 0; inside = false; });
+  card.addEventListener('pointerenter', () => {
+    const w = base(); if (w.classList.contains('wave') || w.classList.contains('play')) return;
+    card.querySelectorAll('.scene').forEach(s => { s.classList.add('wave'); setTimeout(() => s.classList.remove('wave'), 1300); });
+  });
+  const tick = () => {
+    x += (tx - x) * .08; y += (ty - y) * .08;
+    card.querySelectorAll('.mag').forEach(g => g.setAttribute('transform', `translate(${(x * 36).toFixed(2)} ${(y * 30).toFixed(2)})`));
+    requestAnimationFrame(tick);
+  };
+  if (!reduce) tick();
+
+
+  // ---- topographic contour background ----
+  // Ported from PrequelUI Animate "TopographicLines" (MIT, https://prequeluianimate.terravidhal.me):
+  // marching squares over a slowly breathing field; the pointer raises a peak, clicks send ripples.
+  {
+    const CELL = 15, LEVELS = 13, SCALE = 170;
+    const ways = [...card.querySelectorAll('.scene')].map(sc => ({ cv: sc.querySelector('.topo'), col: sc.classList.contains('teal') ? '#e6ff2a' : '#0c4651', a: sc.classList.contains('teal') ? [.16, .36] : [.2, .42] }));
+    const P = { x: 0, y: 0, sx: 0, sy: 0, raise: 0, target: 0, placed: false };
+    let ripples = [], t = 0, W = 0, H = 0, dpr = 1;
+    const size = () => {
+      const r = card.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1);
+      ways.forEach(w => { w.cv.width = Math.round(W * dpr); w.cv.height = Math.round(H * dpr); });
+      draw();
+    };
+    const seg = (p, x, y, s, a, b, c, d, L) => {
+      const at = (f, to) => f === to ? .5 : (L - f) / (to - f);
+      const T = () => [x + at(a, b) * s, y], R = () => [x + s, y + at(b, c) * s], B = () => [x + at(d, c) * s, y + s], Lf = () => [x, y + at(a, d) * s];
+      const ln = (m, n) => { p.moveTo(m[0], m[1]); p.lineTo(n[0], n[1]); };
+      const code = (a > L ? 8 : 0) | (b > L ? 4 : 0) | (c > L ? 2 : 0) | (d > L ? 1 : 0);
+      switch (code) {
+        case 0: case 15: return;
+        case 1: case 14: return ln(Lf(), B());
+        case 2: case 13: return ln(B(), R());
+        case 3: case 12: return ln(Lf(), R());
+        case 4: case 11: return ln(T(), R());
+        case 6: case 9: return ln(T(), B());
+        case 7: case 8: return ln(Lf(), T());
+        default: {
+          const ctr = (a + b + c + d) / 4;
+          if ((code === 5) === ctr > L) { ln(Lf(), T()); ln(B(), R()); } else { ln(Lf(), B()); ln(T(), R()); }
+        }
+      }
+    };
+    function draw() {
+      if (W < 2) return;
+      const cols = Math.ceil(W / CELL) + 1, rows = Math.ceil(H / CELL) + 1, F = new Float32Array(cols * rows);
+      const tz = t * .00008, reach = Math.hypot(W, H) * .8;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const x = c * CELL, y = r * CELL, nx = x / SCALE, ny = y / SCALE;
+        let v = (Math.sin(nx * 1.7 + tz) * .55 + Math.sin(ny * 2.1 - tz * .8) * .45 + Math.sin((nx + ny) * 1.15 + tz * .55) * .3 + Math.sin(nx * 3.1 - ny * 2.3 + tz * 1.3) * .18) / 1.48;
+        if (P.raise > .001) v += P.raise * .95 * Math.exp(-Math.hypot(x - P.sx, y - P.sy) / 105);
+        for (const rp of ripples) {
+          const pr = Math.min(1, Math.max(0, (t - rp.start) / 2600)); if (pr >= 1) continue;
+          const dd = Math.hypot(x - rp.x, y - rp.y) - pr * reach;
+          v += .72 * (1 - pr) * Math.cos(dd / 58 * 1.8) * Math.exp(-(dd * dd) / (2 * 58 * 58));
+        }
+        F[r * cols + c] = v;
+      }
+      const minor = new Path2D(), major = new Path2D(), step = 1.8 / LEVELS;
+      for (let li = -LEVELS; li <= LEVELS; li++) {
+        const L = li * step, p = li % 5 === 0 ? major : minor;
+        for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+          const a = F[r * cols + c], b = F[r * cols + c + 1], cc = F[(r + 1) * cols + c + 1], d = F[(r + 1) * cols + c];
+          if (L < Math.min(a, b, cc, d) || L > Math.max(a, b, cc, d)) continue;
+          seg(p, c * CELL, r * CELL, CELL, a, b, cc, d, L);
+        }
+      }
+      for (const w of ways) {
+        const g = w.cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+        g.strokeStyle = w.col; g.lineCap = g.lineJoin = 'round';
+        g.globalAlpha = w.a[0]; g.lineWidth = 1; g.stroke(minor);
+        g.globalAlpha = w.a[1]; g.lineWidth = 1.4; g.stroke(major); g.globalAlpha = 1;
+      }
+    }
+    const pt = (e) => { const r = card.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    card.addEventListener('pointermove', (e) => { if (reduce) return; const [x, y] = pt(e); if (!P.placed) { P.sx = x; P.sy = y; P.placed = true; } P.x = x; P.y = y; P.target = 1; });
+    card.addEventListener('pointerleave', () => { P.target = 0; });
+    card.addEventListener('pointerdown', (e) => { if (reduce) return; const [x, y] = pt(e); ripples = [...ripples.slice(-3), { x, y, start: t }]; });
+    const topoObs = new ResizeObserver(size); topoObs.observe(card);
+    let last = performance.now(), wait = 0, vis = !document.hidden;
+    document.addEventListener('visibilitychange', () => { vis = !document.hidden; });
+    const loop = (now) => {
+      const dt = Math.min(64, now - last); last = now; wait += dt;
+      if (wait >= 33 && vis) {
+        t += wait; wait = 0;
+        P.sx += (P.x - P.sx) * .14; P.sy += (P.y - P.sy) * .14; P.raise += (P.target - P.raise) * .09;
+        ripples = ripples.filter(rp => t - rp.start < 2700);
+        draw();
+      }
+      requestAnimationFrame(loop);
+    };
+    if (!reduce) requestAnimationFrame(loop);
+  }
+
+  // click: circular reveal into the other colourway, the logo rebuilds inside it
+  const flip = (cx, cy) => {
+    if (busy) return; busy = true;
+    const top = card.querySelector('.scene.top');
+    top.style.setProperty('--cx', cx); top.style.setProperty('--cy', cy);
+    intro(top);
+    requestAnimationFrame(() => requestAnimationFrame(() => top.classList.add('open')));
+    lime = !lime; card.classList.toggle('lime', lime);
+    setTimeout(() => {
+      const old = base();
+      top.classList.remove('top', 'open'); top.style.removeProperty('--cx'); top.style.removeProperty('--cy');
+      old.classList.add('top'); old.classList.remove('live', 'play');
+      old.parentNode.appendChild(old);   // keep the hidden one on top for the next flip
+      busy = false;
+    }, reduce ? 50 : 950);
+  };
+  card.addEventListener('click', (e) => {
+    const r = card.getBoundingClientRect();
+    flip(((e.clientX - r.left) / r.width * 100) + '%', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+  card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip('50%', '50%'); } });
+})();
+</script>
+</body>
+</html>

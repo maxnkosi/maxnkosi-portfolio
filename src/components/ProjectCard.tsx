@@ -14,20 +14,34 @@ export function ProjectCard({ project }: { project: Project }) {
     if (project.darkenBlur) cls.push("card--darken-blur");
   }
   if (project.href) cls.push("pcard");
+  const chrome = !project.embed?.ownChrome;
   const inner = (
     <>
       {project.image ? (
         <>
-          <ProjectImage image={project.image} alt={project.imageAlt ?? ""} position={project.imagePosition} />
+          <ProjectImage
+            image={project.image}
+            alt={project.imageAlt ?? ""}
+            position={project.imagePosition}
+          />
           {project.embed && (
-            <EmbedFrame src={project.embed.src} title={project.embed.title} href={project.href} />
+            <EmbedFrame
+              src={project.embed.src}
+              title={project.embed.title}
+              href={project.href}
+            />
           )}
-          {[1, 2, 3, 4].map((n) => (
-            <div key={n} className={`pbk pbk${n}`} aria-hidden="true" />
-          ))}
+          {chrome &&
+            [1, 2, 3, 4].map((n) => (
+              <div key={n} className={`pbk pbk${n}`} aria-hidden="true" />
+            ))}
           {project.explore &&
             (project.href ? (
-              <Link href={project.href} className="xbtn" aria-label={`Explore ${project.name}`}>
+              <Link
+                href={project.href}
+                className="xbtn"
+                aria-label={`Explore ${project.name}`}
+              >
                 Explore
               </Link>
             ) : (
@@ -39,26 +53,39 @@ export function ProjectCard({ project }: { project: Project }) {
       ) : (
         <div className="card-empty">[PROJECT IMAGE]</div>
       )}
-      <div className="card-top">
-        {project.wordmark ? (
-          <h2
-            className="card-title card-title--mark"
-            dangerouslySetInnerHTML={{ __html: designSvg("brand", project.wordmark) }}
-          />
-        ) : (
-          <h2 className="card-title">{project.name}</h2>
-        )}
-        <span className="card-category">{project.category ?? "[PROJECT CATEGORY]"}</span>
-      </div>
-      <div className="card-body">
-        <div className={project.wordmark ? "card-head card-head--mark" : "card-head"}>
-          <span className="card-role">{project.role}</span>
-        </div>
-        <div className="card-meta">
-          <p>{project.summary}</p>
-          <span>{project.year}</span>
-        </div>
-      </div>
+      {!chrome && <h2 className="visually-hidden">{project.name}</h2>}
+      {chrome && (
+        <>
+          <div className="card-top">
+            {project.wordmark ? (
+              <h2
+                className="card-title card-title--mark"
+                dangerouslySetInnerHTML={{
+                  __html: designSvg("brand", project.wordmark),
+                }}
+              />
+            ) : (
+              <h2 className="card-title">{project.name}</h2>
+            )}
+            <span className="card-category">
+              {project.category ?? "[PROJECT CATEGORY]"}
+            </span>
+          </div>
+          <div className="card-body">
+            <div
+              className={
+                project.wordmark ? "card-head card-head--mark" : "card-head"
+              }
+            >
+              <span className="card-role">{project.role}</span>
+            </div>
+            <div className="card-meta">
+              <p>{project.summary}</p>
+              <span>{project.year}</span>
+            </div>
+          </div>
+        </>
+      )}
     </>
   );
   return project.href ? (

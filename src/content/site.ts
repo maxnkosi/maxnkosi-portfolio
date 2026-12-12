@@ -76,7 +76,7 @@ export type Project = {
   /** Image cards: darken the blur under white text where the image bottom is light. */
   darkenBlur?: boolean;
   /** Live HTML thumbnail shown over the image, from public/embeds. */
-  embed?: { src: string; title: string };
+  embed?: { src: string; title: string; /** The embed draws its own top bar and text: hide the card's. */ ownChrome?: boolean };
   /** Show the "Explore" button on the card (no action until project pages exist). */
   explore?: boolean;
   /**
@@ -145,6 +145,10 @@ export const projects: Project[] = [
     category: "Brand identity",
     summary: "[ONE LINE ABOUT KUDUSURE]",
     year: "2026",
+    image: "kudusure",
+    imageAlt: "KUDUSURE project image",
+    // Max's live thumbnail draws its own title, labels and text (canvas 1797063816-2cb7).
+    embed: { src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE brand identity, live thumbnail", ownChrome: true },
   },
   {
     name: "Grandeur Gin", cats: ["product"],
