@@ -76,7 +76,7 @@ export type Project = {
   /** Image cards: darken the blur under white text where the image bottom is light. */
   darkenBlur?: boolean;
   /** Live HTML thumbnail shown over the image, from public/embeds. */
-  embed?: { src: string; title: string; /** The embed draws its own top bar and text: hide the card's. */ ownChrome?: boolean };
+  embed?: { src: string; title: string; /** The embed draws its own top bar and text: hide the card's. */ ownChrome?: boolean; /** Clicks inside this selector stay in the embed instead of opening href. */ pass?: string };
   /** Show the "Explore" button on the card (no action until project pages exist). */
   explore?: boolean;
   /**
@@ -148,7 +148,8 @@ export const projects: Project[] = [
     image: "kudusure",
     imageAlt: "KUDUSURE project image",
     // Max's live thumbnail draws its own title, labels and text (canvas 1797063816-2cb7).
-    embed: { src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE brand identity, live thumbnail", ownChrome: true },
+    embed: { src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE brand identity, live thumbnail", ownChrome: true, pass: ".mark" },
+    href: "/projects/kudusure",
   },
   {
     name: "Grandeur Gin", cats: ["product"],
@@ -313,6 +314,33 @@ export const audiPage = {
     { src: "/projects/audi/audi-etron-hud-07-media.webp", alt: "Board: Music, between the dials. The cluster showing the track playing, with its cover, title and progress line." },
     { src: "/projects/audi/audi-etron-hud-08-sport-mode.webp", alt: "Board: Everything it has, at a glance. The Sport Mode view with G-force, battery and motor temperature, launch status and live power." },
     { src: "/projects/audi/audi-etron-hud-09-warning-lamps.webp", alt: "Board: Every lamp, once. The cluster at rest with the full set of warning lamps lit." },
+  ],
+  sections: [
+    { heading: "Brief", body: "[THE BRIEF]" },
+    { heading: "Process", body: "[PROCESS NOTES]" },
+    { heading: "Outcome", body: "[OUTCOME]" },
+  ],
+};
+
+// KUDUSURE project page (canvas 1797064524-f2bf). Boards are 3840x2560, served as-is.
+export const kudusurePage = {
+  slug: "kudusure",
+  title: "KUDUSURE",
+  lead: "A brand mark, built live in HTML.",
+  meta: [
+    { label: "Category", value: "Brand identity" },
+    { label: "Scope", value: "Brand identity and motion" },
+    { label: "Role", value: "[YOUR ROLE]" },
+    { label: "Year", value: "2026" },
+  ],
+  boards: [
+    { src: "/projects/kudusure/kudusure-01-main.webp", alt: "Board 01 Kudusure. The Kudusure lockup in lime on deep teal." },
+    { src: "/projects/kudusure/kudusure-02-mark.webp", alt: "Board 02 The mark. Three shapes, one K: a square, a comma and a chevron." },
+    { src: "/projects/kudusure/kudusure-03-colour.webp", alt: "Board 03 Colour. Deep teal #0C4651 and lime #E6FF2A." },
+    { src: "/projects/kudusure/kudusure-04-paper.webp", alt: "Board 04 On paper. Letterhead and business card." },
+    { src: "/projects/kudusure/kudusure-05-wear.webp", alt: "Board 05 Worn. Caps, tumblers and a polo shirt." },
+    { src: "/projects/kudusure/kudusure-06-street.webp", alt: "Board 06 On the street. Lime lettering on a brick wall and an embroidered patch." },
+    { src: "/projects/kudusure/kudusure-07-social.webp", alt: "Board 07 In the feed. Social posts that carry the K." },
   ],
   sections: [
     { heading: "Brief", body: "[THE BRIEF]" },

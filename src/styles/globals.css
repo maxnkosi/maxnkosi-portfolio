@@ -1410,3 +1410,7 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
   fill: currentColor;
   color: var(--fg);
 }
+
+/* Live-thumbnail card with no Explore button: its hidden title link is the keyboard
+   route to the page, so show focus on the whole card. */
+.card:has(.card-skip:focus-visible){outline:2px solid #ff6a1a;outline-offset:2px}

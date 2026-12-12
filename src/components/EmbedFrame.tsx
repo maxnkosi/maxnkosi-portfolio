@@ -5,8 +5,10 @@ import { useEffect, useRef, useState } from "react";
 /**
  * Live HTML thumbnail over the card's static poster image; fades in once loaded.
  * With href, a click inside the (same-origin) embed opens that page, as in the canvas.
+ * With pass, clicks inside that selector stay with the embed's own script; every other
+ * click is caught in the capture phase, so the embed never reacts to it.
  */
-export function EmbedFrame({ src, title, href }: { src: string; title: string; href?: string }) {
+export function EmbedFrame({ src, title, href, pass }: { src: string; title: string; href?: string; pass?: string }) {
   const [ready, setReady] = useState(false);
   const router = useRouter();
   const ref = useRef<HTMLIFrameElement>(null);
@@ -19,7 +21,21 @@ export function EmbedFrame({ src, title, href }: { src: string; title: string; h
       if (!doc) return;
       wired.current = true;
       doc.documentElement.style.cursor = "pointer";
-      doc.addEventListener("click", () => router.push(href));
+      if (pass) {
+        doc.addEventListener(
+          "click",
+          (ev) => {
+            const t = ev.target as Element | null;
+            if (t?.closest?.(pass)) return;
+            ev.stopPropagation();
+            ev.preventDefault();
+            router.push(href);
+          },
+          true,
+        );
+      } else {
+        doc.addEventListener("click", () => router.push(href));
+      }
     } catch {
       /* cross-origin: leave the embed as it is */
     }

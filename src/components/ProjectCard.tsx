@@ -29,6 +29,7 @@ export function ProjectCard({ project }: { project: Project }) {
               src={project.embed.src}
               title={project.embed.title}
               href={project.href}
+              pass={project.embed.pass}
             />
           )}
           {chrome &&
@@ -53,7 +54,16 @@ export function ProjectCard({ project }: { project: Project }) {
       ) : (
         <div className="card-empty">[PROJECT IMAGE]</div>
       )}
-      {!chrome && <h2 className="visually-hidden">{project.name}</h2>}
+      {!chrome && (
+        <h2 className="visually-hidden">
+          {/* Keyboard route to the page when the card has no visible Explore button. */}
+          {project.href && !project.explore ? (
+            <Link href={project.href} className="card-skip">{project.name}</Link>
+          ) : (
+            project.name
+          )}
+        </h2>
+      )}
       {chrome && (
         <>
           <div className="card-top">
