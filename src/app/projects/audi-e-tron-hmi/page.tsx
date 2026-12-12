@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { ProjectImage } from "@/components/ProjectImage";
 import { ScaledFrame } from "@/components/ScaledFrame";
 import { audiPage, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -10,7 +11,11 @@ export const metadata = pageMetadata({
   path: `/projects/${audiPage.slug}`,
 });
 
-// Mirrors the Audi project page in the design canvas (version 1797047314-9a27).
+// Gallery image widths: full content width, and a third of it above 860px.
+const WIDE = "calc(100vw - 40px)";
+const THIRD = "(max-width: 860px) calc(100vw - 40px), calc(33vw - 40px)";
+
+// Mirrors the Audi project page in the design canvas (version 1797047588-3470).
 export default function AudiPage() {
   return (
     <main id="main" className="dpage ppage">
@@ -39,6 +44,21 @@ export default function AudiPage() {
           <ScaledFrame src={audiPage.embed.src} title={audiPage.embed.title} />
         </div>
         <p className="phint">{audiPage.hint}</p>
+      </div>
+      <div className="pgal">
+        <figure className="pwide">
+          <ProjectImage image={audiPage.gallery.wide.image} alt={audiPage.gallery.wide.alt} className="pimg" sizes={WIDE} />
+        </figure>
+        {audiPage.gallery.rows.map((row, i) => (
+          <div className="prow" key={i}>
+            {row.map((f) => (
+              <figure key={f.image}>
+                <ProjectImage image={f.image} alt={f.alt} className="pimg" sizes={THIRD} />
+                <figcaption>{f.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ))}
       </div>
       <div className="psecs">
         {audiPage.sections.map((s) => (
