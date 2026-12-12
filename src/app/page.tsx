@@ -1,10 +1,10 @@
 import Link from "next/link";
+import { MenuButton } from "@/components/Menu";
 import { Band, DrawingColumns } from "@/components/Bands";
 import { PaintedLogo } from "@/components/PaintedLogo";
 import { RefractFilter } from "@/components/PauseOffscreen";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Glow } from "@/components/ShaderBand";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { contact, homeDescription, intro, projects, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -29,10 +29,7 @@ export default function Home() {
             <div className="hero-bar">
               <PaintedLogo />
               <div className="hero-actions">
-                <Link href="/contact" className="ctab">
-                  Contact
-                </Link>
-                <ThemeToggle />
+                <MenuButton />
               </div>
             </div>
           </Band>
@@ -45,7 +42,6 @@ export default function Home() {
                 <h1 id="intro-title" className="display">
                   {intro.headline}
                 </h1>
-                <p className="intro-tagline">{intro.tagline}</p>
               </div>
               <p className="intro-bio">{intro.bio}</p>
             </div>
@@ -62,6 +58,11 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <div className="work-more">
+          <Link href="/projects" className="vbtn">
+            View All Projects
+          </Link>
+        </div>
       </section>
 
       <section className="biglogo" aria-hidden="true">

@@ -1,16 +1,105 @@
 "use client";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
-/** Live HTML thumbnail over the card's static poster image; fades in once loaded. */
-export function EmbedFrame({ src, title }: { src: string; title: string }) {
+/**
+ * Live HTML thumbnail over the card's static poster image; fades in once loaded.
+ * With href, a click inside the (same-origin) embed opens that page, as in the canvas.
+ * With pass, clicks inside that selector stay with the embed's own script; every other
+ * click is caught in the capture phase, so the embed never reacts to it.
+ */
+export function EmbedFrame({
+  src,
+  title,
+  href,
+  pass,
+  pointer,
+  css,
+  decorative,
+  className = "card-embed",
+}: {
+  src: string;
+  title: string;
+  href?: string;
+  pass?: string;
+  /** Pointer cursor inside the embed even without href (the embed handles its own clicks). */
+  pointer?: boolean;
+  className?: string;
+  /** CSS injected into the (same-origin) embed's document once it loads. */
+  css?: string;
+  /** Background only: hidden from assistive tech, out of the tab order, no pointer events. */
+  decorative?: boolean;
+}) {
   const [ready, setReady] = useState(false);
+  const router = useRouter();
+  const ref = useRef<HTMLIFrameElement>(null);
+  const wired = useRef(false);
+  const styled = useRef(false);
+  const onReady = (el: HTMLIFrameElement) => {
+    if (css && !styled.current) {
+      try {
+        const doc = el.contentDocument;
+        if (doc) {
+          const st = doc.createElement("style");
+          st.textContent = css;
+          doc.head.appendChild(st);
+          styled.current = true;
+        }
+      } catch {
+        /* cross-origin */
+      }
+    }
+    setReady(true);
+    if (pointer && !href) {
+      try {
+        const doc = el.contentDocument;
+        if (doc) doc.documentElement.style.cursor = "pointer";
+      } catch {
+        /* cross-origin */
+      }
+      return;
+    }
+    if (!href || wired.current) return;
+    try {
+      const doc = el.contentDocument;
+      if (!doc) return;
+      wired.current = true;
+      doc.documentElement.style.cursor = "pointer";
+      if (pass) {
+        doc.addEventListener(
+          "click",
+          (ev) => {
+            const t = ev.target as Element | null;
+            if (t?.closest?.(pass)) return;
+            ev.stopPropagation();
+            ev.preventDefault();
+            router.push(href);
+          },
+          true,
+        );
+      } else {
+        doc.addEventListener("click", () => router.push(href));
+      }
+    } catch {
+      /* cross-origin: leave the embed as it is */
+    }
+  };
+  // The frame can finish loading before hydration attaches onLoad.
+  useEffect(() => {
+    const el = ref.current;
+    const doc = el?.contentDocument;
+    if (el && doc && doc.readyState === "complete" && doc.URL !== "about:blank") onReady(el);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <iframe
-      className={ready ? "card-embed is-ready" : "card-embed"}
+      ref={ref}
+      className={ready ? `${className} is-ready` : className}
       src={src}
       title={title}
       loading="lazy"
-      onLoad={() => setReady(true)}
+      {...(decorative ? { "aria-hidden": true, tabIndex: -1 } : {})}
+      onLoad={(e) => onReady(e.currentTarget)}
     />
   );
 }

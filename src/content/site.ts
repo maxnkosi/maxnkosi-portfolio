@@ -10,13 +10,12 @@ export const site = {
   title: "Max Nkosi, Design Generalist",
   jobTitle: "Design generalist",
   handle: "@maxnkosi_",
-  email: "[YOUR EMAIL]",
+  email: "max@maxnkosi.com",
   copyright: "© 2026 Max Nkosi",
 } as const;
 
 export const intro = {
   headline: "Design Generalist.",
-  tagline: "Designing products and telling stories like every project is a debut album.",
   bio: "Max Nkosi is a design generalist working across product design, systems design, engineering and business design. He was the sole product designer on Wetility and Imali SA. His work runs from interface and prototype to 3D and video. Open to client projects, collaborations and talks.",
 } as const;
 
@@ -36,14 +35,14 @@ export const contactPage = {
   headline: "Let's make the next one.",
   line: "Projects, collabs, talks: DMs open.",
   rows: [
-    { label: "Email", value: "[YOUR EMAIL]" },
-    { label: "Phone", value: "[YOUR PHONE NUMBER]" },
+    { label: "Email", value: "max@maxnkosi.com", href: "mailto:max@maxnkosi.com" },
+    { label: "Phone", value: "060 613 8179", href: "tel:+27606138179" },
     { label: "Instagram", value: "@maxnkosi_", href: "https://www.instagram.com/maxnkosi_" },
     { label: "TikTok", value: "@maxnkosi_", href: "https://www.tiktok.com/@maxnkosi_" },
     { label: "YouTube", value: "@maxnkosi_", href: "https://www.youtube.com/@maxnkosi_" },
     { label: "LinkedIn", value: "Makabongwe Hlomendlini [LINKEDIN URL]" },
     { label: "GitHub", value: "maxnkosi", href: "https://github.com/maxnkosi" },
-    { label: "Location", value: "[YOUR LOCATION]" },
+    { label: "Location", value: "Johannesburg GP, South Africa" },
   ] as { label: string; value: string; href?: string }[],
 } as const;
 
@@ -77,14 +76,22 @@ export type Project = {
   /** Image cards: darken the blur under white text where the image bottom is light. */
   darkenBlur?: boolean;
   /** Live HTML thumbnail shown over the image, from public/embeds. */
-  embed?: { src: string; title: string };
+  embed?: { src: string; title: string; /** The embed draws its own top bar and text: hide the card's. */ ownChrome?: boolean; /** Clicks inside this selector stay in the embed instead of opening href. */ pass?: string };
   /** Show the "Explore" button on the card (no action until project pages exist). */
   explore?: boolean;
+  /**
+   * All projects filter keys (canvas 1797060075-cf7e): engineering (Brand design),
+   * systems, prototyping, business, product. KUDUSURE's Brand design key and the
+   * empty lists for VW Polo and uQiqa still need Max to confirm.
+   */
+  cats?: string[];
+  /** Project page this card opens (whole card, Explore button and clicks in the live embed). */
+  href?: string;
 };
 
 export const projects: Project[] = [
   {
-    name: "Wetility",
+    name: "Wetility", cats: ["systems"],
     wordmark: "wetility",
     role: "Sole Product Designer",
     category: "Website case study",
@@ -96,17 +103,31 @@ export const projects: Project[] = [
     darkBottom: true,
   },
   {
-    name: "N1 AI controller",
+    name: "N1 AI controller", cats: ["product"],
     wordmark: "normol",
     role: "[YOUR ROLE]",
     category: "3D product",
     summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
-    year: "[YEAR]",
+    year: "2026",
     image: "n1-ai-controller",
     imageAlt: "N1 AI controller project image",
   },
   {
-    name: "Capitec Bank App",
+    name: "Audi eTron", cats: ["prototyping"],
+    wordmark: "audi",
+    role: "[YOUR ROLE]",
+    category: "HMI design concept",
+    summary: "[ONE LINE ABOUT AUDI ETRON]",
+    year: "2023",
+    image: "audi-etron",
+    imageAlt: "Audi eTron project image",
+    embed: { src: "/embeds/audi-hmi.html", title: "Audi e-tron HMI, live instrument cluster" },
+    explore: true,
+    href: "/projects/audi-e-tron-hmi",
+  },
+  {
+    name: "Capitec Bank App", cats: ["systems"],
+    wordmark: "capitec",
     role: "[YOUR ROLE]",
     category: "App design case study",
     summary: "[ONE LINE ABOUT CAPITEC BANK APP]",
@@ -116,62 +137,55 @@ export const projects: Project[] = [
     darkTop: true,
     darkBottom: true,
   },
+  { name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
   {
-    name: "Audi eTron",
-    wordmark: "audi",
-    role: "[YOUR ROLE]",
-    category: "HMI design concept",
-    summary: "[ONE LINE ABOUT AUDI ETRON]",
-    year: "[YEAR]",
-    image: "audi-etron",
-    imageAlt: "Audi eTron project image",
-    embed: { src: "/embeds/audi-hmi.html", title: "Audi e-tron HMI, live instrument cluster" },
-    explore: true,
-  },
-  { name: "Skye.ai", role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
-  {
-    name: "KUDUSURE",
+    name: "KUDUSURE", cats: ["business", "engineering"],
     wordmark: "kudusure",
     role: "[YOUR ROLE]",
     category: "Brand identity",
     summary: "[ONE LINE ABOUT KUDUSURE]",
     year: "2026",
+    image: "kudusure",
+    imageAlt: "KUDUSURE project image",
+    // Max's live thumbnail draws its own title, labels and text (canvas 1797063816-2cb7).
+    embed: { src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE brand identity, live thumbnail", ownChrome: true, pass: ".mark" },
+    href: "/projects/kudusure",
   },
   {
-    name: "Grandeur Gin",
+    name: "Grandeur Gin", cats: ["product"],
     role: "[YOUR ROLE]",
     category: "Redesign",
     summary: "[ONE LINE ABOUT GRANDEUR GIN]",
-    year: "[YEAR]",
+    year: "2022",
     image: "grandeur-gin",
     imageAlt: "Grandeur Gin project image",
   },
   {
-    name: "VW Polo",
+    name: "VW Polo", cats: ["photography"],
     wordmark: "volkswagen",
     role: "[YOUR ROLE]",
     category: "Product photography",
     summary: "[ONE LINE ABOUT VW POLO]",
-    year: "2023",
+    year: "2021",
     image: "vw-polo",
     imageAlt: "VW Polo product photo",
   },
   {
-    name: "AC Wines",
+    name: "AC Wines", cats: ["product"],
     role: "Sole Product Designer",
     category: "3D product",
     summary: "[ONE LINE ABOUT AC WINES]",
-    year: "[YEAR]",
+    year: "2022",
     image: "ac-wines",
     imageAlt: "AC Wines project image",
     darkenBlur: true,
   },
   {
-    name: "uQiqa",
+    name: "uQiqa", cats: ["art"],
     role: "[YOUR ROLE]",
     category: "Artwork",
     summary: "[ONE LINE ABOUT uQiqa]",
-    year: "[YEAR]",
+    year: "2022",
     image: "uqiqa",
     imageAlt: "uQiqa project image",
   },
@@ -191,11 +205,29 @@ export type Discipline = {
   practices: string[];
   /** Files in src/design/icons/, with their display names. */
   tools: { icon: string; name: string }[];
-  /** Project names shown after "Projects:"; a string is a placeholder line. */
+  /** Project names (matching the work cards) shown in the Related projects row; a string is a placeholder. */
   projects: string[] | string;
 };
 
 export const disciplines: Discipline[] = [
+  // Order and titles mirror canvas 1797055530-2991. Slugs stay as they were (the canvas keeps its
+  // route ids); the Brand and Product body copy is unchanged until Max rewrites it.
+  {
+    slug: "engineering",
+    drawing: "engineering",
+    title: "Brand design",
+    description:
+      "Engineering turns a design into something that works. It covers how the parts are built, how they fit together and how the result is tested against the brief.",
+    practices: ["Feasibility and constraints", "Build and assembly", "Testing against the brief"],
+    tools: [
+      { icon: "github", name: "GitHub" },
+      { icon: "xcode", name: "Xcode" },
+      { icon: "replit", name: "Replit" },
+      { icon: "claude", name: "Claude" },
+    ],
+    // KUDUSURE here is pending Max's confirmation (canvas 1797059210-e3f7).
+    projects: ["KUDUSURE"],
+  },
   {
     slug: "systems-design",
     drawing: "systems",
@@ -210,36 +242,6 @@ export const disciplines: Discipline[] = [
       { icon: "github", name: "GitHub" },
     ],
     projects: ["Wetility", "Capitec Bank App", "Skye.ai"],
-  },
-  {
-    slug: "engineering",
-    drawing: "engineering",
-    title: "Engineering",
-    description:
-      "Engineering turns a design into something that works. It covers how the parts are built, how they fit together and how the result is tested against the brief.",
-    practices: ["Feasibility and constraints", "Build and assembly", "Testing against the brief"],
-    tools: [
-      { icon: "github", name: "GitHub" },
-      { icon: "xcode", name: "Xcode" },
-      { icon: "replit", name: "Replit" },
-      { icon: "claude", name: "Claude" },
-    ],
-    projects: "[PROJECTS THAT USED THIS]",
-  },
-  {
-    slug: "business-design",
-    drawing: "business",
-    title: "Business design",
-    description:
-      "Business design tests whether a product can pay for itself. It covers who the customer is, what they will pay for, what it costs to deliver and how the product grows.",
-    practices: ["Business model and value proposition", "Pricing and unit costs", "Growth and channels"],
-    tools: [
-      { icon: "notion", name: "Notion" },
-      { icon: "google-sheets", name: "Google Sheets" },
-      { icon: "google-slides", name: "Google Slides" },
-      { icon: "figma", name: "Figma" },
-    ],
-    projects: ["KUDUSURE"],
   },
   {
     slug: "prototyping",
@@ -257,9 +259,24 @@ export const disciplines: Discipline[] = [
     projects: ["Audi eTron"],
   },
   {
+    slug: "business-design",
+    drawing: "business",
+    title: "Business design",
+    description:
+      "Business design tests whether a product can pay for itself. It covers who the customer is, what they will pay for, what it costs to deliver and how the product grows.",
+    practices: ["Business model and value proposition", "Pricing and unit costs", "Growth and channels"],
+    tools: [
+      { icon: "notion", name: "Notion" },
+      { icon: "google-sheets", name: "Google Sheets" },
+      { icon: "google-slides", name: "Google Slides" },
+      { icon: "figma", name: "Figma" },
+    ],
+    projects: ["KUDUSURE"],
+  },
+  {
     slug: "3d-product",
     drawing: "product",
-    title: "3D product",
+    title: "Product design",
     description:
       "3D product work shows a product as a physical object before it exists. It covers modelling the parts, fitting them together and rendering the result for review or launch.",
     practices: ["Part and assembly modelling", "Exploded and section views", "Renders and animation"],
@@ -272,3 +289,78 @@ export const disciplines: Discipline[] = [
     projects: ["N1 AI controller", "Grandeur Gin", "AC Wines"],
   },
 ];
+
+/** Audi e-tron HMI project page (canvas 1797047014-0830, section data-d="audi"). */
+export const audiPage = {
+  slug: "audi-e-tron-hmi",
+  title: "Audi e-tron HMI",
+  lead: "A live EV cluster, built in HTML.",
+  meta: [
+    { label: "Category", value: "Automotive HMI" },
+    { label: "Scope", value: "Concept, motion and prototype" },
+    { label: "Role", value: "[YOUR ROLE]" },
+    { label: "Year", value: "2023" },
+  ],
+  poster: "audi-etron",
+  embed: { src: "/embeds/audi-hmi-cluster.html", title: "Audi e-tron HMI cluster, live prototype" },
+  hint: "Live prototype. Press Start to switch the car on, then hold the pedals (or the up and down arrow keys) to accelerate and brake. Switch between the Drive, Map, Media and Drive Mode views; Drive Mode has Eco, Comfort and Sport.",
+  // Max's finished mockup boards (canvas 1797058127-7f0e), served as-is from public/projects/audi/.
+  boards: [
+    { src: "/projects/audi/audi-etron-hud-02-cabin.webp", alt: "Board: Only what the road needs. The cluster in Comfort mode at 187 km/h, seen over the steering wheel rim." },
+    { src: "/projects/audi/audi-etron-hud-03-wake.webp", alt: "Board: It wakes in white. The cluster going from Wake to Self-check to Ready." },
+    { src: "/projects/audi/audi-etron-hud-04-modes.webp", alt: "Board: Three tempers. One face. The cluster in Sport, Comfort and Eco, stacked." },
+    { src: "/projects/audi/audi-etron-hud-05-sport.webp", alt: "Board: It does not raise its voice. The cluster in Sport mode at 269 km/h." },
+    { src: "/projects/audi/audi-etron-hud-06-map.webp", alt: "Board: It knows the street. The cluster in Comfort mode with a street map drawn between the dials." },
+    { src: "/projects/audi/audi-etron-hud-07-media.webp", alt: "Board: Music, between the dials. The cluster showing the track playing, with its cover, title and progress line." },
+    { src: "/projects/audi/audi-etron-hud-08-sport-mode.webp", alt: "Board: Everything it has, at a glance. The Sport Mode view with G-force, battery and motor temperature, launch status and live power." },
+    { src: "/projects/audi/audi-etron-hud-09-warning-lamps.webp", alt: "Board: Every lamp, once. The cluster at rest with the full set of warning lamps lit." },
+  ],
+  sections: [
+    { heading: "Brief", body: "[THE BRIEF]" },
+    { heading: "Process", body: "[PROCESS NOTES]" },
+    { heading: "Outcome", body: "[OUTCOME]" },
+  ],
+};
+
+// KUDUSURE project page (canvas 1797064524-f2bf). Boards are 3840x2560, served as-is.
+export const kudusurePage = {
+  slug: "kudusure",
+  title: "KUDUSURE",
+  lead: "A brand mark, built live in HTML.",
+  meta: [
+    { label: "Category", value: "Brand identity" },
+    { label: "Scope", value: "Brand identity and motion" },
+    { label: "Role", value: "[YOUR ROLE]" },
+    { label: "Year", value: "2026" },
+  ],
+  /** Board 01 is live (canvas 1797064621-6ae6): the card thumbnail over the board as its poster. */
+  live: { src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE live logo. Click the K to flip the colourway." },
+  /** Canvas 1797064836-8a2f: board 01 drops the thumbnail's text and scrims and lets the
+   *  band's contour field (a second, decorative copy of the embed) show through. */
+  liveCss:
+    ".scrim,.card-top,.card-body,.hint{display:none!important}html,body,.card,.scene.teal{background:transparent!important}.scene.teal .topo{visibility:hidden}",
+  fieldCss: ".scrim,.card-top,.card-body,.hint,.mark,.word{display:none!important}",
+  boards: [
+    { src: "/projects/kudusure/kudusure-01-main.webp", alt: "Board 01 Kudusure. The Kudusure lockup in lime on deep teal." },
+    { src: "/projects/kudusure/kudusure-02-mark.webp", alt: "Board 02 The mark. Three shapes, one K: a square, a comma and a chevron." },
+    { src: "/projects/kudusure/kudusure-03-colour.webp", alt: "Board 03 Colour. Deep teal #0C4651 and lime #E6FF2A." },
+    { src: "/projects/kudusure/kudusure-04-paper.webp", alt: "Board 04 On paper. Letterhead and business card." },
+    { src: "/projects/kudusure/kudusure-05-wear.webp", alt: "Board 05 Worn. Caps, tumblers and a polo shirt." },
+    { src: "/projects/kudusure/kudusure-06-street.webp", alt: "Board 06 On the street. Lime lettering on a brick wall and an embroidered patch." },
+    { src: "/projects/kudusure/kudusure-07-social.webp", alt: "Board 07 In the feed. Social posts that carry the K." },
+  ],
+  sections: [
+    { heading: "Brief", body: "[THE BRIEF]" },
+    { heading: "Process", body: "[PROCESS NOTES]" },
+    { heading: "Outcome", body: "[OUTCOME]" },
+  ],
+};
+
+// About page (canvas 1797061608-88da). Bracketed values are the canvas's placeholders.
+export const aboutPage = {
+  rows: [
+    { label: "Disciplines", value: "Brand design, Systems design, Prototyping, Business design, Product design" },
+    { label: "Location", value: "Johannesburg GP, South Africa" },
+    { label: "Experience", value: "[ROLES AND YEARS]" },
+  ],
+};
