@@ -1,5 +1,7 @@
 import type { Project } from "@/content/site";
 import { designSvg } from "@/lib/design";
+import Link from "next/link";
+import { CardLink } from "./CardLink";
 import { EmbedFrame } from "./EmbedFrame";
 import { ProjectImage } from "./ProjectImage";
 
@@ -11,22 +13,28 @@ export function ProjectCard({ project }: { project: Project }) {
     if (project.darkBottom) cls.push("card--dark-bottom");
     if (project.darkenBlur) cls.push("card--darken-blur");
   }
-  return (
-    <article className={cls.join(" ")}>
+  if (project.href) cls.push("pcard");
+  const inner = (
+    <>
       {project.image ? (
         <>
           <ProjectImage image={project.image} alt={project.imageAlt ?? ""} position={project.imagePosition} />
           {project.embed && (
-            <EmbedFrame src={project.embed.src} title={project.embed.title} />
+            <EmbedFrame src={project.embed.src} title={project.embed.title} href={project.href} />
           )}
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className={`pbk pbk${n}`} aria-hidden="true" />
           ))}
-          {project.explore && (
-            <button type="button" className="xbtn">
-              Explore
-            </button>
-          )}
+          {project.explore &&
+            (project.href ? (
+              <Link href={project.href} className="xbtn" aria-label={`Explore ${project.name}`}>
+                Explore
+              </Link>
+            ) : (
+              <button type="button" className="xbtn">
+                Explore
+              </button>
+            ))}
         </>
       ) : (
         <div className="card-empty">[PROJECT IMAGE]</div>
@@ -51,6 +59,13 @@ export function ProjectCard({ project }: { project: Project }) {
           <span>{project.year}</span>
         </div>
       </div>
-    </article>
+    </>
+  );
+  return project.href ? (
+    <CardLink href={project.href} className={cls.join(" ")}>
+      {inner}
+    </CardLink>
+  ) : (
+    <article className={cls.join(" ")}>{inner}</article>
   );
 }

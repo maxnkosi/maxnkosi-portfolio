@@ -80,6 +80,8 @@ export type Project = {
   embed?: { src: string; title: string };
   /** Show the "Explore" button on the card (no action until project pages exist). */
   explore?: boolean;
+  /** Project page this card opens (whole card, Explore button and clicks in the live embed). */
+  href?: string;
 };
 
 export const projects: Project[] = [
@@ -101,7 +103,7 @@ export const projects: Project[] = [
     role: "[YOUR ROLE]",
     category: "3D product",
     summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
-    year: "[YEAR]",
+    year: "2026",
     image: "n1-ai-controller",
     imageAlt: "N1 AI controller project image",
   },
@@ -111,11 +113,12 @@ export const projects: Project[] = [
     role: "[YOUR ROLE]",
     category: "HMI design concept",
     summary: "[ONE LINE ABOUT AUDI ETRON]",
-    year: "[YEAR]",
+    year: "2023",
     image: "audi-etron",
     imageAlt: "Audi eTron project image",
     embed: { src: "/embeds/audi-hmi.html", title: "Audi e-tron HMI, live instrument cluster" },
     explore: true,
+    href: "/projects/audi-e-tron-hmi",
   },
   {
     name: "Capitec Bank App",
@@ -273,3 +276,24 @@ export const disciplines: Discipline[] = [
     projects: ["N1 AI controller", "Grandeur Gin", "AC Wines"],
   },
 ];
+
+/** Audi e-tron HMI project page (canvas 1797047014-0830, section data-d="audi"). */
+export const audiPage = {
+  slug: "audi-e-tron-hmi",
+  title: "Audi e-tron HMI",
+  lead: "A live EV cluster, built in HTML.",
+  meta: [
+    { label: "Category", value: "Automotive HMI" },
+    { label: "Scope", value: "Concept, motion and prototype" },
+    { label: "Role", value: "[YOUR ROLE]" },
+    { label: "Year", value: "2023" },
+  ],
+  poster: "audi-etron",
+  embed: { src: "/embeds/audi-hmi-cluster.html", title: "Audi e-tron HMI cluster, live prototype" },
+  hint: "Live prototype. Press Start to switch the car on, then hold the pedals (or the up and down arrow keys) to accelerate and brake. Switch between the Drive, Map, Media and Drive Mode views; Drive Mode has Eco, Comfort and Sport.",
+  sections: [
+    { heading: "Brief", body: "[THE BRIEF]" },
+    { heading: "Process", body: "[PROCESS NOTES]" },
+    { heading: "Outcome", body: "[OUTCOME]" },
+  ],
+};

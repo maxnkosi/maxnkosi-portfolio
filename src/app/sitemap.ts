@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE_URL}/contact`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${SITE_URL}/projects/audi-e-tron-hmi`, changeFrequency: "yearly", priority: 0.7 },
     ...disciplines.map((d) => ({ url: `${SITE_URL}/${d.slug}`, changeFrequency: "yearly" as const, priority: 0.6 })),
   ];
 }
