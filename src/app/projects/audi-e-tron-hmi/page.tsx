@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   path: `/projects/${audiPage.slug}`,
 });
 
-// Mirrors the Audi project page in the design canvas (version 1797058127-7f0e).
+// Mirrors the Audi project page in the design canvas (version 1797058283-01f3).
 export default function AudiPage() {
   return (
     <main id="main" className="dpage ppage">
@@ -37,6 +37,10 @@ export default function AudiPage() {
       <div>
         <div className="pstage">
           <ScaledFrame src={audiPage.embed.src} title={audiPage.embed.title} />
+          <div className="ptry" aria-hidden="true">
+            <span className="ptdot" />
+            Interactive prototype · Press Start
+          </div>
         </div>
         <p className="phint">{audiPage.hint}</p>
       </div>
