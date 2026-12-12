@@ -1389,7 +1389,7 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
   }
 }
 .atg li {
-  height: 88px;
+  aspect-ratio: 1 / 1;
   padding: 0 8px;
   box-sizing: border-box;
   display: flex;
@@ -1397,9 +1397,11 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border-radius: 10px;
-  background: var(--card);
+  border-radius: 0;
+  background: none;
+  border: 1px solid var(--rule);
   font-size: 12px;
+  line-height: 1.2;
   color: var(--dim);
   text-align: center;
 }
@@ -1430,3 +1432,6 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 @media (prefers-reduced-motion:reduce){.kband>.kfield,.ppage .klive img{transition:none}}
 /* Match the embed's colour scheme so the browser keeps the frame transparent. */
 .kembed,.kfield{color-scheme:normal}
+
+/* About hero: the /projects shader band, full-bleed inside the page (canvas 1797065195-3a00) */
+.band.abhero{margin:calc(-1 * var(--pad-top)) calc(-1 * var(--pad-x)) 0;flex:none}

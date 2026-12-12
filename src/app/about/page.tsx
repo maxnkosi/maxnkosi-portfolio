@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BackLink } from "@/components/BackLink";
 import { Logo } from "@/components/Logo";
 import { MenuButton } from "@/components/Menu";
+import { ShaderBand } from "@/components/ShaderBand";
 import { aboutPage, disciplines, intro, site } from "@/content/site";
 import { designSvg } from "@/lib/design";
 import { pageMetadata } from "@/lib/metadata";
@@ -12,15 +13,19 @@ export const metadata = pageMetadata({
   path: "/about",
 });
 
-// Mirrors the About page in the design canvas (versions 1797061608-88da and 1797061766-547f).
+// Mirrors the About page in the design canvas (versions 1797061608-88da, 1797061766-547f and 1797065195-3a00).
 export default function AboutPage() {
   return (
     <main id="main" className="dpage apage">
-      <div className="dtop">
-        <Logo href="/" />
-        <div className="dtr">
-          <BackLink />
-          <MenuButton />
+      {/* Same hero as /projects: one full-width glass, no dividers (canvas 1797065195-3a00). */}
+      <div className="band band--hero band--short abhero">
+        <ShaderBand name="about" glass={1} dividers={false} />
+        <div className="hero-bar">
+          <Logo href="/" />
+          <div className="dtr">
+            <BackLink />
+            <MenuButton />
+          </div>
         </div>
       </div>
       <div className="dbody">

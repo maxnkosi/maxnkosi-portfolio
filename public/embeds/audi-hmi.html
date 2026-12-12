@@ -161,12 +161,12 @@
 </style>
 </head>
 <body>
-<article class="card card--image" tabindex="0" aria-label="Audi e-tron HMI: live instrument cluster concept. Move the pointer toward the speedometer to speed up; rest on it to switch to Sport. Hold the pedals to brake or accelerate; a long press on the accelerator climbs from Eco through Comfort into Sport.">
+<article class="card card--image" tabindex="0" aria-label="Audi e-tron HMI: live instrument cluster concept. It rests in Comfort. Hold the accelerator to speed up; past 200 km/h it switches to Sport. Hold the brake to slow down in Eco.">
 <div class="card-top"><h2 class="card-title">Audi e-tron HMI</h2><span class="card-category">Automotive HMI</span></div>
 <div class="card-body"><span class="card-role">Concept, motion and prototype</span><div class="card-meta"><p>A live EV cluster, built in HTML</p><span>2026</span></div></div>
 <span class="hint">Hold accel to reach Sport</span>
 <div class="bloom" aria-hidden="true"></div>
-<div class="modes" aria-hidden="true"><b data-m="eco" class="on" style="--c:#39d98a">ECO</b><i>›</i><b data-m="comfort" style="--c:#24d5de">COMFORT</b><i>›</i><b data-m="sport" style="--c:#ff3b3b">SPORT</b></div>
+<div class="modes" aria-hidden="true"><b data-m="eco" style="--c:#39d98a">ECO</b><i>›</i><b data-m="comfort" class="on" style="--c:#24d5de">COMFORT</b><i>›</i><b data-m="sport" style="--c:#ff3b3b">SPORT</b></div>
 <div class="pedals" role="group" aria-label="Pedals: hold to brake or accelerate"><svg viewBox="0 0 300 132" aria-hidden="true">
   <defs>
     <linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4f"/><stop offset=".5" stop-color="#2b2b2f"/><stop offset="1" stop-color="#161618"/></linearGradient>
@@ -855,7 +855,7 @@
     tabs.forEach(b => { const on = b.dataset.v === v; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
   };
   tabs.forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
-  setView('drive'); setMode('eco');
+  setView('drive'); stage.dataset.mode = 'comfort'; $('modeName').textContent = NAMES.comfort; modeBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === 'comfort'));
 
 
   // ---- thumbnail: speed-driven light. White at a standstill; glow and sky arcs swell toward 300 km/h ----
@@ -907,12 +907,9 @@
       proxT = Math.pow(Math.min(1, Math.max(0, 1 - (d - 60) / 760)), 1.35);
       proxMode();
     };
-    proxMode = () => { if (pv !== null) return; if (proxT > .82) want('sport'); else if (proxT < .55) want('eco'); };
+    proxMode = () => {};
     goMode = m => { clearTimeout(t); t = 0; if (mode !== m) btn(m).click(); };
-    card.addEventListener('pointermove', near); card.addEventListener('pointerdown', near);
-    card.addEventListener('pointerleave', () => { proxT = 0; if (pv === null) want('eco'); });
-    card.addEventListener('focus', () => { proxT = 1; if (pv === null) want('sport'); });
-    card.addEventListener('blur', () => { proxT = 0; if (pv === null) want('eco'); });
+    // hover no longer drives speed or mode: Comfort is the resting mode, modes change only with the pedals
     // pedals: hold (pointer, touch, or up/down arrows / space) to drive the speed directly
     const pedals = [...document.querySelectorAll('.pedal')];
     const box = document.querySelector('.pedals');
@@ -988,8 +985,8 @@
         prox += (proxT - prox) * Math.min(1, dt * (proxT > prox ? 2.2 : 1.2));
         spd += (224 + 4*Math.sin(u*3.1) - spd) * prox * .97; rpm += (6.4 - rpm) * prox * .95;
         if (pedal) { if (!pHeld) pv = pv === null ? spd : pv * pBlend + spd * (1 - pBlend); pHeld = 1; pv = Math.min(300, Math.max(0, pv + carAccel(pv, pedal) * dt)); pBlend = Math.min(1, pBlend + dt * 5); }
-        else if (pv !== null) { pHeld = 0; pBlend = Math.max(0, pBlend - dt * .6); if (!pBlend) { pv = null; proxMode(); if (mode !== 'sport' || proxT <= .82) goMode(proxT > .82 ? 'sport' : 'eco'); } }
-        if (pHeld) { const b = pv >= 200 || (mode === 'sport' && pv >= 192) ? 'sport' : pv >= 150 || (mode !== 'eco' && pv >= 142) ? 'comfort' : 'eco'; goMode(b); }
+        else if (pv !== null) { pHeld = 0; pBlend = Math.max(0, pBlend - dt * .6); if (!pBlend) { pv = null; goMode('comfort'); } }
+        if (pHeld) { const b = pedal < 0 ? 'eco' : (pv >= 200 || (mode === 'sport' && pv >= 192)) ? 'sport' : 'comfort'; goMode(b); }
         if (pv !== null) { spd += (pv - spd) * pBlend; rpm += (pv / 39 - rpm) * pBlend; }
         if (spd > 299) spd = 299.4 + .6 * Math.sin(u * 23);
       }
