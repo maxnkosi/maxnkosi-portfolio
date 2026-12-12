@@ -55,6 +55,8 @@ export const homeDescription =
 // ---------------------------------------------------------------------------
 
 export type Project = {
+  /** Generic project page at /projects/[slug] (canvas 1797084639-5550). */
+  slug?: string;
   /** Shown as the card heading. */
   name: string;
   /** Optional wordmark, a file in src/design/brand/ (used instead of the name). */
@@ -91,7 +93,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "Wetility", cats: ["systems"],
+    slug: "wetility", href: "/projects/wetility", name: "Wetility", cats: ["systems"],
     wordmark: "wetility",
     role: "Sole Product Designer",
     category: "Website case study",
@@ -103,7 +105,7 @@ export const projects: Project[] = [
     darkBottom: true,
   },
   {
-    name: "N1 AI controller", cats: ["product"],
+    slug: "n1-ai-controller", href: "/projects/n1-ai-controller", name: "N1 AI controller", cats: ["product"],
     wordmark: "normol",
     role: "[YOUR ROLE]",
     category: "3D product",
@@ -126,7 +128,7 @@ export const projects: Project[] = [
     href: "/projects/audi-e-tron-hmi",
   },
   {
-    name: "Capitec Bank App", cats: ["systems"],
+    slug: "capitec-bank-app", href: "/projects/capitec-bank-app", name: "Capitec Bank App", cats: ["systems"],
     wordmark: "capitec",
     role: "[YOUR ROLE]",
     category: "App design case study",
@@ -137,7 +139,7 @@ export const projects: Project[] = [
     darkTop: true,
     darkBottom: true,
   },
-  { name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
+  { slug: "skye-ai", href: "/projects/skye-ai", name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
   {
     name: "KUDUSURE", cats: ["business", "engineering"],
     wordmark: "kudusure",
@@ -152,7 +154,7 @@ export const projects: Project[] = [
     href: "/projects/kudusure",
   },
   {
-    name: "Grandeur Gin", cats: ["product"],
+    slug: "grandeur-gin", href: "/projects/grandeur-gin", name: "Grandeur Gin", cats: ["product"],
     role: "[YOUR ROLE]",
     category: "Redesign",
     summary: "[ONE LINE ABOUT GRANDEUR GIN]",
@@ -161,7 +163,7 @@ export const projects: Project[] = [
     imageAlt: "Grandeur Gin project image",
   },
   {
-    name: "VW Polo", cats: ["photography"],
+    slug: "vw-polo", href: "/projects/vw-polo", name: "VW Polo", cats: ["photography"],
     wordmark: "volkswagen",
     role: "[YOUR ROLE]",
     category: "Product photography",
@@ -171,7 +173,7 @@ export const projects: Project[] = [
     imageAlt: "VW Polo product photo",
   },
   {
-    name: "AC Wines", cats: ["product"],
+    slug: "ac-wines", href: "/projects/ac-wines", name: "AC Wines", cats: ["product"],
     role: "Sole Product Designer",
     category: "3D product",
     summary: "[ONE LINE ABOUT AC WINES]",
@@ -181,7 +183,7 @@ export const projects: Project[] = [
     darkenBlur: true,
   },
   {
-    name: "uQiqa", cats: ["art"],
+    slug: "uqiqa", href: "/projects/uqiqa", name: "uQiqa", cats: ["art"],
     role: "[YOUR ROLE]",
     category: "Artwork",
     summary: "[ONE LINE ABOUT uQiqa]",
@@ -355,6 +357,13 @@ export const kudusurePage = {
     { heading: "Outcome", body: "[OUTCOME]" },
   ],
 };
+
+// Generic project pages (canvas 1797084639-5550): everything comes from the card or is a placeholder.
+export const projectPageSections = [
+  { heading: "Brief", body: "[THE BRIEF]" },
+  { heading: "Process", body: "[PROCESS NOTES]" },
+  { heading: "Outcome", body: "[OUTCOME]" },
+];
 
 // About page (canvas 1797061608-88da). Bracketed values are the canvas's placeholders.
 export const aboutPage = {

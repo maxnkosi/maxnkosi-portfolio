@@ -64,6 +64,12 @@ export function ProjectCard({ project }: { project: Project }) {
           )}
         </h2>
       )}
+      {chrome && project.href && !project.explore && (
+        /* Keyboard route to the page: the card itself opens it on click (canvas 1797084639-5550). */
+        <Link href={project.href} className="card-skip visually-hidden">
+          Open {project.name}
+        </Link>
+      )}
       {chrome && (
         <>
           <div className="card-top">

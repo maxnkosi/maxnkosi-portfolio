@@ -1435,3 +1435,9 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 
 /* About hero: the /projects shader band, full-bleed inside the page (canvas 1797065195-3a00) */
 .band.abhero{margin:calc(-1 * var(--pad-top)) calc(-1 * var(--pad-x)) 0;flex:none}
+
+/* Generic project pages (canvas 1797084639-5550, section.pgen) */
+.pgen .pcover{margin:0;width:min(100%,640px);align-self:center;aspect-ratio:4/5;overflow:hidden;background:var(--card)}
+.pgen .pcover-media,.pgen .pcover img{display:block;width:100%;height:100%;object-fit:cover}
+.pgen .pcph{display:flex;align-items:center;justify-content:center;border:1px dashed var(--rule);background:none;color:var(--dim);font-size:13px;margin:0}
+.pgen .pwideph{aspect-ratio:16/9}
