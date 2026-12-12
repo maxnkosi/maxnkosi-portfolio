@@ -15,8 +15,8 @@ const CHIPS: [string, string][] = [
   ["film", "Film"],
   ["art", "Art"],
 ];
-// No projects yet for these (canvas 1797061608-88da): show a placeholder line.
-const EMPTY = ["photography", "film"];
+// No projects yet for these (canvas 1797062753-9dfb): show a placeholder line.
+const EMPTY = ["film"];
 const KEYS = CHIPS.map(([k]) => k);
 
 export function ProjectsBrowser({ items }: { items: { key: string; cats: string[]; card: ReactNode }[] }) {

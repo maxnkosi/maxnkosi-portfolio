@@ -156,7 +156,7 @@ export const projects: Project[] = [
     imageAlt: "Grandeur Gin project image",
   },
   {
-    name: "VW Polo",
+    name: "VW Polo", cats: ["photography"],
     wordmark: "volkswagen",
     role: "[YOUR ROLE]",
     category: "Product photography",
