@@ -16,14 +16,15 @@ function Panes() {
   );
 }
 
-/** One column per discipline: its label and, optionally, its line drawing. */
-export function DrawingColumns({ labels, drawings }: { labels: boolean; drawings: boolean }) {
+/** One column per discipline: its label and, optionally, its line drawing.
+ *  hero: the hero stage, where Brand design draws the logo construction sheet (canvas 1797095654-7613). */
+export function DrawingColumns({ labels, drawings, hero = false }: { labels: boolean; drawings: boolean; hero?: boolean }) {
   return (
     <div className={labels ? "cols cols--labels" : "cols"} aria-hidden="true">
       {disciplines.map((d) => (
         <div className="col" key={d.slug}>
           {labels && <span className="col-label">{d.title}</span>}
-          {drawings && <Drawing name={d.drawing} />}
+          {drawings && <Drawing name={(hero && d.heroDrawing) || d.drawing} />}
         </div>
       ))}
     </div>

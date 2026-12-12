@@ -209,6 +209,8 @@ export type Discipline = {
   slug: string;
   /** File in public/drawings/ (without .svg) */
   drawing: string;
+  /** Hero stage only, when it differs from `drawing` */
+  heroDrawing?: string;
   title: string;
   description: string;
   practices: string[];
@@ -224,6 +226,7 @@ export const disciplines: Discipline[] = [
   {
     slug: "engineering",
     drawing: "engineering",
+    heroDrawing: "brand-sheet",
     title: "Brand design",
     description:
       "Engineering turns a design into something that works. It covers how the parts are built, how they fit together and how the result is tested against the brief.",

@@ -20,7 +20,7 @@ export default function Home() {
         {/* Line drawings, pinned over the hero and intro */}
         <div className="rail" aria-hidden="true">
           <div className="rail-pin">
-            <DrawingColumns labels={false} drawings />
+            <DrawingColumns labels={false} drawings hero />
           </div>
         </div>
 
