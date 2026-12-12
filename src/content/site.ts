@@ -200,6 +200,23 @@ export type Discipline = {
 };
 
 export const disciplines: Discipline[] = [
+  // Order and titles mirror canvas 1797055530-2991. Slugs stay as they were (the canvas keeps its
+  // route ids); the Brand and Product body copy is unchanged until Max rewrites it.
+  {
+    slug: "engineering",
+    drawing: "engineering",
+    title: "Brand design",
+    description:
+      "Engineering turns a design into something that works. It covers how the parts are built, how they fit together and how the result is tested against the brief.",
+    practices: ["Feasibility and constraints", "Build and assembly", "Testing against the brief"],
+    tools: [
+      { icon: "github", name: "GitHub" },
+      { icon: "xcode", name: "Xcode" },
+      { icon: "replit", name: "Replit" },
+      { icon: "claude", name: "Claude" },
+    ],
+    projects: "[PROJECTS THAT USED THIS]",
+  },
   {
     slug: "systems-design",
     drawing: "systems",
@@ -214,36 +231,6 @@ export const disciplines: Discipline[] = [
       { icon: "github", name: "GitHub" },
     ],
     projects: ["Wetility", "Capitec Bank App", "Skye.ai"],
-  },
-  {
-    slug: "engineering",
-    drawing: "engineering",
-    title: "Engineering",
-    description:
-      "Engineering turns a design into something that works. It covers how the parts are built, how they fit together and how the result is tested against the brief.",
-    practices: ["Feasibility and constraints", "Build and assembly", "Testing against the brief"],
-    tools: [
-      { icon: "github", name: "GitHub" },
-      { icon: "xcode", name: "Xcode" },
-      { icon: "replit", name: "Replit" },
-      { icon: "claude", name: "Claude" },
-    ],
-    projects: "[PROJECTS THAT USED THIS]",
-  },
-  {
-    slug: "business-design",
-    drawing: "business",
-    title: "Business design",
-    description:
-      "Business design tests whether a product can pay for itself. It covers who the customer is, what they will pay for, what it costs to deliver and how the product grows.",
-    practices: ["Business model and value proposition", "Pricing and unit costs", "Growth and channels"],
-    tools: [
-      { icon: "notion", name: "Notion" },
-      { icon: "google-sheets", name: "Google Sheets" },
-      { icon: "google-slides", name: "Google Slides" },
-      { icon: "figma", name: "Figma" },
-    ],
-    projects: ["KUDUSURE"],
   },
   {
     slug: "prototyping",
@@ -261,9 +248,24 @@ export const disciplines: Discipline[] = [
     projects: ["Audi eTron"],
   },
   {
+    slug: "business-design",
+    drawing: "business",
+    title: "Business design",
+    description:
+      "Business design tests whether a product can pay for itself. It covers who the customer is, what they will pay for, what it costs to deliver and how the product grows.",
+    practices: ["Business model and value proposition", "Pricing and unit costs", "Growth and channels"],
+    tools: [
+      { icon: "notion", name: "Notion" },
+      { icon: "google-sheets", name: "Google Sheets" },
+      { icon: "google-slides", name: "Google Slides" },
+      { icon: "figma", name: "Figma" },
+    ],
+    projects: ["KUDUSURE"],
+  },
+  {
     slug: "3d-product",
     drawing: "product",
-    title: "3D product",
+    title: "Product design",
     description:
       "3D product work shows a product as a physical object before it exists. It covers modelling the parts, fitting them together and rendering the result for review or launch.",
     practices: ["Part and assembly modelling", "Exploded and section views", "Renders and animation"],
