@@ -962,10 +962,12 @@
   if (!R) {
     const arcs = [...$('arcs').children], dist = $('dist');
     const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
-    let t0 = null, meters = 375, last = 0, travel = 0;
+    let t0 = null, meters = 375, last = 0, travel = 0, shown = !('IntersectionObserver' in window);
+    // replay the full start-up each time the card scrolls into view, then cruise in Comfort
+    if (!shown) new IntersectionObserver(es => { const v = es.some(e => e.isIntersecting); if (v && !shown) t0 = null; shown = v; }, { threshold: .35 }).observe(document.querySelector('.card'));
     draw(0, 0);
     const frame = now => {
-      if (t0 === null) { t0 = now; last = now; }
+      if (t0 === null || !shown) { if (t0 === null) last = now; t0 = now; }
       const t = (now - t0) / 1000, dt = Math.min(.1, (now - last) / 1000); last = now;
       let spd, rpm;
       if (t < 1.1) { spd = 0; rpm = 0; }
@@ -981,7 +983,6 @@
         const es = 104 + 4*Math.sin(u*.3), er = 2.3 + .25*Math.sin(u*.3 + .4);
         spd = ns + (ss - ns) * sportK; rpm = nr + (sr - nr) * sportK;
         spd += (es - spd) * ecoK; rpm += (er - rpm) * ecoK;
-        spd = 0; rpm = 0;
         prox += (proxT - prox) * Math.min(1, dt * (proxT > prox ? 2.2 : 1.2));
         spd += (224 + 4*Math.sin(u*3.1) - spd) * prox * .97; rpm += (6.4 - rpm) * prox * .95;
         if (pedal) { if (!pHeld) pv = pv === null ? spd : pv * pBlend + spd * (1 - pBlend); pHeld = 1; pv = Math.min(300, Math.max(0, pv + carAccel(pv, pedal) * dt)); pBlend = Math.min(1, pBlend + dt * 5); }
