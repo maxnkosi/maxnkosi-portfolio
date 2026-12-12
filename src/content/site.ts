@@ -64,7 +64,10 @@ export type Project = {
   role: string;
   /** Project category, shown top right on the card. Placeholder until Max supplies it. */
   category?: string;
+  /** Bottom-left line on the card (the product name since canvas 1797093225-a125). */
   summary: string;
+  /** Project-page lead; falls back to summary. */
+  lead?: string;
   year: string;
   /** Key of an image in assets/projects/ (file name without extension). */
   image?: string;
@@ -99,7 +102,7 @@ export const projects: Project[] = [
     wordmark: "wetility",
     role: "Sole Product Designer",
     category: "Website case study",
-    summary: "[ONE LINE ABOUT WETILITY]",
+    summary: "Wetility", lead: "[ONE LINE ABOUT WETILITY]",
     year: "2025",
     image: "wetility",
     imageAlt: "Wetility project screen",
@@ -122,7 +125,7 @@ export const projects: Project[] = [
     wordmark: "audi",
     role: "[YOUR ROLE]",
     category: "HMI design concept",
-    summary: "[ONE LINE ABOUT AUDI ETRON]",
+    summary: "Audi e-tron HMI", lead: "[ONE LINE ABOUT AUDI ETRON]",
     year: "2023",
     image: "audi-etron",
     imageAlt: "Audi eTron project image",
@@ -135,14 +138,14 @@ export const projects: Project[] = [
     wordmark: "capitec",
     role: "[YOUR ROLE]",
     category: "App design case study",
-    summary: "[ONE LINE ABOUT CAPITEC BANK APP]",
+    summary: "Capitec Bank App", lead: "[ONE LINE ABOUT CAPITEC BANK APP]",
     year: "2023",
     image: "capitec",
     imageAlt: "Capitec Bank App project image",
     darkTop: true,
     darkBottom: true,
   },
-  { slug: "skye-ai", href: "/projects/skye-ai", home: false, name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
+  { slug: "skye-ai", href: "/projects/skye-ai", home: false, name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
   {
     name: "KUDUSURE", cats: ["business", "engineering"],
     wordmark: "kudusure",
@@ -160,7 +163,7 @@ export const projects: Project[] = [
     slug: "grandeur-gin", href: "/projects/grandeur-gin", name: "Grandeur Gin", cats: ["product"],
     role: "[YOUR ROLE]",
     category: "Redesign",
-    summary: "[ONE LINE ABOUT GRANDEUR GIN]",
+    summary: "Grandeur Gin", lead: "[ONE LINE ABOUT GRANDEUR GIN]",
     year: "2022",
     image: "grandeur-gin",
     imageAlt: "Grandeur Gin project image",
@@ -170,7 +173,7 @@ export const projects: Project[] = [
     wordmark: "volkswagen",
     role: "[YOUR ROLE]",
     category: "Product photography",
-    summary: "[ONE LINE ABOUT VW POLO]",
+    summary: "VW Polo", lead: "[ONE LINE ABOUT VW POLO]",
     year: "2021",
     image: "vw-polo",
     imageAlt: "VW Polo product photo",
@@ -179,7 +182,7 @@ export const projects: Project[] = [
     slug: "ac-wines", href: "/projects/ac-wines", name: "AC Wines", cats: ["product"],
     role: "Sole Product Designer",
     category: "3D product",
-    summary: "[ONE LINE ABOUT AC WINES]",
+    summary: "AC Wines", lead: "[ONE LINE ABOUT AC WINES]",
     year: "2022",
     image: "ac-wines",
     imageAlt: "AC Wines project image",
@@ -189,7 +192,7 @@ export const projects: Project[] = [
     slug: "uqiqa", href: "/projects/uqiqa", name: "uQiqa", cats: ["art"],
     role: "[YOUR ROLE]",
     category: "Artwork",
-    summary: "[ONE LINE ABOUT uQiqa]",
+    summary: "uQiqa", lead: "[ONE LINE ABOUT uQiqa]",
     year: "2022",
     image: "uqiqa",
     imageAlt: "uQiqa project image",

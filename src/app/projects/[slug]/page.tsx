@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="phead">
         <div>
           <h1>{p.name}</h1>
-          <p className="plead">{p.summary}</p>
+          <p className="plead">{p.lead ?? p.summary}</p>
         </div>
         <ul className="pmeta">
           {meta.map((m) => (
