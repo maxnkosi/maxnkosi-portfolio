@@ -42,7 +42,7 @@ export const contactPage = {
     { label: "YouTube", value: "@maxnkosi_", href: "https://www.youtube.com/@maxnkosi_" },
     { label: "LinkedIn", value: "Makabongwe Hlomendlini [LINKEDIN URL]" },
     { label: "GitHub", value: "maxnkosi", href: "https://github.com/maxnkosi" },
-    { label: "Location", value: "[YOUR LOCATION]" },
+    { label: "Location", value: "Johannesburg GP, South Africa" },
   ] as { label: string; value: string; href?: string }[],
 } as const;
 
