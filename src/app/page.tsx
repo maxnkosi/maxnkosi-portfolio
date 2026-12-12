@@ -62,9 +62,9 @@ export default function Home() {
           ))}
         </ul>
         <div className="work-more">
-          <button type="button" className="vbtn">
+          <Link href="/projects" className="vbtn">
             View All Projects
-          </button>
+          </Link>
         </div>
       </section>
 
