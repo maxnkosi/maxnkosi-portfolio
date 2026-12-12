@@ -1449,3 +1449,7 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 @media (max-width:420px){.atg ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* N1 live stage: the model fills the stage at its own size, no scaling */
 .ppage .n1stage iframe{width:100%;height:100%;right:0;bottom:0;transform:none}
+
+/* Wetility project page is white in both themes (canvas 1797093183-f543) */
+.ppage[data-d="wetility"]{background:#fff;color:#111;--fg:#111;--dim:rgba(17,17,17,.6);--rule:rgba(17,17,17,.12);--card:#f2f2f2;color-scheme:light}
+html:has(.ppage[data-d="wetility"]),html:has(.ppage[data-d="wetility"]) body{background:#fff}

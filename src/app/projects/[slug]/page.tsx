@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: Props) {
     { label: "Year", value: p.year },
   ];
   return (
-    <main id="main" className="dpage ppage pgen">
+    <main id="main" className="dpage ppage pgen" data-d={slug}>
       <div className="dtop">
         <Logo href="/" />
         <div className="dtr">
