@@ -335,6 +335,11 @@ export const kudusurePage = {
   ],
   /** Board 01 is live (canvas 1797064621-6ae6): the card thumbnail over the board as its poster. */
   live: { src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE live logo. Click the K to flip the colourway." },
+  /** Canvas 1797064836-8a2f: board 01 drops the thumbnail's text and scrims and lets the
+   *  band's contour field (a second, decorative copy of the embed) show through. */
+  liveCss:
+    ".scrim,.card-top,.card-body,.hint{display:none!important}html,body,.card,.scene.teal{background:transparent!important}.scene.teal .topo{visibility:hidden}",
+  fieldCss: ".scrim,.card-top,.card-body,.hint,.mark,.word{display:none!important}",
   boards: [
     { src: "/projects/kudusure/kudusure-01-main.webp", alt: "Board 01 Kudusure. The Kudusure lockup in lime on deep teal." },
     { src: "/projects/kudusure/kudusure-02-mark.webp", alt: "Board 02 The mark. Three shapes, one K: a square, a comma and a chevron." },

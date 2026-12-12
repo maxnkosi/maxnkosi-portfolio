@@ -11,13 +11,14 @@ export const metadata = pageMetadata({
   path: `/projects/${page.slug}`,
 });
 
-// Mirrors the KUDUSURE project page in the design canvas (version 1797064714-0fac).
+// Mirrors the KUDUSURE project page in the design canvas (version 1797064836-8a2f).
 export default function KudusurePage() {
   const [first, ...rest] = page.boards;
   return (
     <main id="main" className="dpage ppage">
       {/* Brand band: top bar, header and the live board 01 (canvas 1797064714-0fac). */}
       <div className="kband">
+        <EmbedFrame src={page.live.src} title="" css={page.fieldCss} decorative className="kfield" />
         <div className="dtop">
           <Logo href="/" />
           <div className="dtr">
@@ -42,7 +43,13 @@ export default function KudusurePage() {
         <figure className="pwide klive">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={first.src} alt={first.alt} width={3840} height={2560} decoding="async" />
-          <EmbedFrame src={page.live.src} title={page.live.title} pointer className="kembed" />
+          <EmbedFrame
+            src={page.live.src}
+            title={page.live.title}
+            pointer
+            css={page.liveCss}
+            className="kembed"
+          />
         </figure>
       </div>
       <div className="pgal pboards">

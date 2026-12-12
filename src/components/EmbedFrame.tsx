@@ -14,6 +14,8 @@ export function EmbedFrame({
   href,
   pass,
   pointer,
+  css,
+  decorative,
   className = "card-embed",
 }: {
   src: string;
@@ -23,12 +25,30 @@ export function EmbedFrame({
   /** Pointer cursor inside the embed even without href (the embed handles its own clicks). */
   pointer?: boolean;
   className?: string;
+  /** CSS injected into the (same-origin) embed's document once it loads. */
+  css?: string;
+  /** Background only: hidden from assistive tech, out of the tab order, no pointer events. */
+  decorative?: boolean;
 }) {
   const [ready, setReady] = useState(false);
   const router = useRouter();
   const ref = useRef<HTMLIFrameElement>(null);
   const wired = useRef(false);
+  const styled = useRef(false);
   const onReady = (el: HTMLIFrameElement) => {
+    if (css && !styled.current) {
+      try {
+        const doc = el.contentDocument;
+        if (doc) {
+          const st = doc.createElement("style");
+          st.textContent = css;
+          doc.head.appendChild(st);
+          styled.current = true;
+        }
+      } catch {
+        /* cross-origin */
+      }
+    }
     setReady(true);
     if (pointer && !href) {
       try {
@@ -78,6 +98,7 @@ export function EmbedFrame({
       src={src}
       title={title}
       loading="lazy"
+      {...(decorative ? { "aria-hidden": true, tabIndex: -1 } : {})}
       onLoad={(e) => onReady(e.currentTarget)}
     />
   );
