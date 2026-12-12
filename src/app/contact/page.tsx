@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
+import { MenuButton } from "@/components/Menu";
 import { Logo } from "@/components/Logo";
 import { contactPage, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -15,9 +16,10 @@ export default function ContactPage() {
     <main id="main" className="dpage">
       <div className="dtop">
         <Logo href="/" />
-        <Link href="/" className="dback">
-          Back
-        </Link>
+        <div className="dtr">
+          <BackLink />
+          <MenuButton />
+        </div>
       </div>
       <div className="dbody">
         <div className="dtext">
@@ -30,9 +32,13 @@ export default function ContactPage() {
               <span>{r.label}</span>
               <span>
                 {r.href ? (
-                  <a href={r.href} rel="me noopener" target="_blank">
-                    {r.value}
-                  </a>
+                  r.href.startsWith("http") ? (
+                    <a href={r.href} rel="me noopener" target="_blank">
+                      {r.value}
+                    </a>
+                  ) : (
+                    <a href={r.href}>{r.value}</a>
+                  )
                 ) : (
                   r.value
                 )}

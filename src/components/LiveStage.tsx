@@ -1,0 +1,56 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+
+/**
+ * Interactive model on a project page (canvas 1797092859-ce0c, N1 stage). The frame fills the
+ * 16:9 stage at its own size (no scaling) and only loads while the page is open. Once loaded it
+ * gets the page's CSS, shows the pill until the first press inside, and lets the wheel scroll the
+ * page unless the model has focus (then the wheel turns the knob).
+ */
+export function LiveStage({ src, title, css, pill }: { src: string; title: string; css: string; pill: string }) {
+  const ref = useRef<HTMLIFrameElement>(null);
+  const [ready, setReady] = useState(false);
+  const wired = useRef(false);
+  const onReady = () => {
+    const el = ref.current;
+    const stage = el?.parentElement;
+    if (!el || !stage || wired.current) return;
+    wired.current = true;
+    try {
+      const doc = el.contentDocument;
+      const win = el.contentWindow;
+      if (doc && win) {
+        const st = doc.createElement("style");
+        st.textContent = css;
+        doc.head.appendChild(st);
+        win.addEventListener(
+          "wheel",
+          (ev) => {
+            if (!doc.hasFocus()) ev.stopImmediatePropagation();
+          },
+          { capture: true },
+        );
+        doc.addEventListener("pointerdown", () => stage.classList.add("used"), { once: true });
+      }
+    } catch {
+      /* cross-origin: leave the model as it is */
+    }
+    stage.classList.add("ready");
+    setReady(true);
+  };
+  // The frame can finish loading before hydration attaches onLoad.
+  useEffect(() => {
+    const doc = ref.current?.contentDocument;
+    if (doc && doc.readyState === "complete" && doc.URL !== "about:blank") onReady();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return (
+    <div className="pstage n1stage">
+      <iframe ref={ref} src={src} title={title} className={ready ? "is-ready" : undefined} onLoad={onReady} />
+      <div className="ptry" aria-hidden="true">
+        <span className="ptdot" />
+        {pill}
+      </div>
+    </div>
+  );
+}

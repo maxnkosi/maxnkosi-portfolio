@@ -18,19 +18,23 @@ export function ProjectImage({
   alt,
   position,
   priority = false,
+  sizes = SIZES,
+  className = "card-media",
 }: {
   image: string;
   alt: string;
   position?: string;
   priority?: boolean;
+  sizes?: string;
+  className?: string;
 }) {
   const entry = manifest[image];
   if (!entry) throw new Error(`No generated image "${image}". Add assets/projects/${image}.png and rebuild.`);
   const fallback = entry.sources.webp[entry.sources.webp.length - 1];
   return (
-    <picture className="card-media">
-      <source type="image/avif" srcSet={srcset(entry.sources.avif)} sizes={SIZES} />
-      <source type="image/webp" srcSet={srcset(entry.sources.webp)} sizes={SIZES} />
+    <picture className={className}>
+      <source type="image/avif" srcSet={srcset(entry.sources.avif)} sizes={sizes} />
+      <source type="image/webp" srcSet={srcset(entry.sources.webp)} sizes={sizes} />
       <img
         src={fallback.src}
         alt={alt}

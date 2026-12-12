@@ -96,6 +96,13 @@
 .anat .lit .bolt {
   stroke-width: 0.17;
 }
+/* Brand design logo construction sheet (canvas 1797095654-7613) */
+.anat.anat5 .bolt {
+  stroke-width: 0.11;
+}
+.anat.anat5 .lit .bolt {
+  stroke-width: 0.16;
+}
 
 /* Stroke weights in the hero and footer bands */
 .anat .po {

@@ -14,7 +14,7 @@ import { useEffect, useRef } from "react";
 const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 
 const FRAG = `precision mediump float;
-uniform vec2 r;uniform float t;uniform vec2 m;uniform float d;uniform float g;uniform vec4 lg;uniform float lg4;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform float d;uniform float g;uniform vec4 lg;uniform float lg4;uniform float dv;
 float T;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -30,18 +30,18 @@ float gr=(h(gl_FragCoord.xy+t)-.5)*.06;
 vec3 lo=d>.5?vec3(.05,.05,.055):vec3(.90,.905,.91);
 vec3 hi=d>.5?vec3(.80,.80,.78):vec3(.15,.155,.16);
 if(g<.5){float v=F(uv);gl_FragColor=vec4(mix(lo,hi,v*v)+gr,1.);return;}
-float N=g>1.5?g:max(5.,floor(r.x/r.y*1.6));
+float N=g>1.5?g:g>.5?1.:max(5.,floor(r.x/r.y*1.6));
 float id=floor(uv.x*N),fx=fract(uv.x*N)-.5;
 float k=h(vec2(id,3.7)),k2=h(vec2(id,9.1));
 float k3=h(vec2(id,17.3)),k4=h(vec2(id,23.9));
 T=(t-(id<.5?lg.x:id<1.5?lg.y:id<2.5?lg.z:id<3.5?lg.w:lg4))*(.6+k3*.9)+k4*60.;
-float bend=fx*fx*fx*4.;
-vec2 gu=vec2((id+.5+fx*(.35+k*.9)+bend)/N,(uv.y-.5)*(.55+k2*1.3)+.5+(k-.5)*.9+sin(T*.12+id*1.7)*.06);
+float bend=fx*fx*fx*(N<1.5?1.2:4.);
+vec2 gu=vec2((id+.5+fx*(N<1.5?4.5:(.35+k*.9))+bend)/N,(uv.y-.5)*(N<1.5?.4:(.55+k2*1.3))+.5+(k-.5)*.9+sin(T*.12+id*1.7)*.06);
 gu.y+=fx*(k2-.5)*.8;
-float wy=fract(T*.07-id*.085)*1.7-.35;float wv=exp(-pow((uv.y-wy)/.2,2.));
-gu.y-=wv*.16;gu.x+=wv*fx*.25/N;
-float ra=(k3-.5)*1.6,rc=cos(ra),rs=sin(ra);gu-=.5;gu=vec2(gu.x*rc-gu.y*rs,gu.x*rs+gu.y*rc)*(.55+k4*1.1)+.5+vec2(k4*7.,k3*5.);
-float ds=(.003+abs(fx)*abs(fx)*.035)/N*6.;
+float wy=fract(T*.07-id*.085)*1.7-.35;float wv=N<1.5?exp(-pow((uv.x-wy)/.08,2.)):exp(-pow((uv.y-wy)/.2,2.));
+if(N<1.5){gu.x-=wv*.05;gu.y+=wv*(uv.y-.5)*.25;}else{gu.y-=wv*.16;gu.x+=wv*fx*.25/N;}
+float ra=N<1.5?0.:(k3-.5)*1.6,rc=cos(ra),rs=sin(ra);gu-=.5;gu=vec2(gu.x*rc-gu.y*rs,gu.x*rs+gu.y*rc)*(.55+k4*1.1)+.5+vec2(k4*7.,k3*5.);
+float ds=(.003+abs(fx)*abs(fx)*.035)/max(N,5.)*6.;
 vec3 v=vec3(F(gu+vec2(ds,0.)),F(gu),F(gu-vec2(ds,0.)));
 v*=v;
 vec3 tr=d>.5?vec3(1.,.42,.1):vec3(.2,.35,.9);
@@ -51,9 +51,9 @@ float oa=smoothstep(.56,.8,fbm(gu*vec2(r.x/r.y,1.)*2.2+vec2(T*.05,id*3.1)))*smoo
 c=mix(c,vec3(1.,.416,.102),oa*.7);
 float edge=smoothstep(.5,.46,abs(fx));
 float sheen=pow(1.-abs(fx+.18)*2.,6.)*.06;
-c=c*(.82+.18*edge)+sheen*(d>.5?1.:-1.);
+c=c*mix(1.,.82+.18*edge,dv)+sheen*(d>.5?1.:-1.);
 c+=wv*.045*(d>.5?1.:-1.);
-c*=mix(d>.5?.55:1.12,1.,smoothstep(.0,.035,.5-abs(fx)));
+c*=mix(1.,mix(d>.5?.55:1.12,1.,smoothstep(.0,.035,.5-abs(fx))),dv);
 gl_FragColor=vec4(c+gr,1.);}`;
 
 const STRIPS = 5;
@@ -76,11 +76,11 @@ export function subscribeGlow(band: string, fn: GlowFn) {
  * scripts/make-shader-posters.cjs (public/shader/*). This only feeds that
  * still to the glow canvases.
  */
-function showPoster(cv: HTMLCanvasElement, band: string) {
+function showPoster(cv: HTMLCanvasElement, band: string, prefix = "") {
   const narrow = window.matchMedia("(max-width: 720px)");
   const update = () => {
     const theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-    const src = `/shader/${theme}-${narrow.matches ? "narrow" : "wide"}.webp`;
+    const src = `/shader/${prefix}${theme}-${narrow.matches ? "narrow" : "wide"}.webp`;
     const img = new Image();
     img.onload = () => glowSubscribers.get(band)?.forEach((fn) => fn(img));
     img.src = src;
@@ -94,7 +94,19 @@ function showPoster(cv: HTMLCanvasElement, band: string) {
   };
 }
 
-export function ShaderBand({ name }: { name: string }) {
+/**
+ * glass: number of glass columns (5, or 1 for one full-width glass on the All projects hero).
+ * dividers: darkened edges between the columns (off on the All projects hero).
+ */
+export function ShaderBand({
+  name,
+  glass = STRIPS,
+  dividers = true,
+}: {
+  name: string;
+  glass?: number;
+  dividers?: boolean;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -111,7 +123,7 @@ export function ShaderBand({ name }: { name: string }) {
       const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
       if (/swiftshader|llvmpipe|software/i.test(renderer)) software = true;
     }
-    if (!gl || software) return showPoster(cv, name);
+    if (!gl || software) return showPoster(cv, name, glass === STRIPS && dividers ? "" : `g${glass}${dividers ? "" : "-nodiv"}-`);
 
     const compile = (type: number, src: string) => {
       const s = gl.createShader(type)!;
@@ -131,7 +143,7 @@ export function ShaderBand({ name }: { name: string }) {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = (k: string) => gl.getUniformLocation(prog, k);
-    const ur = U("r"), ut = U("t"), um = U("m"), ud = U("d"), ug = U("g"), ul = U("lg"), ul4 = U("lg4");
+    const ur = U("r"), ut = U("t"), um = U("m"), ud = U("d"), ug = U("g"), ul = U("lg"), ul4 = U("lg4"), udv = U("dv");
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const lag = [0, 0, 0, 0, 0];
@@ -158,7 +170,7 @@ export function ShaderBand({ name }: { name: string }) {
       const now = performance.now();
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      if (!still) {
+      if (!still && glass === STRIPS) {
         let hover = -1;
         if (pointer) {
           const b = cv.getBoundingClientRect();
@@ -178,7 +190,8 @@ export function ShaderBand({ name }: { name: string }) {
       gl.uniform1f(ut, still ? 12 : (now - t0) / 1000);
       gl.uniform2f(um, 0.5, 0.5);
       gl.uniform1f(ud, document.documentElement.dataset.theme === "light" ? 0 : 1);
-      gl.uniform1f(ug, STRIPS);
+      gl.uniform1f(ug, glass);
+      gl.uniform1f(udv, dividers ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       // The glows are 24x12 and heavily blurred: refreshing every 4th frame is enough,
       // and each copy forces a GPU readback.
@@ -235,7 +248,7 @@ export function ShaderBand({ name }: { name: string }) {
       window.removeEventListener("themechange", onTheme);
       reduced.removeEventListener("change", invalidate);
     };
-  }, [name]);
+  }, [name, glass, dividers]);
 
   return <canvas ref={ref} aria-hidden="true" />;
 }

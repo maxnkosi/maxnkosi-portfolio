@@ -1,11 +1,11 @@
 import Link from "next/link";
+import { MenuButton } from "@/components/Menu";
 import { Band, DrawingColumns } from "@/components/Bands";
 import { PaintedLogo } from "@/components/PaintedLogo";
 import { RefractFilter } from "@/components/PauseOffscreen";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Glow } from "@/components/ShaderBand";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { contact, homeDescription, intro, projects, site } from "@/content/site";
+import { contact, homeDescription, homeProjects, intro, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({ title: site.title, description: homeDescription, path: "/" });
@@ -20,7 +20,7 @@ export default function Home() {
         {/* Line drawings, pinned over the hero and intro */}
         <div className="rail" aria-hidden="true">
           <div className="rail-pin">
-            <DrawingColumns labels={false} drawings />
+            <DrawingColumns labels={false} drawings hero />
           </div>
         </div>
 
@@ -29,10 +29,7 @@ export default function Home() {
             <div className="hero-bar">
               <PaintedLogo />
               <div className="hero-actions">
-                <Link href="/contact" className="ctab">
-                  Contact
-                </Link>
-                <ThemeToggle />
+                <MenuButton />
               </div>
             </div>
           </Band>
@@ -45,7 +42,6 @@ export default function Home() {
                 <h1 id="intro-title" className="display">
                   {intro.headline}
                 </h1>
-                <p className="intro-tagline">{intro.tagline}</p>
               </div>
               <p className="intro-bio">{intro.bio}</p>
             </div>
@@ -56,12 +52,17 @@ export default function Home() {
 
       <section id="work" className="work" aria-label="Work">
         <ul className="work-grid">
-          {projects.map((p) => (
+          {homeProjects.map((p) => (
             <li key={p.name} style={{ display: "contents" }}>
               <ProjectCard project={p} />
             </li>
           ))}
         </ul>
+        <div className="work-more">
+          <Link href="/projects" className="vbtn">
+            View All Projects
+          </Link>
+        </div>
       </section>
 
       <section className="biglogo" aria-hidden="true">

@@ -1,12 +1,18 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
+import { MenuButton } from "@/components/Menu";
 import { Drawing } from "@/components/Drawing";
 import { Logo } from "@/components/Logo";
-import { disciplines, site } from "@/content/site";
+import { ProjectImage } from "@/components/ProjectImage";
+import { audiPage, disciplines, projects, site } from "@/content/site";
 import { designSvg } from "@/lib/design";
 import { pageMetadata } from "@/lib/metadata";
 
 type Params = { discipline: string };
+
+// Related cards: four per row, two under 720px.
+const REL = "(max-width: 720px) 50vw, 25vw";
 
 export const dynamicParams = false;
 
@@ -25,14 +31,19 @@ export default async function DisciplinePage({ params }: { params: Promise<Param
   const { discipline } = await params;
   const d = disciplines.find((x) => x.slug === discipline);
   if (!d) notFound();
+  // Related projects row (canvas 1797059210-e3f7), drawn from the work cards.
+  const related = (Array.isArray(d.projects) ? d.projects : [])
+    .map((n) => projects.find((p) => p.name === n))
+    .filter((p): p is (typeof projects)[number] => Boolean(p));
 
   return (
     <main id="main" className="dpage">
       <div className="dtop">
         <Logo href="/" />
-        <Link href="/" className="dback">
-          Back
-        </Link>
+        <div className="dtr">
+          <BackLink />
+          <MenuButton />
+        </div>
       </div>
       <div className="dbody">
         <div>
@@ -60,17 +71,41 @@ export default async function DisciplinePage({ params }: { params: Promise<Param
               ))}
             </ul>
           </div>
-          <p className="dsmall">
-            {typeof d.projects === "string" ? (
-              d.projects
-            ) : (
-              <>
-                Projects: <span className="dfg">{d.projects.join(", ")}</span>
-              </>
-            )}
-          </p>
         </div>
       </div>
+      {related.length > 0 && (
+        <div className="drel">
+          <h2 className="drelh">Related projects</h2>
+          <div className="drelg">
+            {related.map((p) => {
+              const inner = (
+                <>
+                  <div className="drci">
+                    {p.image ? (
+                      <ProjectImage image={p.image} alt="" className="drcimg" sizes={REL} />
+                    ) : (
+                      <span className="drph">[PROJECT IMAGE]</span>
+                    )}
+                  </div>
+                  <div className="drct">
+                    <span>{p.href === `/projects/${audiPage.slug}` ? audiPage.title : p.name}</span>
+                    <span>{p.category}</span>
+                  </div>
+                </>
+              );
+              return p.href ? (
+                <Link key={p.name} href={p.href} className="drc pcard">
+                  {inner}
+                </Link>
+              ) : (
+                <div key={p.name} className="drc">
+                  {inner}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </main>
   );
 }

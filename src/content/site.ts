@@ -10,14 +10,13 @@ export const site = {
   title: "Max Nkosi, Design Generalist",
   jobTitle: "Design generalist",
   handle: "@maxnkosi_",
-  email: "[YOUR EMAIL]",
+  email: "max@maxnkosi.com",
   copyright: "© 2026 Max Nkosi",
 } as const;
 
 export const intro = {
   headline: "Design Generalist.",
-  tagline: "Designing products and telling stories like every project is a debut album.",
-  bio: "Max Nkosi is a design generalist working across product design, systems design, engineering and business design. He was the sole product designer on Wetility and Imali SA. His work runs from interface and prototype to 3D and video. Open to client projects, collaborations and talks.",
+  bio: "Max Nkosi is a design generalist in Johannesburg. He works across brand, systems, prototyping, business and product design, and builds his concepts as working prototypes: a live EV cluster in HTML, a desk controller for AI agents, a brand mark that runs in the browser. He was the sole product designer on Wetility. Open to client projects, collaborations and talks.",
 } as const;
 
 export const contact = {
@@ -36,26 +35,28 @@ export const contactPage = {
   headline: "Let's make the next one.",
   line: "Projects, collabs, talks: DMs open.",
   rows: [
-    { label: "Email", value: "[YOUR EMAIL]" },
-    { label: "Phone", value: "[YOUR PHONE NUMBER]" },
+    { label: "Email", value: "max@maxnkosi.com", href: "mailto:max@maxnkosi.com" },
+    { label: "Phone", value: "060 613 8179", href: "tel:+27606138179" },
     { label: "Instagram", value: "@maxnkosi_", href: "https://www.instagram.com/maxnkosi_" },
     { label: "TikTok", value: "@maxnkosi_", href: "https://www.tiktok.com/@maxnkosi_" },
     { label: "YouTube", value: "@maxnkosi_", href: "https://www.youtube.com/@maxnkosi_" },
     { label: "LinkedIn", value: "Makabongwe Hlomendlini [LINKEDIN URL]" },
     { label: "GitHub", value: "maxnkosi", href: "https://github.com/maxnkosi" },
-    { label: "Location", value: "[YOUR LOCATION]" },
+    { label: "Location", value: "Johannesburg GP, South Africa" },
   ] as { label: string; value: string; href?: string }[],
 } as const;
 
 /** Meta description for the home page (the first sentence of the bio). */
 export const homeDescription =
-  "Max Nkosi is a design generalist working across product design, systems design, engineering and business design.";
+  "Max Nkosi is a design generalist in Johannesburg.";
 
 // ---------------------------------------------------------------------------
 // Projects: the work grid, two per row. See README "Adding a project".
 // ---------------------------------------------------------------------------
 
 export type Project = {
+  /** Generic project page at /projects/[slug] (canvas 1797084639-5550). */
+  slug?: string;
   /** Shown as the card heading. */
   name: string;
   /** Optional wordmark, a file in src/design/brand/ (used instead of the name). */
@@ -63,7 +64,10 @@ export type Project = {
   role: string;
   /** Project category, shown top right on the card. Placeholder until Max supplies it. */
   category?: string;
+  /** Bottom-left line on the card (the product name since canvas 1797093225-a125). */
   summary: string;
+  /** Project-page lead; falls back to summary. */
+  lead?: string;
   year: string;
   /** Key of an image in assets/projects/ (file name without extension). */
   image?: string;
@@ -77,18 +81,28 @@ export type Project = {
   /** Image cards: darken the blur under white text where the image bottom is light. */
   darkenBlur?: boolean;
   /** Live HTML thumbnail shown over the image, from public/embeds. */
-  embed?: { src: string; title: string };
+  embed?: { src: string; title: string; /** The embed draws its own top bar and text: hide the card's. */ ownChrome?: boolean; /** Clicks inside this selector stay in the embed instead of opening href. */ pass?: string; /** CSS injected into the embed. */ css?: string };
   /** Show the "Explore" button on the card (no action until project pages exist). */
   explore?: boolean;
+  /**
+   * All projects filter keys (canvas 1797060075-cf7e): engineering (Brand design),
+   * systems, prototyping, business, product. KUDUSURE's Brand design key and the
+   * empty lists for VW Polo and uQiqa still need Max to confirm.
+   */
+  cats?: string[];
+  /** false: shown on /projects only, not in the home grid (canvas 1797092859-ce0c). */
+  home?: boolean;
+  /** Project page this card opens (whole card, Explore button and clicks in the live embed). */
+  href?: string;
 };
 
 export const projects: Project[] = [
   {
-    name: "Wetility",
+    slug: "wetility", href: "/projects/wetility", name: "Wetility", cats: ["systems"],
     wordmark: "wetility",
     role: "Sole Product Designer",
     category: "Website case study",
-    summary: "[ONE LINE ABOUT WETILITY]",
+    summary: "Wetility", lead: "[ONE LINE ABOUT WETILITY]",
     year: "2025",
     image: "wetility",
     imageAlt: "Wetility project screen",
@@ -96,20 +110,35 @@ export const projects: Project[] = [
     darkBottom: true,
   },
   {
-    name: "N1 AI controller",
+    slug: "n1-ai-controller", href: "/projects/n1-ai-controller", name: "N1 AI controller", cats: ["product"],
     wordmark: "normol",
     role: "[YOUR ROLE]",
     category: "3D product",
     summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
-    year: "[YEAR]",
+    year: "2026",
     image: "n1-ai-controller",
     imageAlt: "N1 AI controller project image",
+    embed: { src: "/embeds/n1-thumbnail.html?embed", title: "N1 AI controller, live card", ownChrome: true },
   },
   {
-    name: "Capitec Bank App",
+    name: "Audi eTron", cats: ["prototyping"],
+    wordmark: "audi",
+    role: "[YOUR ROLE]",
+    category: "HMI design concept",
+    summary: "Audi e-tron HMI", lead: "[ONE LINE ABOUT AUDI ETRON]",
+    year: "2023",
+    image: "audi-etron",
+    imageAlt: "Audi eTron project image",
+    embed: { src: "/embeds/audi-hmi.html", title: "Audi e-tron HMI, live instrument cluster" },
+    explore: true,
+    href: "/projects/audi-e-tron-hmi",
+  },
+  {
+    slug: "capitec-bank-app", href: "/projects/capitec-bank-app", name: "Capitec Bank App", cats: ["systems"],
+    wordmark: "capitec",
     role: "[YOUR ROLE]",
     category: "App design case study",
-    summary: "[ONE LINE ABOUT CAPITEC BANK APP]",
+    summary: "Capitec Bank App", lead: "[ONE LINE ABOUT CAPITEC BANK APP]",
     year: "2023",
     image: "capitec",
     imageAlt: "Capitec Bank App project image",
@@ -117,64 +146,58 @@ export const projects: Project[] = [
     darkBottom: true,
   },
   {
-    name: "Audi eTron",
-    wordmark: "audi",
-    role: "[YOUR ROLE]",
-    category: "HMI design concept",
-    summary: "[ONE LINE ABOUT AUDI ETRON]",
-    year: "[YEAR]",
-    image: "audi-etron",
-    imageAlt: "Audi eTron project image",
-    embed: { src: "/embeds/audi-hmi.html", title: "Audi e-tron HMI, live instrument cluster" },
-    explore: true,
-  },
-  { name: "Skye.ai", role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
-  {
-    name: "KUDUSURE",
+    name: "KUDUSURE", cats: ["business", "engineering"],
     wordmark: "kudusure",
     role: "[YOUR ROLE]",
     category: "Brand identity",
     summary: "[ONE LINE ABOUT KUDUSURE]",
     year: "2026",
+    image: "kudusure",
+    imageAlt: "KUDUSURE project image",
+    // Max's live thumbnail draws its own title, labels and text (canvas 1797063816-2cb7).
+    embed: { src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE brand identity, live thumbnail", ownChrome: true, pass: ".mark" },
+    href: "/projects/kudusure",
   },
   {
-    name: "Grandeur Gin",
+    slug: "grandeur-gin", href: "/projects/grandeur-gin", name: "Grandeur Gin", cats: ["product"],
     role: "[YOUR ROLE]",
     category: "Redesign",
-    summary: "[ONE LINE ABOUT GRANDEUR GIN]",
-    year: "[YEAR]",
+    summary: "Grandeur Gin", lead: "[ONE LINE ABOUT GRANDEUR GIN]",
+    year: "2022",
     image: "grandeur-gin",
     imageAlt: "Grandeur Gin project image",
   },
   {
-    name: "VW Polo",
+    slug: "vw-polo", href: "/projects/vw-polo", name: "VW Polo", cats: ["photography"],
     wordmark: "volkswagen",
     role: "[YOUR ROLE]",
     category: "Product photography",
-    summary: "[ONE LINE ABOUT VW POLO]",
-    year: "2023",
+    summary: "VW Polo", lead: "[ONE LINE ABOUT VW POLO]",
+    year: "2021",
     image: "vw-polo",
     imageAlt: "VW Polo product photo",
   },
   {
-    name: "AC Wines",
+    slug: "ac-wines", href: "/projects/ac-wines", name: "AC Wines", cats: ["product"],
     role: "Sole Product Designer",
     category: "3D product",
-    summary: "[ONE LINE ABOUT AC WINES]",
-    year: "[YEAR]",
+    summary: "AC Wines", lead: "[ONE LINE ABOUT AC WINES]",
+    year: "2022",
     image: "ac-wines",
     imageAlt: "AC Wines project image",
     darkenBlur: true,
   },
   {
-    name: "uQiqa",
+    slug: "uqiqa", href: "/projects/uqiqa", name: "uQiqa", cats: ["art"],
     role: "[YOUR ROLE]",
     category: "Artwork",
-    summary: "[ONE LINE ABOUT uQiqa]",
-    year: "[YEAR]",
+    summary: "uQiqa", lead: "[ONE LINE ABOUT uQiqa]",
+    year: "2022",
     image: "uqiqa",
     imageAlt: "uQiqa project image",
   },
+  // Last on /projects (canvas 1797093897-9dc6); hidden on Home.
+  { slug: "skye-ai", href: "/projects/skye-ai", home: false, name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -186,16 +209,37 @@ export type Discipline = {
   slug: string;
   /** File in public/drawings/ (without .svg) */
   drawing: string;
+  /** Hero stage only, when it differs from `drawing` */
+  heroDrawing?: string;
   title: string;
   description: string;
   practices: string[];
   /** Files in src/design/icons/, with their display names. */
   tools: { icon: string; name: string }[];
-  /** Project names shown after "Projects:"; a string is a placeholder line. */
+  /** Project names (matching the work cards) shown in the Related projects row; a string is a placeholder. */
   projects: string[] | string;
 };
 
 export const disciplines: Discipline[] = [
+  // Order and titles mirror canvas 1797055530-2991. Slugs stay as they were (the canvas keeps its
+  // route ids); the Brand and Product body copy is unchanged until Max rewrites it.
+  {
+    slug: "engineering",
+    drawing: "engineering",
+    heroDrawing: "brand-sheet",
+    title: "Brand design",
+    description:
+      "Engineering turns a design into something that works. It covers how the parts are built, how they fit together and how the result is tested against the brief.",
+    practices: ["Feasibility and constraints", "Build and assembly", "Testing against the brief"],
+    tools: [
+      { icon: "github", name: "GitHub" },
+      { icon: "xcode", name: "Xcode" },
+      { icon: "replit", name: "Replit" },
+      { icon: "claude", name: "Claude" },
+    ],
+    // KUDUSURE here is pending Max's confirmation (canvas 1797059210-e3f7).
+    projects: ["KUDUSURE"],
+  },
   {
     slug: "systems-design",
     drawing: "systems",
@@ -210,36 +254,6 @@ export const disciplines: Discipline[] = [
       { icon: "github", name: "GitHub" },
     ],
     projects: ["Wetility", "Capitec Bank App", "Skye.ai"],
-  },
-  {
-    slug: "engineering",
-    drawing: "engineering",
-    title: "Engineering",
-    description:
-      "Engineering turns a design into something that works. It covers how the parts are built, how they fit together and how the result is tested against the brief.",
-    practices: ["Feasibility and constraints", "Build and assembly", "Testing against the brief"],
-    tools: [
-      { icon: "github", name: "GitHub" },
-      { icon: "xcode", name: "Xcode" },
-      { icon: "replit", name: "Replit" },
-      { icon: "claude", name: "Claude" },
-    ],
-    projects: "[PROJECTS THAT USED THIS]",
-  },
-  {
-    slug: "business-design",
-    drawing: "business",
-    title: "Business design",
-    description:
-      "Business design tests whether a product can pay for itself. It covers who the customer is, what they will pay for, what it costs to deliver and how the product grows.",
-    practices: ["Business model and value proposition", "Pricing and unit costs", "Growth and channels"],
-    tools: [
-      { icon: "notion", name: "Notion" },
-      { icon: "google-sheets", name: "Google Sheets" },
-      { icon: "google-slides", name: "Google Slides" },
-      { icon: "figma", name: "Figma" },
-    ],
-    projects: ["KUDUSURE"],
   },
   {
     slug: "prototyping",
@@ -257,9 +271,25 @@ export const disciplines: Discipline[] = [
     projects: ["Audi eTron"],
   },
   {
+    slug: "business-design",
+    drawing: "business",
+    title: "Business design",
+    description:
+      "Business design tests whether a product can pay for itself. It covers who the customer is, what they will pay for, what it costs to deliver and how the product grows.",
+    practices: ["Business model and value proposition", "Pricing and unit costs", "Growth and channels"],
+    tools: [
+      { icon: "notion", name: "Notion" },
+      { icon: "google-sheets", name: "Google Sheets" },
+      { icon: "google-slides", name: "Google Slides" },
+      { icon: "figma", name: "Figma" },
+    ],
+    projects: ["KUDUSURE"],
+  },
+  {
     slug: "3d-product",
     drawing: "product",
-    title: "3D product",
+    heroDrawing: "product-hero",
+    title: "Product design",
     description:
       "3D product work shows a product as a physical object before it exists. It covers modelling the parts, fitting them together and rendering the result for review or launch.",
     practices: ["Part and assembly modelling", "Exploded and section views", "Renders and animation"],
@@ -272,3 +302,132 @@ export const disciplines: Discipline[] = [
     projects: ["N1 AI controller", "Grandeur Gin", "AC Wines"],
   },
 ];
+
+/** Audi e-tron HMI project page (canvas 1797047014-0830, section data-d="audi"). */
+export const audiPage = {
+  slug: "audi-e-tron-hmi",
+  title: "Audi e-tron HMI",
+  lead: "A live EV cluster, built in HTML.",
+  meta: [
+    { label: "Category", value: "Automotive HMI" },
+    { label: "Scope", value: "Concept, motion and prototype" },
+    { label: "Role", value: "[YOUR ROLE]" },
+    { label: "Year", value: "2023" },
+  ],
+  poster: "audi-etron",
+  embed: { src: "/embeds/audi-hmi-cluster.html", title: "Audi e-tron HMI cluster, live prototype" },
+  hint: "Live prototype. Press Start to switch the car on, then hold the pedals (or the up and down arrow keys) to accelerate and brake. Switch between the Drive, Map, Media and Drive Mode views; Drive Mode has Eco, Comfort and Sport.",
+  // Max's finished mockup boards (canvas 1797058127-7f0e), served as-is from public/projects/audi/.
+  boards: [
+    { src: "/projects/audi/audi-etron-hud-02-cabin.webp", alt: "Board: Only what the road needs. The cluster in Comfort mode at 187 km/h, seen over the steering wheel rim." },
+    { src: "/projects/audi/audi-etron-hud-03-wake.webp", alt: "Board: It wakes in white. The cluster going from Wake to Self-check to Ready." },
+    { src: "/projects/audi/audi-etron-hud-04-modes.webp", alt: "Board: Three tempers. One face. The cluster in Sport, Comfort and Eco, stacked." },
+    { src: "/projects/audi/audi-etron-hud-05-sport.webp", alt: "Board: It does not raise its voice. The cluster in Sport mode at 269 km/h." },
+    { src: "/projects/audi/audi-etron-hud-06-map.webp", alt: "Board: It knows the street. The cluster in Comfort mode with a street map drawn between the dials." },
+    { src: "/projects/audi/audi-etron-hud-07-media.webp", alt: "Board: Music, between the dials. The cluster showing the track playing, with its cover, title and progress line." },
+    { src: "/projects/audi/audi-etron-hud-08-sport-mode.webp", alt: "Board: Everything it has, at a glance. The Sport Mode view with G-force, battery and motor temperature, launch status and live power." },
+    { src: "/projects/audi/audi-etron-hud-09-warning-lamps.webp", alt: "Board: Every lamp, once. The cluster at rest with the full set of warning lamps lit." },
+  ],
+  sections: [
+    { heading: "Brief", body: "[THE BRIEF]" },
+    { heading: "Process", body: "[PROCESS NOTES]" },
+    { heading: "Outcome", body: "[OUTCOME]" },
+  ],
+};
+
+// KUDUSURE project page (canvas 1797064524-f2bf). Boards are 3840x2560, served as-is.
+export const kudusurePage = {
+  slug: "kudusure",
+  title: "KUDUSURE",
+  lead: "A brand mark, built live in HTML.",
+  meta: [
+    { label: "Category", value: "Brand identity" },
+    { label: "Scope", value: "Brand identity and motion" },
+    { label: "Role", value: "[YOUR ROLE]" },
+    { label: "Year", value: "2026" },
+  ],
+  /** Board 01 is live (canvas 1797064621-6ae6): the card thumbnail over the board as its poster. */
+  live: { src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE live logo. Click the K to flip the colourway." },
+  /** Canvas 1797064836-8a2f: board 01 drops the thumbnail's text and scrims and lets the
+   *  band's contour field (a second, decorative copy of the embed) show through. */
+  liveCss:
+    ".scrim,.card-top,.card-body,.hint{display:none!important}html,body,.card,.scene.teal{background:transparent!important}.scene.teal .topo{visibility:hidden}",
+  fieldCss: ".scrim,.card-top,.card-body,.hint,.mark,.word{display:none!important}",
+  boards: [
+    { src: "/projects/kudusure/kudusure-01-main.webp", alt: "Board 01 Kudusure. The Kudusure lockup in lime on deep teal." },
+    { src: "/projects/kudusure/kudusure-02-mark.webp", alt: "Board 02 The mark. Three shapes, one K: a square, a comma and a chevron." },
+    { src: "/projects/kudusure/kudusure-03-colour.webp", alt: "Board 03 Colour. Deep teal #0C4651 and lime #E6FF2A." },
+    { src: "/projects/kudusure/kudusure-04-paper.webp", alt: "Board 04 On paper. Letterhead and business card." },
+    { src: "/projects/kudusure/kudusure-05-wear.webp", alt: "Board 05 Worn. Caps, tumblers and a polo shirt." },
+    { src: "/projects/kudusure/kudusure-06-street.webp", alt: "Board 06 On the street. Lime lettering on a brick wall and an embroidered patch." },
+    { src: "/projects/kudusure/kudusure-07-social.webp", alt: "Board 07 In the feed. Social posts that carry the K." },
+  ],
+  sections: [
+    { heading: "Brief", body: "[THE BRIEF]" },
+    { heading: "Process", body: "[PROCESS NOTES]" },
+    { heading: "Outcome", body: "[OUTCOME]" },
+  ],
+};
+
+// Generic project pages (canvas 1797084639-5550): everything comes from the card or is a placeholder.
+export const projectPageSections = [
+  { heading: "Brief", body: "[THE BRIEF]" },
+  { heading: "Process", body: "[PROCESS NOTES]" },
+  { heading: "Outcome", body: "[OUTCOME]" },
+];
+
+/** Home card order (canvas 1797093521-87b8): KUDUSURE and Capitec swap places on Home only; /projects keeps the list order. */
+export const homeOrder = ["Wetility", "N1 AI controller", "Audi eTron", "KUDUSURE", "Capitec Bank App", "Grandeur Gin", "VW Polo", "AC Wines", "uQiqa"];
+export const homeProjects = homeOrder.map((n) => projects.find((p) => p.name === n)!).filter((p) => p && p.home !== false);
+
+/** Extras for generic project pages (canvas 1797092859-ce0c). With boards, the cover and the
+ *  [PROJECT IMAGES] box are dropped. Boards are 3840x2560, served as-is. */
+export const projectPageExtras: Record<string, {
+  stage?: { src: string; title: string; css: string; pill: string; hint: string };
+  /** live: a same-origin 1920x1280 HTML board drawn over the webp poster (canvas 1797093388-779d). */
+  boards?: { src: string; alt: string; live?: string }[];
+}> = {
+  "n1-ai-controller": {
+    stage: {
+      src: "/embeds/n1-live.html",
+      title: "N1 AI controller, interactive model",
+      css: ".bar-top{display:none !important}",
+      pill: "Interactive model · Click the knob",
+      hint: "Live model. Click the knob to approve the waiting agent and the keys to switch views. Click inside, then scroll or use the arrow keys to turn the knob.",
+    },
+    boards: [
+      { src: "/projects/n1/n1-01-main.webp", alt: "Board: N1. A desk controller for your AI agents." },
+      { src: "/projects/n1/n1-02-layout.webp", alt: "Board: One knob, six keys, one screen. The N1 seen from above." },
+      { src: "/projects/n1/n1-03-glance.webp", alt: "Board: Who needs you, at a glance. Close-ups of the side screen and the knob display." },
+      { src: "/projects/n1/n1-04-metal.webp", alt: "Board: Brushed metal, soft edges. Two angles on the aluminium body." },
+      { src: "/projects/n1/n1-05-profile.webp", alt: "Board: Low on the desk. The N1 in profile." },
+      { src: "/projects/n1/n1-06-night.webp", alt: "Board: Made for late nights. The white N1 under a single light." },
+      { src: "/projects/n1/n1-07-desk.webp", alt: "Board: One cable, then it stays put. The N1 on a desk with its cable." },
+      { src: "/projects/n1/n1-08-inside.webp", alt: "Board: How it comes apart. Knob display and encoder, keys, screen, the machined body, the main board and the base." },
+      { src: "/projects/n1/n1-09-layers.webp", alt: "Board: Built in layers. Every part drops into the machined body from above." },
+      { src: "/projects/n1/n1-10-under.webp", alt: "Board: Finished underneath too. Four feet, hidden screws and the mark on the base." },
+    ],
+  },
+  wetility: {
+    boards: [
+      { src: "/projects/wetility/wetility-01-wetility.webp", live: "/embeds/wetility/wetility-board-01-wetility.html", alt: "Board: Wetility, website case study, 2025. The design system in layers." },
+      { src: "/projects/wetility/wetility-02-system.webp", live: "/embeds/wetility/wetility-board-02-system.html", alt: "Board: One system, two modes. Colour, type and components in light and dark." },
+      { src: "/projects/wetility/wetility-03-icons.webp", live: "/embeds/wetility/wetility-board-03-icons.html", alt: "Board: Icons drawn on one grid." },
+      { src: "/projects/wetility/wetility-04-navigation.webp", live: "/embeds/wetility/wetility-board-04-navigation.html", alt: "Board: Navigation that knows the roof. Main and secondary navigation." },
+      { src: "/projects/wetility/wetility-05-cards.webp", live: "/embeds/wetility/wetility-board-05-cards.html", alt: "Board: Finance you can hold. The wallet and the PACE MONO plan card." },
+      { src: "/projects/wetility/wetility-06-selector.webp", live: "/embeds/wetility/wetility-board-06-selector.html", alt: "Board: Power, one tap at a time. The power selector." },
+      { src: "/projects/wetility/wetility-07-journey.webp", live: "/embeds/wetility/wetility-board-07-journey.html", alt: "Board: Mobile first, end to end. Five mobile screens." },
+      { src: "/projects/wetility/wetility-08-devices.webp", live: "/embeds/wetility/wetility-board-08-devices.html", alt: "Board: One build, every screen. The site on a phone and a laptop." },
+      { src: "/projects/wetility/wetility-09-inhand.webp", live: "/embeds/wetility/wetility-board-09-inhand.html", alt: "Board: Designed for the phone it will be bought on. The site in hand." },
+    ],
+  },
+};
+
+// About page (canvas 1797061608-88da). Bracketed values are the canvas's placeholders.
+export const aboutPage = {
+  rows: [
+    { label: "Disciplines", value: "Brand design, Systems design, Prototyping, Business design, Product design" },
+    { label: "Location", value: "Johannesburg GP, South Africa" },
+    { label: "Experience", value: "[ROLES AND YEARS]" },
+  ],
+};
