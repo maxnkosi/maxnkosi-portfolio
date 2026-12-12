@@ -29,6 +29,12 @@ export default function AboutPage() {
           <img className="aphoto" src="/about/max-photo.webp" alt="Max Nkosi" width={960} height={958} />
           <h1 className="display">About.</h1>
           <p style={{ maxWidth: 620 }}>{intro.bio}</p>
+          {/* Inside the sticky column (canvas 1797063111-f404). */}
+          <div>
+            <Link href="/contact" className="ctab" style={{ borderBottom: "1px solid var(--rule)" }}>
+              Contact details
+            </Link>
+          </div>
         </div>
         <div className="acol">
           <ul className="dlist clist">
@@ -55,11 +61,6 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
-        </div>
-        <div>
-          <Link href="/contact" className="ctab" style={{ borderBottom: "1px solid var(--rule)" }}>
-            Contact details
-          </Link>
         </div>
       </div>
     </main>
