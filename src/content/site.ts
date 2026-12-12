@@ -36,7 +36,7 @@ export const contactPage = {
   line: "Projects, collabs, talks: DMs open.",
   rows: [
     { label: "Email", value: "[YOUR EMAIL]" },
-    { label: "Phone", value: "[YOUR PHONE NUMBER]" },
+    { label: "Phone", value: "060 613 8179", href: "tel:+27606138179" },
     { label: "Instagram", value: "@maxnkosi_", href: "https://www.instagram.com/maxnkosi_" },
     { label: "TikTok", value: "@maxnkosi_", href: "https://www.tiktok.com/@maxnkosi_" },
     { label: "YouTube", value: "@maxnkosi_", href: "https://www.youtube.com/@maxnkosi_" },

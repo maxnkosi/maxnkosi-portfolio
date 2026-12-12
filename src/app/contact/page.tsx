@@ -30,9 +30,13 @@ export default function ContactPage() {
               <span>{r.label}</span>
               <span>
                 {r.href ? (
-                  <a href={r.href} rel="me noopener" target="_blank">
-                    {r.value}
-                  </a>
+                  r.href.startsWith("http") ? (
+                    <a href={r.href} rel="me noopener" target="_blank">
+                      {r.value}
+                    </a>
+                  ) : (
+                    <a href={r.href}>{r.value}</a>
+                  )
                 ) : (
                   r.value
                 )}

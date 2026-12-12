@@ -996,3 +996,39 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
     transition: none;
   }
 }
+
+/* Swipe page transitions (canvas 1797060363-58cf), direction set in app/template.tsx */
+@keyframes swIn {
+  from {
+    transform: translate3d(min(18vw, 220px), 0, 0);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes swBack {
+  from {
+    transform: translate3d(max(-18vw, -220px), 0, 0);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.root[data-dir="fwd"] > main {
+  animation: swIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.root[data-dir="back"] > main > .stage,
+.root[data-dir="back"] > main > #work,
+.root[data-dir="back"] > main > .end {
+  animation: swBack 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root[data-dir] > main,
+  .root[data-dir] > main > * {
+    animation: none !important;
+  }
+}
