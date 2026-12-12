@@ -145,7 +145,6 @@ export const projects: Project[] = [
     darkTop: true,
     darkBottom: true,
   },
-  { slug: "skye-ai", href: "/projects/skye-ai", home: false, name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
   {
     name: "KUDUSURE", cats: ["business", "engineering"],
     wordmark: "kudusure",
@@ -197,6 +196,8 @@ export const projects: Project[] = [
     image: "uqiqa",
     imageAlt: "uQiqa project image",
   },
+  // Last on /projects (canvas 1797093897-9dc6); hidden on Home.
+  { slug: "skye-ai", href: "/projects/skye-ai", home: false, name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
 ];
 
 // ---------------------------------------------------------------------------
