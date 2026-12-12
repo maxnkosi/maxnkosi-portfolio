@@ -1,5 +1,17 @@
 "use client";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Box,
+  BriefcaseBusiness,
+  Camera,
+  Clapperboard,
+  LayoutGrid,
+  MousePointerClick,
+  Network,
+  Palette,
+  PenTool,
+  type LucideIcon,
+} from "lucide-react";
 
 // Filter pills on the All projects page (canvas 1797060075-cf7e), with the
 // Photography, Film and Art pills of canvas 1797061608-88da, and the
@@ -18,6 +30,18 @@ const CHIPS: [string, string][] = [
 // No projects yet for these (canvas 1797062753-9dfb): show a placeholder line.
 const EMPTY = ["film"];
 const KEYS = CHIPS.map(([k]) => k);
+// Pill icons (canvas 1797062933-6550).
+const ICONS: Record<string, LucideIcon> = {
+  all: LayoutGrid,
+  engineering: PenTool,
+  systems: Network,
+  prototyping: MousePointerClick,
+  business: BriefcaseBusiness,
+  product: Box,
+  photography: Camera,
+  film: Clapperboard,
+  art: Palette,
+};
 
 export function ProjectsBrowser({ items }: { items: { key: string; cats: string[]; card: ReactNode }[] }) {
   const [pc, setPc] = useState("all");
@@ -71,11 +95,15 @@ export function ProjectsBrowser({ items }: { items: { key: string; cats: string[
       <section className="allpg" aria-label="Projects" data-sw={sw}>
         <div className="pcats" ref={box} role="group" aria-label="Filter projects by discipline">
           <span className="pind" aria-hidden="true" />
-          {CHIPS.map(([k, label]) => (
-            <button key={k} type="button" className="pchip" data-k={k} aria-pressed={pc === k} onClick={() => pick(k)}>
-              {label}
-            </button>
-          ))}
+          {CHIPS.map(([k, label]) => {
+            const Icon = ICONS[k];
+            return (
+              <button key={k} type="button" className="pchip" data-k={k} aria-pressed={pc === k} onClick={() => pick(k)}>
+                <Icon size={14} strokeWidth={2} aria-hidden="true" />
+                {label}
+              </button>
+            );
+          })}
         </div>
         {EMPTY.includes(pc) && <p className="pempty">[PROJECTS FOR THIS CATEGORY]</p>}
         <ul className="work-grid">

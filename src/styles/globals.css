@@ -1012,6 +1012,12 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
   min-height: 36px;
   cursor: pointer;
   transition: color 0.35s ease 0.12s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pchip svg {
+  flex: none;
 }
 .pchip:hover {
   color: #ff6a1a;
