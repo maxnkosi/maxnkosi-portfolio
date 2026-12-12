@@ -2,6 +2,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 // Filter pills on the All projects page (canvas 1797060075-cf7e), with the
+// Photography, Film and Art pills of canvas 1797061608-88da, and the
 // sliding indicator and card swipe of canvas 1797060869-64e5.
 const CHIPS: [string, string][] = [
   ["all", "All"],
@@ -10,7 +11,12 @@ const CHIPS: [string, string][] = [
   ["prototyping", "Prototyping"],
   ["business", "Business design"],
   ["product", "Product design"],
+  ["photography", "Photography"],
+  ["film", "Film"],
+  ["art", "Art"],
 ];
+// No projects yet for these (canvas 1797061608-88da): show a placeholder line.
+const EMPTY = ["photography", "film"];
 const KEYS = CHIPS.map(([k]) => k);
 
 export function ProjectsBrowser({ items }: { items: { key: string; cats: string[]; card: ReactNode }[] }) {
@@ -71,6 +77,7 @@ export function ProjectsBrowser({ items }: { items: { key: string; cats: string[
             </button>
           ))}
         </div>
+        {EMPTY.includes(pc) && <p className="pempty">[PROJECTS FOR THIS CATEGORY]</p>}
         <ul className="work-grid">
           {shown.map((i, idx) => (
             <li key={i.key} style={{ display: "contents", ["--i" as string]: idx }}>

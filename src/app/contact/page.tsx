@@ -1,4 +1,5 @@
 import { BackLink } from "@/components/BackLink";
+import { MenuButton } from "@/components/Menu";
 import { Logo } from "@/components/Logo";
 import { contactPage, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -15,7 +16,10 @@ export default function ContactPage() {
     <main id="main" className="dpage">
       <div className="dtop">
         <Logo href="/" />
-        <BackLink />
+        <div className="dtr">
+          <BackLink />
+          <MenuButton />
+        </div>
       </div>
       <div className="dbody">
         <div className="dtext">

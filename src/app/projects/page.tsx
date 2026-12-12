@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MenuButton } from "@/components/Menu";
 import { Logo } from "@/components/Logo";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectsBrowser } from "@/components/ProjectsBrowser";
@@ -24,9 +24,7 @@ export default function AllProjects() {
           <div className="hero-bar">
             <Logo href="/" />
             <div className="hero-actions">
-              <Link href="/contact" className="ctab">
-                Contact
-              </Link>
+              <MenuButton />
               <ThemeToggle />
             </div>
           </div>

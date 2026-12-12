@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MenuButton } from "@/components/Menu";
 import { Band, DrawingColumns } from "@/components/Bands";
 import { PaintedLogo } from "@/components/PaintedLogo";
 import { RefractFilter } from "@/components/PauseOffscreen";
@@ -29,9 +30,7 @@ export default function Home() {
             <div className="hero-bar">
               <PaintedLogo />
               <div className="hero-actions">
-                <Link href="/contact" className="ctab">
-                  Contact
-                </Link>
+                <MenuButton />
                 <ThemeToggle />
               </div>
             </div>

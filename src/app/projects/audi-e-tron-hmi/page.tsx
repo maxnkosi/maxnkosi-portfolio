@@ -1,4 +1,5 @@
 import { BackLink } from "@/components/BackLink";
+import { MenuButton } from "@/components/Menu";
 import { Logo } from "@/components/Logo";
 import { ScaledFrame } from "@/components/ScaledFrame";
 import { audiPage, site } from "@/content/site";
@@ -16,7 +17,10 @@ export default function AudiPage() {
     <main id="main" className="dpage ppage">
       <div className="dtop">
         <Logo href="/" />
-        <BackLink />
+        <div className="dtr">
+          <BackLink />
+          <MenuButton />
+        </div>
       </div>
       <div className="phead">
         <div>

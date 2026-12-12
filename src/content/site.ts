@@ -176,7 +176,7 @@ export const projects: Project[] = [
     darkenBlur: true,
   },
   {
-    name: "uQiqa",
+    name: "uQiqa", cats: ["art"],
     role: "[YOUR ROLE]",
     category: "Artwork",
     summary: "[ONE LINE ABOUT uQiqa]",
@@ -314,5 +314,15 @@ export const audiPage = {
     { heading: "Brief", body: "[THE BRIEF]" },
     { heading: "Process", body: "[PROCESS NOTES]" },
     { heading: "Outcome", body: "[OUTCOME]" },
+  ],
+};
+
+// About page (canvas 1797061608-88da). Bracketed values are the canvas's placeholders.
+export const aboutPage = {
+  rows: [
+    { label: "Disciplines", value: "Brand design, Systems design, Prototyping, Business design, Product design" },
+    { label: "Location", value: "Johannesburg GP, South Africa" },
+    { label: "Experience", value: "[ROLES AND YEARS]" },
+    { label: "Tools", value: "[TOOLS]" },
   ],
 };

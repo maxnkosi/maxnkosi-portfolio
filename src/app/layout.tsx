@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@/styles/globals.css";
 import { inter } from "@/lib/fonts";
 import { metadataBase } from "@/lib/metadata";
+import { MenuPanel } from "@/components/Menu";
 import { SITE_URL, contact, homeDescription, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -50,7 +51,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <div className="root">{children}</div>
+        <div className="root">
+          <MenuPanel />
+          {children}
+        </div>
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { BackLink } from "@/components/BackLink";
+import { MenuButton } from "@/components/Menu";
 import { Drawing } from "@/components/Drawing";
 import { Logo } from "@/components/Logo";
 import { ProjectImage } from "@/components/ProjectImage";
@@ -39,7 +40,10 @@ export default async function DisciplinePage({ params }: { params: Promise<Param
     <main id="main" className="dpage">
       <div className="dtop">
         <Logo href="/" />
-        <BackLink />
+        <div className="dtr">
+          <BackLink />
+          <MenuButton />
+        </div>
       </div>
       <div className="dbody">
         <div>
