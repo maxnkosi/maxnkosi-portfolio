@@ -293,6 +293,13 @@ export const audiPage = {
   poster: "audi-etron",
   embed: { src: "/embeds/audi-hmi-cluster.html", title: "Audi e-tron HMI cluster, live prototype" },
   hint: "Live prototype. Press Start to switch the car on, then hold the pedals (or the up and down arrow keys) to accelerate and brake. Switch between the Drive, Map, Media and Drive Mode views; Drive Mode has Eco, Comfort and Sport.",
+  // Max's finished mockup boards (canvas 1797056436-b6f2), served as-is from public/projects/audi/.
+  boards: [
+    { src: "/projects/audi/audi-etron-hud-02-cabin.webp", alt: "Board: Only what the road needs. The cluster in Comfort mode at 187 km/h, seen over the steering wheel rim." },
+    { src: "/projects/audi/audi-etron-hud-03-wake.webp", alt: "Board: It wakes in white. The cluster going from Off to Self-check to Ready." },
+    { src: "/projects/audi/audi-etron-hud-04-modes.webp", alt: "Board: Three tempers. One face. The cluster in Sport, Comfort and Eco, stacked." },
+    { src: "/projects/audi/audi-etron-hud-05-sport.webp", alt: "Board: It does not raise its voice. The cluster in Sport mode at 269 km/h." },
+  ],
   // Mockup gallery (canvas 1797047588-3470); alt text from Max's mockup boards.
   gallery: {
     wide: { image: "audi-mock-cabin", alt: "The cluster in Comfort mode, teal, at 187 km/h, with the top of the steering wheel rim in front of it" },

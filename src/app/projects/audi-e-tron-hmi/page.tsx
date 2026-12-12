@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 const WIDE = "calc(100vw - 40px)";
 const THIRD = "(max-width: 860px) calc(100vw - 40px), calc(33vw - 40px)";
 
-// Mirrors the Audi project page in the design canvas (version 1797047588-3470).
+// Mirrors the Audi project page in the design canvas (version 1797056436-b6f2).
 export default function AudiPage() {
   return (
     <main id="main" className="dpage ppage">
@@ -44,6 +44,15 @@ export default function AudiPage() {
           <ScaledFrame src={audiPage.embed.src} title={audiPage.embed.title} />
         </div>
         <p className="phint">{audiPage.hint}</p>
+      </div>
+      <div className="pgal pboards">
+        {audiPage.boards.map((b) => (
+          <figure className="pwide" key={b.src}>
+            {/* Max's boards ship unchanged (no resizing or re-encoding), so a plain img. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={b.src} alt={b.alt} width={3840} height={2160} loading="lazy" decoding="async" />
+          </figure>
+        ))}
       </div>
       <div className="pgal">
         <figure className="pwide">
