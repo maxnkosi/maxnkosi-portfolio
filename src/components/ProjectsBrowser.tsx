@@ -1,7 +1,8 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
-// Filter pills on the All projects page (canvas 1797060075-cf7e).
+// Filter pills on the All projects page (canvas 1797060075-cf7e), with the
+// sliding indicator and card swipe of canvas 1797060869-64e5.
 const CHIPS: [string, string][] = [
   ["all", "All"],
   ["engineering", "Brand design"],
@@ -10,11 +11,49 @@ const CHIPS: [string, string][] = [
   ["business", "Business design"],
   ["product", "Product design"],
 ];
+const KEYS = CHIPS.map(([k]) => k);
 
 export function ProjectsBrowser({ items }: { items: { key: string; cats: string[]; card: ReactNode }[] }) {
   const [pc, setPc] = useState("all");
+  const [sw, setSw] = useState<string | undefined>(undefined);
+  const flip = useRef(false);
+  const box = useRef<HTMLDivElement>(null);
   const shown = items.filter((i) => pc === "all" || i.cats.includes(pc));
   const n = shown.length;
+
+  const pick = (k: string) => {
+    if (k === pc) return;
+    flip.current = !flip.current;
+    setSw((KEYS.indexOf(k) > KEYS.indexOf(pc) ? "r" : "l") + (flip.current ? "1" : "2"));
+    setPc(k);
+  };
+
+  // Move the indicator under the active pill: snap on mount and resize, slide on change.
+  const place = (instant: boolean) => {
+    const el = box.current;
+    const ind = el?.querySelector<HTMLElement>(".pind");
+    const b = el?.querySelector<HTMLElement>(`.pchip[data-k="${pc}"]`);
+    if (!ind || !b) return;
+    if (instant) ind.style.transition = "none";
+    ind.style.width = `${b.offsetWidth}px`;
+    ind.style.height = `${b.offsetHeight}px`;
+    ind.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+    ind.style.opacity = "1";
+    if (instant) {
+      void ind.offsetWidth;
+      ind.style.transition = "";
+    }
+  };
+  const mounted = useRef(false);
+  useLayoutEffect(() => {
+    place(!mounted.current);
+    mounted.current = true;
+    const ro = new ResizeObserver(() => place(true));
+    if (box.current) ro.observe(box.current);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pc]);
+
   return (
     <>
       <div className="allpin">
@@ -23,17 +62,18 @@ export function ProjectsBrowser({ items }: { items: { key: string; cats: string[
           {n} {n === 1 ? "project" : "projects"}
         </p>
       </div>
-      <section className="allpg" aria-label="Projects">
-        <div className="pcats" role="group" aria-label="Filter projects by discipline">
+      <section className="allpg" aria-label="Projects" data-sw={sw}>
+        <div className="pcats" ref={box} role="group" aria-label="Filter projects by discipline">
+          <span className="pind" aria-hidden="true" />
           {CHIPS.map(([k, label]) => (
-            <button key={k} type="button" className="pchip" data-k={k} aria-pressed={pc === k} onClick={() => setPc(k)}>
+            <button key={k} type="button" className="pchip" data-k={k} aria-pressed={pc === k} onClick={() => pick(k)}>
               {label}
             </button>
           ))}
         </div>
         <ul className="work-grid">
-          {shown.map((i) => (
-            <li key={i.key} style={{ display: "contents" }}>
+          {shown.map((i, idx) => (
+            <li key={i.key} style={{ display: "contents", ["--i" as string]: idx }}>
               {i.card}
             </li>
           ))}
