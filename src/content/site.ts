@@ -323,6 +323,5 @@ export const aboutPage = {
     { label: "Disciplines", value: "Brand design, Systems design, Prototyping, Business design, Product design" },
     { label: "Location", value: "Johannesburg GP, South Africa" },
     { label: "Experience", value: "[ROLES AND YEARS]" },
-    { label: "Tools", value: "[TOOLS]" },
   ],
 };

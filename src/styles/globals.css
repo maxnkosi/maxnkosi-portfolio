@@ -1253,3 +1253,54 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
   font-size: var(--text-small);
   cursor: pointer;
 }
+
+/* About page photo and tools (canvas 1797061766-547f) */
+.apage .dbody {
+  align-items: start;
+  padding-top: clamp(24px, 6vh, 72px);
+}
+@media (min-width: 721px) {
+  .apage .dbody > div:first-child {
+    position: sticky;
+    top: 32px;
+  }
+}
+.aphoto {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  aspect-ratio: 960 / 958;
+  filter: grayscale(1);
+}
+.atools {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 8px;
+}
+.atgh {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--dim);
+}
+.atg ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.atg li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+.atg li svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: currentColor;
+  color: var(--fg);
+}
