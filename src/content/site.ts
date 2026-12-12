@@ -10,7 +10,7 @@ export const site = {
   title: "Max Nkosi, Design Generalist",
   jobTitle: "Design generalist",
   handle: "@maxnkosi_",
-  email: "[YOUR EMAIL]",
+  email: "max@maxnkosi.com",
   copyright: "© 2026 Max Nkosi",
 } as const;
 
@@ -35,7 +35,7 @@ export const contactPage = {
   headline: "Let's make the next one.",
   line: "Projects, collabs, talks: DMs open.",
   rows: [
-    { label: "Email", value: "[YOUR EMAIL]" },
+    { label: "Email", value: "max@maxnkosi.com", href: "mailto:max@maxnkosi.com" },
     { label: "Phone", value: "060 613 8179", href: "tel:+27606138179" },
     { label: "Instagram", value: "@maxnkosi_", href: "https://www.instagram.com/maxnkosi_" },
     { label: "TikTok", value: "@maxnkosi_", href: "https://www.tiktok.com/@maxnkosi_" },
