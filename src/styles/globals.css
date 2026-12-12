@@ -927,6 +927,20 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
     min-height: 100px;
   }
 }
+.band--short {
+  --band-poster: url(/shader/nodiv-dark-wide.webp);
+}
+:root[data-theme="light"] .band--short {
+  --band-poster: url(/shader/nodiv-light-wide.webp);
+}
+@media (max-width: 720px) {
+  .band--short {
+    --band-poster: url(/shader/nodiv-dark-narrow.webp);
+  }
+  :root[data-theme="light"] .band--short {
+    --band-poster: url(/shader/nodiv-light-narrow.webp);
+  }
+}
 .allpin {
   display: flex;
   flex-wrap: wrap;

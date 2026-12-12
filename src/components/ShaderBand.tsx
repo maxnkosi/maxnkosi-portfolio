@@ -14,7 +14,7 @@ import { useEffect, useRef } from "react";
 const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 
 const FRAG = `precision mediump float;
-uniform vec2 r;uniform float t;uniform vec2 m;uniform float d;uniform float g;uniform vec4 lg;uniform float lg4;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform float d;uniform float g;uniform vec4 lg;uniform float lg4;uniform float dv;
 float T;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -51,9 +51,9 @@ float oa=smoothstep(.56,.8,fbm(gu*vec2(r.x/r.y,1.)*2.2+vec2(T*.05,id*3.1)))*smoo
 c=mix(c,vec3(1.,.416,.102),oa*.7);
 float edge=smoothstep(.5,.46,abs(fx));
 float sheen=pow(1.-abs(fx+.18)*2.,6.)*.06;
-c=c*(.82+.18*edge)+sheen*(d>.5?1.:-1.);
+c=c*mix(1.,.82+.18*edge,dv)+sheen*(d>.5?1.:-1.);
 c+=wv*.045*(d>.5?1.:-1.);
-c*=mix(d>.5?.55:1.12,1.,smoothstep(.0,.035,.5-abs(fx)));
+c*=mix(1.,mix(d>.5?.55:1.12,1.,smoothstep(.0,.035,.5-abs(fx))),dv);
 gl_FragColor=vec4(c+gr,1.);}`;
 
 const STRIPS = 5;
@@ -76,11 +76,11 @@ export function subscribeGlow(band: string, fn: GlowFn) {
  * scripts/make-shader-posters.cjs (public/shader/*). This only feeds that
  * still to the glow canvases.
  */
-function showPoster(cv: HTMLCanvasElement, band: string) {
+function showPoster(cv: HTMLCanvasElement, band: string, prefix = "") {
   const narrow = window.matchMedia("(max-width: 720px)");
   const update = () => {
     const theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-    const src = `/shader/${theme}-${narrow.matches ? "narrow" : "wide"}.webp`;
+    const src = `/shader/${prefix}${theme}-${narrow.matches ? "narrow" : "wide"}.webp`;
     const img = new Image();
     img.onload = () => glowSubscribers.get(band)?.forEach((fn) => fn(img));
     img.src = src;
@@ -94,7 +94,8 @@ function showPoster(cv: HTMLCanvasElement, band: string) {
   };
 }
 
-export function ShaderBand({ name }: { name: string }) {
+/** dividers: darkened edges between the glass columns (off on the All projects hero). */
+export function ShaderBand({ name, dividers = true }: { name: string; dividers?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -111,7 +112,7 @@ export function ShaderBand({ name }: { name: string }) {
       const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
       if (/swiftshader|llvmpipe|software/i.test(renderer)) software = true;
     }
-    if (!gl || software) return showPoster(cv, name);
+    if (!gl || software) return showPoster(cv, name, dividers ? "" : "nodiv-");
 
     const compile = (type: number, src: string) => {
       const s = gl.createShader(type)!;
@@ -131,7 +132,7 @@ export function ShaderBand({ name }: { name: string }) {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = (k: string) => gl.getUniformLocation(prog, k);
-    const ur = U("r"), ut = U("t"), um = U("m"), ud = U("d"), ug = U("g"), ul = U("lg"), ul4 = U("lg4");
+    const ur = U("r"), ut = U("t"), um = U("m"), ud = U("d"), ug = U("g"), ul = U("lg"), ul4 = U("lg4"), udv = U("dv");
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const lag = [0, 0, 0, 0, 0];
@@ -179,6 +180,7 @@ export function ShaderBand({ name }: { name: string }) {
       gl.uniform2f(um, 0.5, 0.5);
       gl.uniform1f(ud, document.documentElement.dataset.theme === "light" ? 0 : 1);
       gl.uniform1f(ug, STRIPS);
+      gl.uniform1f(udv, dividers ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       // The glows are 24x12 and heavily blurred: refreshing every 4th frame is enough,
       // and each copy forces a GPU readback.
@@ -235,7 +237,7 @@ export function ShaderBand({ name }: { name: string }) {
       window.removeEventListener("themechange", onTheme);
       reduced.removeEventListener("change", invalidate);
     };
-  }, [name]);
+  }, [name, dividers]);
 
   return <canvas ref={ref} aria-hidden="true" />;
 }
