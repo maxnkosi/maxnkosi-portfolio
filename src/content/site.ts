@@ -79,13 +79,19 @@ export type Project = {
   embed?: { src: string; title: string };
   /** Show the "Explore" button on the card (no action until project pages exist). */
   explore?: boolean;
+  /**
+   * All projects filter keys (canvas 1797060075-cf7e): engineering (Brand design),
+   * systems, prototyping, business, product. KUDUSURE's Brand design key and the
+   * empty lists for VW Polo and uQiqa still need Max to confirm.
+   */
+  cats?: string[];
   /** Project page this card opens (whole card, Explore button and clicks in the live embed). */
   href?: string;
 };
 
 export const projects: Project[] = [
   {
-    name: "Wetility",
+    name: "Wetility", cats: ["systems"],
     wordmark: "wetility",
     role: "Sole Product Designer",
     category: "Website case study",
@@ -97,7 +103,7 @@ export const projects: Project[] = [
     darkBottom: true,
   },
   {
-    name: "N1 AI controller",
+    name: "N1 AI controller", cats: ["product"],
     wordmark: "normol",
     role: "[YOUR ROLE]",
     category: "3D product",
@@ -107,7 +113,7 @@ export const projects: Project[] = [
     imageAlt: "N1 AI controller project image",
   },
   {
-    name: "Audi eTron",
+    name: "Audi eTron", cats: ["prototyping"],
     wordmark: "audi",
     role: "[YOUR ROLE]",
     category: "HMI design concept",
@@ -120,7 +126,7 @@ export const projects: Project[] = [
     href: "/projects/audi-e-tron-hmi",
   },
   {
-    name: "Capitec Bank App",
+    name: "Capitec Bank App", cats: ["systems"],
     wordmark: "capitec",
     role: "[YOUR ROLE]",
     category: "App design case study",
@@ -131,9 +137,9 @@ export const projects: Project[] = [
     darkTop: true,
     darkBottom: true,
   },
-  { name: "Skye.ai", role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
+  { name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
   {
-    name: "KUDUSURE",
+    name: "KUDUSURE", cats: ["business", "engineering"],
     wordmark: "kudusure",
     role: "[YOUR ROLE]",
     category: "Brand identity",
@@ -141,7 +147,7 @@ export const projects: Project[] = [
     year: "2026",
   },
   {
-    name: "Grandeur Gin",
+    name: "Grandeur Gin", cats: ["product"],
     role: "[YOUR ROLE]",
     category: "Redesign",
     summary: "[ONE LINE ABOUT GRANDEUR GIN]",
@@ -160,7 +166,7 @@ export const projects: Project[] = [
     imageAlt: "VW Polo product photo",
   },
   {
-    name: "AC Wines",
+    name: "AC Wines", cats: ["product"],
     role: "Sole Product Designer",
     category: "3D product",
     summary: "[ONE LINE ABOUT AC WINES]",

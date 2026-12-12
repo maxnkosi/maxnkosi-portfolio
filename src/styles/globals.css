@@ -915,30 +915,16 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 @media (prefers-reduced-motion:reduce){.drci img{transition:none}}
 
 /* All projects page (canvas 1797059505-9033, 1797059896-3bda, 1797059997-f08a) */
-.band.band--plain {
+.band.band--short {
   height: 37.5vh;
   height: 37.5svh;
   min-height: 160px;
 }
 @media (max-width: 720px) {
-  .band.band--plain {
+  .band.band--short {
     height: 22.5vh;
     height: 22.5svh;
     min-height: 100px;
-  }
-}
-.band--plain {
-  --band-poster: url(/shader/plain-dark-wide.webp);
-}
-:root[data-theme="light"] .band--plain {
-  --band-poster: url(/shader/plain-light-wide.webp);
-}
-@media (max-width: 720px) {
-  .band--plain {
-    --band-poster: url(/shader/plain-dark-narrow.webp);
-  }
-  :root[data-theme="light"] .band--plain {
-    --band-poster: url(/shader/plain-light-narrow.webp);
   }
 }
 .allpin {
@@ -961,4 +947,40 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 }
 .allpg {
   padding: 0 clamp(20px, 5vw, 56px) clamp(72px, 12vw, 168px);
+}
+.pcats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+.pchip {
+  appearance: none;
+  font: 400 13px/1 var(--font-sans);
+  color: var(--dim);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 10px 16px;
+  min-height: 36px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.pchip:hover {
+  color: #ff6a1a;
+  border-color: #ff6a1a;
+}
+.pchip:focus-visible {
+  outline: 2px solid #ff6a1a;
+  outline-offset: 2px;
+}
+.pchip[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--fg);
+  border-color: var(--fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pchip {
+    transition: none;
+  }
 }

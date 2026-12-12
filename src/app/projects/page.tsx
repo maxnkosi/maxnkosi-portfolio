@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectsBrowser } from "@/components/ProjectsBrowser";
 import { ShaderBand } from "@/components/ShaderBand";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { homeDescription, projects, site } from "@/content/site";
@@ -12,14 +13,14 @@ export const metadata = pageMetadata({
   path: "/projects",
 });
 
-// All projects page (canvas 1797059505-9033 and 1797059896-3bda, section data-d="projects").
+// All projects page (canvas 1797059505-9033 and 1797059896-3bda, 1797060075-cf7e, 1797060095-10a4, section data-d="projects").
 export default function AllProjects() {
   return (
     <main id="main" className="allp">
       <header className="hero">
-        {/* Plain fluid hero: shader and top bar only (canvas 1797059896-3bda) */}
-        <div className="band band--hero band--plain">
-          <ShaderBand name="allp" glass={0} />
+        {/* Half-height hero: shader and top bar only (canvas 1797059896-3bda, 1797059997-f08a, 1797060095-10a4) */}
+        <div className="band band--hero band--short">
+          <ShaderBand name="allp" />
           <div className="hero-bar">
             <Logo href="/" />
             <div className="hero-actions">
@@ -32,20 +33,9 @@ export default function AllProjects() {
         </div>
       </header>
 
-      <div className="allpin">
-        <h1 className="display">All projects.</h1>
-        <p>{projects.length} projects</p>
-      </div>
-
-      <section className="allpg" aria-label="Projects">
-        <ul className="work-grid">
-          {projects.map((p) => (
-            <li key={p.name} style={{ display: "contents" }}>
-              <ProjectCard project={p} noEmbed />
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ProjectsBrowser
+        items={projects.map((p) => ({ key: p.name, cats: p.cats ?? [], card: <ProjectCard project={p} noEmbed /> }))}
+      />
     </main>
   );
 }
