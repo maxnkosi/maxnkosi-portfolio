@@ -424,11 +424,6 @@ button:focus-visible {
   line-height: 0.98;
   letter-spacing: -0.04em;
 }
-.intro-tagline {
-  max-width: 520px;
-  color: var(--dim);
-  font-size: var(--text-lede);
-}
 .intro-bio {
   flex: 0 1 400px;
   color: var(--fg);

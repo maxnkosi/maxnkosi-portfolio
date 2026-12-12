@@ -45,7 +45,6 @@ export default function Home() {
                 <h1 id="intro-title" className="display">
                   {intro.headline}
                 </h1>
-                <p className="intro-tagline">{intro.tagline}</p>
               </div>
               <p className="intro-bio">{intro.bio}</p>
             </div>

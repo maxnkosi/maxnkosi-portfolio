@@ -16,7 +16,6 @@ export const site = {
 
 export const intro = {
   headline: "Design Generalist.",
-  tagline: "Designing products and telling stories like every project is a debut album.",
   bio: "Max Nkosi is a design generalist working across product design, systems design, engineering and business design. He was the sole product designer on Wetility and Imali SA. His work runs from interface and prototype to 3D and video. Open to client projects, collaborations and talks.",
 } as const;
 
