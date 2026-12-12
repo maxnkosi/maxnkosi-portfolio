@@ -3,7 +3,6 @@ import { Logo } from "@/components/Logo";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectsBrowser } from "@/components/ProjectsBrowser";
 import { ShaderBand } from "@/components/ShaderBand";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { homeDescription, projects, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -25,7 +24,6 @@ export default function AllProjects() {
             <Logo href="/" />
             <div className="hero-actions">
               <MenuButton />
-              <ThemeToggle />
             </div>
           </div>
         </div>

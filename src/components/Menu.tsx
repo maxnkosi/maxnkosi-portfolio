@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 // Menu (canvas 1797061608-88da): a Menu button in every top bar opens an
 // orange panel over half the screen (full width, half height, from the top at
@@ -43,6 +43,34 @@ const ITEMS: [string, string][] = [
   ["/contact", "Contact"],
 ];
 
+// Theme switch at the bottom of the panel (canvas 1797061855-cb45). It
+// replaces the Light/Dark text toggle; the menu stays open when it is used.
+function ThemeSwitch() {
+  const [dark, setDark] = useState(true);
+  useEffect(() => {
+    const sync = () => setDark(document.documentElement.dataset.theme !== "light");
+    sync();
+    window.addEventListener("themechange", sync);
+    return () => window.removeEventListener("themechange", sync);
+  }, []);
+  const toggle = () => {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+    window.dispatchEvent(new CustomEvent("themechange", { detail: next }));
+  };
+  return (
+    <button type="button" role="switch" aria-checked={dark} className="mtheme" onClick={toggle}>
+      <span className="mtrack" aria-hidden="true">
+        <span className="mknob" />
+      </span>
+      Dark mode
+    </button>
+  );
+}
+
 export function MenuPanel() {
   const isOpen = useOpen();
   const close = useRef<HTMLButtonElement>(null);
@@ -80,6 +108,7 @@ export function MenuPanel() {
             </li>
           ))}
         </ul>
+        <ThemeSwitch />
       </nav>
     </>
   );

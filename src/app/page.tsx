@@ -5,7 +5,6 @@ import { PaintedLogo } from "@/components/PaintedLogo";
 import { RefractFilter } from "@/components/PauseOffscreen";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Glow } from "@/components/ShaderBand";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { contact, homeDescription, intro, projects, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -31,7 +30,6 @@ export default function Home() {
               <PaintedLogo />
               <div className="hero-actions">
                 <MenuButton />
-                <ThemeToggle />
               </div>
             </div>
           </Band>
