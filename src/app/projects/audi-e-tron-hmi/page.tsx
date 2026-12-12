@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { ScaledFrame } from "@/components/ScaledFrame";
 import { audiPage, site } from "@/content/site";
-import images from "@/generated/images.json";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -11,9 +10,8 @@ export const metadata = pageMetadata({
   path: `/projects/${audiPage.slug}`,
 });
 
-// Mirrors the Audi project page in the design canvas (version 1797047014-0830).
+// Mirrors the Audi project page in the design canvas (version 1797047314-9a27).
 export default function AudiPage() {
-  const poster = (images as Record<string, { sources: { webp: { src: string }[] } }>)[audiPage.poster].sources.webp[0].src;
   return (
     <main id="main" className="dpage ppage">
       <div className="dtop">
@@ -38,7 +36,6 @@ export default function AudiPage() {
       </div>
       <div>
         <div className="pstage">
-          <img src={poster} alt="" aria-hidden="true" />
           <ScaledFrame src={audiPage.embed.src} title={audiPage.embed.title} />
         </div>
         <p className="phint">{audiPage.hint}</p>
