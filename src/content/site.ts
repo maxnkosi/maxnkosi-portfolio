@@ -333,6 +333,8 @@ export const kudusurePage = {
     { label: "Role", value: "[YOUR ROLE]" },
     { label: "Year", value: "2026" },
   ],
+  /** Board 01 is live (canvas 1797064621-6ae6): the card thumbnail over the board as its poster. */
+  live: { src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE live logo. Click the K to flip the colourway." },
   boards: [
     { src: "/projects/kudusure/kudusure-01-main.webp", alt: "Board 01 Kudusure. The Kudusure lockup in lime on deep teal." },
     { src: "/projects/kudusure/kudusure-02-mark.webp", alt: "Board 02 The mark. Three shapes, one K: a square, a comma and a chevron." },

@@ -8,13 +8,37 @@ import { useEffect, useRef, useState } from "react";
  * With pass, clicks inside that selector stay with the embed's own script; every other
  * click is caught in the capture phase, so the embed never reacts to it.
  */
-export function EmbedFrame({ src, title, href, pass }: { src: string; title: string; href?: string; pass?: string }) {
+export function EmbedFrame({
+  src,
+  title,
+  href,
+  pass,
+  pointer,
+  className = "card-embed",
+}: {
+  src: string;
+  title: string;
+  href?: string;
+  pass?: string;
+  /** Pointer cursor inside the embed even without href (the embed handles its own clicks). */
+  pointer?: boolean;
+  className?: string;
+}) {
   const [ready, setReady] = useState(false);
   const router = useRouter();
   const ref = useRef<HTMLIFrameElement>(null);
   const wired = useRef(false);
   const onReady = (el: HTMLIFrameElement) => {
     setReady(true);
+    if (pointer && !href) {
+      try {
+        const doc = el.contentDocument;
+        if (doc) doc.documentElement.style.cursor = "pointer";
+      } catch {
+        /* cross-origin */
+      }
+      return;
+    }
     if (!href || wired.current) return;
     try {
       const doc = el.contentDocument;
@@ -50,7 +74,7 @@ export function EmbedFrame({ src, title, href, pass }: { src: string; title: str
   return (
     <iframe
       ref={ref}
-      className={ready ? "card-embed is-ready" : "card-embed"}
+      className={ready ? `${className} is-ready` : className}
       src={src}
       title={title}
       loading="lazy"

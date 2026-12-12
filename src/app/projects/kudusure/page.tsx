@@ -1,5 +1,6 @@
 import { BackLink } from "@/components/BackLink";
 import { MenuButton } from "@/components/Menu";
+import { EmbedFrame } from "@/components/EmbedFrame";
 import { Logo } from "@/components/Logo";
 import { kudusurePage as page, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -10,7 +11,7 @@ export const metadata = pageMetadata({
   path: `/projects/${page.slug}`,
 });
 
-// Mirrors the KUDUSURE project page in the design canvas (version 1797064524-f2bf).
+// Mirrors the KUDUSURE project page in the design canvas (version 1797064621-6ae6).
 export default function KudusurePage() {
   return (
     <main id="main" className="dpage ppage">
@@ -36,13 +37,39 @@ export default function KudusurePage() {
         </ul>
       </div>
       <div className="pgal pboards">
-        {page.boards.map((b) => (
-          <figure className="pwide" key={b.src}>
-            {/* Boards ship unchanged (no resizing or re-encoding), so a plain img. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={b.src} alt={b.alt} width={3840} height={2560} loading="lazy" decoding="async" />
-          </figure>
-        ))}
+        {page.boards.map((b, i) =>
+          i === 0 ? (
+            <figure className="pwide klive" key={b.src}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={b.src}
+                alt={b.alt}
+                width={3840}
+                height={2560}
+                decoding="async"
+              />
+              <EmbedFrame
+                src={page.live.src}
+                title={page.live.title}
+                pointer
+                className="kembed"
+              />
+            </figure>
+          ) : (
+            <figure className="pwide" key={b.src}>
+              {/* Boards ship unchanged (no resizing or re-encoding), so a plain img. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={b.src}
+                alt={b.alt}
+                width={3840}
+                height={2560}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ),
+        )}
       </div>
       <div className="psecs">
         {page.sections.map((s) => (

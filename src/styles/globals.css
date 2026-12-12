@@ -1414,3 +1414,10 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 /* Live-thumbnail card with no Explore button: its hidden title link is the keyboard
    route to the page, so show focus on the whole card. */
 .card:has(.card-skip:focus-visible){outline:2px solid #ff6a1a;outline-offset:2px}
+
+/* KUDUSURE board 01, live (canvas 1797064621-6ae6) */
+.ppage .pgal .klive{position:relative;aspect-ratio:3/2;overflow:hidden;background:#0c4651}
+.ppage .pgal .klive img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kembed{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;opacity:0;transition:opacity .5s ease}
+.kembed.is-ready{opacity:1}
+@media (prefers-reduced-motion:reduce){.kembed{transition:none}}
