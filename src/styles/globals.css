@@ -884,7 +884,5 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 .ppage .pgal{display:flex;flex-direction:column;gap:clamp(24px,4vw,56px)}
 .ppage .pgal figure{margin:0}
 .ppage .pgal img{display:block;width:100%;height:auto}
-.ppage .prow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
-.ppage .pgal figcaption{margin-top:10px;font-size:13px;color:var(--dim)}
-@media (max-width:860px){.ppage .phead,.ppage .psecs,.ppage .prow{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.ppage .phead,.ppage .psecs{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.ppage .pstage iframe{transition:none}}
