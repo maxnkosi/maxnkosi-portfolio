@@ -105,8 +105,6 @@ export const projects: Project[] = [
     imageAlt: "Wetility project screen",
     darkTop: true,
     darkBottom: true,
-    // Live thumbnail over the image (canvas 1797092859-ce0c); a click anywhere opens the page.
-    embed: { src: "/embeds/wetility-thumbnail.html?embed", title: "Wetility, live card", ownChrome: true, css: ".hint{display:none !important}" },
   },
   {
     slug: "n1-ai-controller", href: "/projects/n1-ai-controller", name: "N1 AI controller", cats: ["product"],
