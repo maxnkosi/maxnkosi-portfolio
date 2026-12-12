@@ -5,8 +5,7 @@ import { CardLink } from "./CardLink";
 import { EmbedFrame } from "./EmbedFrame";
 import { ProjectImage } from "./ProjectImage";
 
-/** noEmbed: poster only, no live iframe (the All projects grid). */
-export function ProjectCard({ project, noEmbed = false }: { project: Project; noEmbed?: boolean }) {
+export function ProjectCard({ project }: { project: Project }) {
   const cls = ["card"];
   if (project.image) {
     cls.push("card--image");
@@ -20,7 +19,7 @@ export function ProjectCard({ project, noEmbed = false }: { project: Project; no
       {project.image ? (
         <>
           <ProjectImage image={project.image} alt={project.imageAlt ?? ""} position={project.imagePosition} />
-          {project.embed && !noEmbed && (
+          {project.embed && (
             <EmbedFrame src={project.embed.src} title={project.embed.title} href={project.href} />
           )}
           {[1, 2, 3, 4].map((n) => (

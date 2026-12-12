@@ -36,11 +36,11 @@ float k=h(vec2(id,3.7)),k2=h(vec2(id,9.1));
 float k3=h(vec2(id,17.3)),k4=h(vec2(id,23.9));
 T=(t-(id<.5?lg.x:id<1.5?lg.y:id<2.5?lg.z:id<3.5?lg.w:lg4))*(.6+k3*.9)+k4*60.;
 float bend=fx*fx*fx*(N<1.5?1.2:4.);
-vec2 gu=vec2((id+.5+fx*(N<1.5?2.2:(.35+k*.9))+bend)/N,(uv.y-.5)*(.55+k2*1.3)+.5+(k-.5)*.9+sin(T*.12+id*1.7)*.06);
+vec2 gu=vec2((id+.5+fx*(N<1.5?4.5:(.35+k*.9))+bend)/N,(uv.y-.5)*(N<1.5?.4:(.55+k2*1.3))+.5+(k-.5)*.9+sin(T*.12+id*1.7)*.06);
 gu.y+=fx*(k2-.5)*.8;
-float wy=fract(T*.07-id*.085)*1.7-.35;float wv=exp(-pow((uv.y-wy)/.2,2.));
-gu.y-=wv*.16;gu.x+=wv*fx*.25/N;
-float ra=(k3-.5)*1.6,rc=cos(ra),rs=sin(ra);gu-=.5;gu=vec2(gu.x*rc-gu.y*rs,gu.x*rs+gu.y*rc)*(.55+k4*1.1)+.5+vec2(k4*7.,k3*5.);
+float wy=fract(T*.07-id*.085)*1.7-.35;float wv=N<1.5?exp(-pow((uv.x-wy)/.08,2.)):exp(-pow((uv.y-wy)/.2,2.));
+if(N<1.5){gu.x-=wv*.05;gu.y+=wv*(uv.y-.5)*.25;}else{gu.y-=wv*.16;gu.x+=wv*fx*.25/N;}
+float ra=N<1.5?0.:(k3-.5)*1.6,rc=cos(ra),rs=sin(ra);gu-=.5;gu=vec2(gu.x*rc-gu.y*rs,gu.x*rs+gu.y*rc)*(.55+k4*1.1)+.5+vec2(k4*7.,k3*5.);
 float ds=(.003+abs(fx)*abs(fx)*.035)/max(N,5.)*6.;
 vec3 v=vec3(F(gu+vec2(ds,0.)),F(gu),F(gu-vec2(ds,0.)));
 v*=v;

@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   path: "/projects",
 });
 
-// All projects page (canvas 1797059505-9033 and 1797059896-3bda, 1797060075-cf7e, 1797060095-10a4, 1797060149-1395, 1797060226-5bf0, section data-d="projects").
+// All projects page (canvas 1797059505-9033 and 1797059896-3bda, 1797060075-cf7e, 1797060095-10a4, 1797060149-1395, 1797060226-5bf0, 1797060972-bd15, 1797061061-d733, section data-d="projects").
 export default function AllProjects() {
   return (
     <main id="main" className="allp">
@@ -34,7 +34,7 @@ export default function AllProjects() {
       </header>
 
       <ProjectsBrowser
-        items={projects.map((p) => ({ key: p.name, cats: p.cats ?? [], card: <ProjectCard project={p} noEmbed /> }))}
+        items={projects.map((p) => ({ key: p.name, cats: p.cats ?? [], card: <ProjectCard project={p} /> }))}
       />
     </main>
   );
