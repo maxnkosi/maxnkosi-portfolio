@@ -43,7 +43,8 @@ const ITEMS: [string, string][] = [
   ["/contact", "Contact"],
 ];
 
-// Theme switch at the bottom of the panel (canvas 1797061855-cb45). It
+// Theme switch at the top of the panel, left of Close (canvases
+// 1797061855-cb45 and 1797061931-6df7). It
 // replaces the Light/Dark text toggle; the menu stays open when it is used.
 function ThemeSwitch() {
   const [dark, setDark] = useState(true);
@@ -95,6 +96,7 @@ export function MenuPanel() {
       <div className="mscrim" data-open={isOpen} onClick={() => shut(true)} aria-hidden="true" />
       <nav id="mnav" className="mnav" data-open={isOpen} aria-label="Menu">
         <div className="mtop">
+          <ThemeSwitch />
           <button type="button" className="mclose" ref={close} onClick={() => shut(true)}>
             Close
           </button>
@@ -108,7 +110,6 @@ export function MenuPanel() {
             </li>
           ))}
         </ul>
-        <ThemeSwitch />
       </nav>
     </>
   );

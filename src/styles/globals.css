@@ -1178,7 +1178,9 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 }
 .mtop {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 .mclose {
   appearance: none;
@@ -1248,7 +1250,6 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
   min-height: 44px;
   font-size: 15px;
   color: #000;
-  margin-top: clamp(20px, 3vw, 36px);
   transition: color 0.2s ease;
 }
 .mtheme:hover,
@@ -1294,14 +1295,28 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
   color: var(--dim);
   font-size: 14px;
 }
-.mbtn {
+/* Menu button: orange square (canvas 1797061931-6df7) */
+.ctab.mbtn {
   appearance: none;
-  background: none;
   border: 0;
   padding: 0;
   font: inherit;
-  font-size: var(--text-small);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  min-height: 0;
+  background: #ff6a1a;
+  color: #000;
+  border-radius: 0;
+  font-size: 13px;
+}
+.ctab.mbtn:hover,
+.ctab.mbtn:focus-visible {
+  color: #fff;
+  outline: 0;
 }
 
 /* About page photo and tools (canvas 1797061766-547f) */
