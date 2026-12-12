@@ -44,7 +44,8 @@ const ITEMS: [string, string][] = [
 ];
 
 // Theme switch at the top of the panel, left of Close (canvases
-// 1797061855-cb45 and 1797061931-6df7). It
+// 1797061855-cb45, 1797061931-6df7). Its look follows Max's shadcn
+// ThemeSwitch (canvas 1797062272-0011), rebuilt as a plain button. It
 // replaces the Light/Dark text toggle; the menu stays open when it is used.
 function ThemeSwitch() {
   const [dark, setDark] = useState(true);
@@ -62,12 +63,18 @@ function ThemeSwitch() {
     } catch {}
     window.dispatchEvent(new CustomEvent("themechange", { detail: next }));
   };
+  // Sun and Moon icons are lucide-react's (ISC), inlined.
+  const ic = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
   return (
-    <button type="button" role="switch" aria-checked={dark} className="mtheme" onClick={toggle}>
-      <span className="mtrack" aria-hidden="true">
-        <span className="mknob" />
-      </span>
-      Dark mode
+    <button type="button" role="switch" aria-checked={dark} aria-label="Dark mode" className="mtheme" onClick={toggle}>
+      <span className="mknob" />
+      <svg className="mic msun" {...ic}>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </svg>
+      <svg className="mic mmoon" {...ic}>
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </svg>
     </button>
   );
 }
