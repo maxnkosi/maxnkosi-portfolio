@@ -288,6 +288,7 @@ export const disciplines: Discipline[] = [
   {
     slug: "3d-product",
     drawing: "product",
+    heroDrawing: "product-hero",
     title: "Product design",
     description:
       "3D product work shows a product as a physical object before it exists. It covers modelling the parts, fitting them together and rendering the result for review or launch.",

@@ -17,7 +17,8 @@ function Panes() {
 }
 
 /** One column per discipline: its label and, optionally, its line drawing.
- *  hero: the hero stage, where Brand design draws the logo construction sheet (canvas 1797095654-7613). */
+ *  hero: the hero stage, which has its own Brand design (canvas 1797095654-7613) and Product design
+ *  (canvas 1797096216-ab23) drawings. */
 export function DrawingColumns({ labels, drawings, hero = false }: { labels: boolean; drawings: boolean; hero?: boolean }) {
   return (
     <div className={labels ? "cols cols--labels" : "cols"} aria-hidden="true">
