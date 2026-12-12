@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { Logo } from "@/components/Logo";
 import { ScaledFrame } from "@/components/ScaledFrame";
 import { audiPage, site } from "@/content/site";
@@ -16,9 +16,7 @@ export default function AudiPage() {
     <main id="main" className="dpage ppage">
       <div className="dtop">
         <Logo href="/" />
-        <Link href="/" className="dback">
-          Back
-        </Link>
+        <BackLink />
       </div>
       <div className="phead">
         <div>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { Logo } from "@/components/Logo";
 
 // Not in the design yet: a minimal page built only from existing design parts.
@@ -9,9 +9,7 @@ export default function NotFound() {
     <main id="main" className="dpage">
       <div className="dtop">
         <Logo href="/" />
-        <Link href="/" className="dback">
-          Back
-        </Link>
+        <BackLink />
       </div>
       <div className="dbody">
         <h1 className="display">Page not found.</h1>

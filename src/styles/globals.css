@@ -1118,7 +1118,9 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 }
 .root[data-dir="back"] > main > .stage,
 .root[data-dir="back"] > main > #work,
-.root[data-dir="back"] > main > .end {
+.root[data-dir="back"] > main > .end,
+.root[data-dir="back"] > main.dpage,
+.root[data-dir="back"] > main.allp {
   animation: swBack 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @media (prefers-reduced-motion: reduce) {
