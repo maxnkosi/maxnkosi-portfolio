@@ -914,9 +914,20 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 @media (max-width:720px){.drelg{grid-template-columns:repeat(2,minmax(0,1fr))}.drct{flex-direction:column;gap:2px;font-size:13px}.drct span:last-child{text-align:left}}
 @media (prefers-reduced-motion:reduce){.drci img{transition:none}}
 
-/* All projects page (canvas 1797059505-9033) */
-.allp .cols--labels .col {
-  padding: 76px 7% 0;
+/* All projects page (canvas 1797059505-9033, 1797059896-3bda) */
+.band--plain {
+  --band-poster: url(/shader/plain-dark-wide.webp);
+}
+:root[data-theme="light"] .band--plain {
+  --band-poster: url(/shader/plain-light-wide.webp);
+}
+@media (max-width: 720px) {
+  .band--plain {
+    --band-poster: url(/shader/plain-dark-narrow.webp);
+  }
+  :root[data-theme="light"] .band--plain {
+    --band-poster: url(/shader/plain-light-narrow.webp);
+  }
 }
 .allpin {
   display: flex;

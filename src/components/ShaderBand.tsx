@@ -76,11 +76,11 @@ export function subscribeGlow(band: string, fn: GlowFn) {
  * scripts/make-shader-posters.cjs (public/shader/*). This only feeds that
  * still to the glow canvases.
  */
-function showPoster(cv: HTMLCanvasElement, band: string) {
+function showPoster(cv: HTMLCanvasElement, band: string, plain = false) {
   const narrow = window.matchMedia("(max-width: 720px)");
   const update = () => {
     const theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-    const src = `/shader/${theme}-${narrow.matches ? "narrow" : "wide"}.webp`;
+    const src = `/shader/${plain ? "plain-" : ""}${theme}-${narrow.matches ? "narrow" : "wide"}.webp`;
     const img = new Image();
     img.onload = () => glowSubscribers.get(band)?.forEach((fn) => fn(img));
     img.src = src;
@@ -94,7 +94,8 @@ function showPoster(cv: HTMLCanvasElement, band: string) {
   };
 }
 
-export function ShaderBand({ name }: { name: string }) {
+/** glass: number of glass strips (5), or 0 for the plain fluid with no slicing. */
+export function ShaderBand({ name, glass = STRIPS }: { name: string; glass?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -111,7 +112,7 @@ export function ShaderBand({ name }: { name: string }) {
       const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
       if (/swiftshader|llvmpipe|software/i.test(renderer)) software = true;
     }
-    if (!gl || software) return showPoster(cv, name);
+    if (!gl || software) return showPoster(cv, name, glass === 0);
 
     const compile = (type: number, src: string) => {
       const s = gl.createShader(type)!;
@@ -158,7 +159,7 @@ export function ShaderBand({ name }: { name: string }) {
       const now = performance.now();
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      if (!still) {
+      if (!still && glass > 0) {
         let hover = -1;
         if (pointer) {
           const b = cv.getBoundingClientRect();
@@ -178,7 +179,7 @@ export function ShaderBand({ name }: { name: string }) {
       gl.uniform1f(ut, still ? 12 : (now - t0) / 1000);
       gl.uniform2f(um, 0.5, 0.5);
       gl.uniform1f(ud, document.documentElement.dataset.theme === "light" ? 0 : 1);
-      gl.uniform1f(ug, STRIPS);
+      gl.uniform1f(ug, glass);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       // The glows are 24x12 and heavily blurred: refreshing every 4th frame is enough,
       // and each copy forces a GPU readback.
@@ -235,7 +236,7 @@ export function ShaderBand({ name }: { name: string }) {
       window.removeEventListener("themechange", onTheme);
       reduced.removeEventListener("change", invalidate);
     };
-  }, [name]);
+  }, [name, glass]);
 
   return <canvas ref={ref} aria-hidden="true" />;
 }

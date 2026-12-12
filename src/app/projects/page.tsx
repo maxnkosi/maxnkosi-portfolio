@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Band } from "@/components/Bands";
 import { Logo } from "@/components/Logo";
 import { ProjectCard } from "@/components/ProjectCard";
+import { ShaderBand } from "@/components/ShaderBand";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { homeDescription, projects, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -12,12 +12,14 @@ export const metadata = pageMetadata({
   path: "/projects",
 });
 
-// All projects page (canvas 1797059505-9033, section data-d="projects").
+// All projects page (canvas 1797059505-9033 and 1797059896-3bda, section data-d="projects").
 export default function AllProjects() {
   return (
     <main id="main" className="allp">
       <header className="hero">
-        <Band name="allp" hero drawings>
+        {/* Plain fluid hero: shader and top bar only (canvas 1797059896-3bda) */}
+        <div className="band band--hero band--plain">
+          <ShaderBand name="allp" glass={0} />
           <div className="hero-bar">
             <Logo href="/" />
             <div className="hero-actions">
@@ -27,7 +29,7 @@ export default function AllProjects() {
               <ThemeToggle />
             </div>
           </div>
-        </Band>
+        </div>
       </header>
 
       <div className="allpin">
