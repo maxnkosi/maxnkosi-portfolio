@@ -30,7 +30,7 @@ float gr=(h(gl_FragCoord.xy+t)-.5)*.06;
 vec3 lo=d>.5?vec3(.05,.05,.055):vec3(.90,.905,.91);
 vec3 hi=d>.5?vec3(.80,.80,.78):vec3(.15,.155,.16);
 if(g<.5){float v=F(uv);gl_FragColor=vec4(mix(lo,hi,v*v)+gr,1.);return;}
-float N=g>1.5?g:max(5.,floor(r.x/r.y*1.6));
+float N=g>1.5?g:g>.5?1.:max(5.,floor(r.x/r.y*1.6));
 float id=floor(uv.x*N),fx=fract(uv.x*N)-.5;
 float k=h(vec2(id,3.7)),k2=h(vec2(id,9.1));
 float k3=h(vec2(id,17.3)),k4=h(vec2(id,23.9));
@@ -94,8 +94,19 @@ function showPoster(cv: HTMLCanvasElement, band: string, prefix = "") {
   };
 }
 
-/** dividers: darkened edges between the glass columns (off on the All projects hero). */
-export function ShaderBand({ name, dividers = true }: { name: string; dividers?: boolean }) {
+/**
+ * glass: number of glass columns (5, or 1 for one full-width glass on the All projects hero).
+ * dividers: darkened edges between the columns (off on the All projects hero).
+ */
+export function ShaderBand({
+  name,
+  glass = STRIPS,
+  dividers = true,
+}: {
+  name: string;
+  glass?: number;
+  dividers?: boolean;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -112,7 +123,7 @@ export function ShaderBand({ name, dividers = true }: { name: string; dividers?:
       const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
       if (/swiftshader|llvmpipe|software/i.test(renderer)) software = true;
     }
-    if (!gl || software) return showPoster(cv, name, dividers ? "" : "nodiv-");
+    if (!gl || software) return showPoster(cv, name, glass === STRIPS && dividers ? "" : `g${glass}${dividers ? "" : "-nodiv"}-`);
 
     const compile = (type: number, src: string) => {
       const s = gl.createShader(type)!;
@@ -159,7 +170,7 @@ export function ShaderBand({ name, dividers = true }: { name: string; dividers?:
       const now = performance.now();
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      if (!still) {
+      if (!still && glass === STRIPS) {
         let hover = -1;
         if (pointer) {
           const b = cv.getBoundingClientRect();
@@ -179,7 +190,7 @@ export function ShaderBand({ name, dividers = true }: { name: string; dividers?:
       gl.uniform1f(ut, still ? 12 : (now - t0) / 1000);
       gl.uniform2f(um, 0.5, 0.5);
       gl.uniform1f(ud, document.documentElement.dataset.theme === "light" ? 0 : 1);
-      gl.uniform1f(ug, STRIPS);
+      gl.uniform1f(ug, glass);
       gl.uniform1f(udv, dividers ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       // The glows are 24x12 and heavily blurred: refreshing every 4th frame is enough,
@@ -237,7 +248,7 @@ export function ShaderBand({ name, dividers = true }: { name: string; dividers?:
       window.removeEventListener("themechange", onTheme);
       reduced.removeEventListener("change", invalidate);
     };
-  }, [name, dividers]);
+  }, [name, glass, dividers]);
 
   return <canvas ref={ref} aria-hidden="true" />;
 }

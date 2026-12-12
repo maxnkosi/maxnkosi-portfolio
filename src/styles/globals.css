@@ -928,17 +928,17 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
   }
 }
 .band--short {
-  --band-poster: url(/shader/nodiv-dark-wide.webp);
+  --band-poster: url(/shader/g1-nodiv-dark-wide.webp);
 }
 :root[data-theme="light"] .band--short {
-  --band-poster: url(/shader/nodiv-light-wide.webp);
+  --band-poster: url(/shader/g1-nodiv-light-wide.webp);
 }
 @media (max-width: 720px) {
   .band--short {
-    --band-poster: url(/shader/nodiv-dark-narrow.webp);
+    --band-poster: url(/shader/g1-nodiv-dark-narrow.webp);
   }
   :root[data-theme="light"] .band--short {
-    --band-poster: url(/shader/nodiv-light-narrow.webp);
+    --band-poster: url(/shader/g1-nodiv-light-narrow.webp);
   }
 }
 .allpin {
@@ -973,16 +973,15 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
   font: 400 13px/1 var(--font-sans);
   color: var(--dim);
   background: none;
-  border: 1px solid var(--rule);
+  border: 0;
   border-radius: 999px;
   padding: 10px 16px;
   min-height: 36px;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 .pchip:hover {
   color: #ff6a1a;
-  border-color: #ff6a1a;
 }
 .pchip:focus-visible {
   outline: 2px solid #ff6a1a;
@@ -991,7 +990,6 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 .pchip[aria-pressed="true"] {
   color: var(--bg);
   background: var(--fg);
-  border-color: var(--fg);
 }
 @media (prefers-reduced-motion: reduce) {
   .pchip {
