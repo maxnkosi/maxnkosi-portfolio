@@ -877,7 +877,7 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 .ppage .pstage iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
 .ppage .pstage iframe{opacity:0;transition:opacity .5s ease;width:1280px;height:720px;right:auto;bottom:auto;transform-origin:0 0}
 .ppage .pstage iframe.is-ready{opacity:1}
-.ppage .phint{margin:12px 0 0;font-size:13px;color:var(--dim)}
+.ppage .phint{margin:12px auto 0;max-width:720px;text-align:center;font-size:13px;color:var(--dim)}
 .ppage .psecs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .ppage .psecs h2{margin:0 0 10px;font-size:15px;font-weight:400}
 .ppage .psecs p{margin:0;color:var(--dim);font-size:15px;line-height:1.55}
