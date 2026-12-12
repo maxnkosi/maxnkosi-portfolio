@@ -888,3 +888,14 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 .ppage .pgal img{display:block;width:100%;height:auto}
 @media (max-width:860px){.ppage .phead,.ppage .psecs{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.ppage .pstage iframe{transition:none}}
+/* Mobile cards (canvas 1797059027-7f92): single column under 720px, 2:3 portrait, smaller text */
+@media (max-width: 720px) {
+  .card { aspect-ratio: 2 / 3; }
+  .card-top { padding: 14px 16px 56px; }
+  .card-body { padding: 20px 16px 14px; gap: 4px; }
+  .card-title { font-size: 15px; }
+  .card-title--mark svg { transform: scale(0.82); transform-origin: left center; }
+  .card-category { font-size: 11px; }
+  .card-body span, .card-body p, .card-body > div { font-size: 12px; }
+  .xbtn { font-size: 12px; padding: 8px 14px; }
+}
