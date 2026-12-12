@@ -398,6 +398,9 @@ export const projectPageExtras: Record<string, {
       { src: "/projects/n1/n1-05-profile.webp", alt: "Board: Low on the desk. The N1 in profile." },
       { src: "/projects/n1/n1-06-night.webp", alt: "Board: Made for late nights. The white N1 under a single light." },
       { src: "/projects/n1/n1-07-desk.webp", alt: "Board: One cable, then it stays put. The N1 on a desk with its cable." },
+      { src: "/projects/n1/n1-08-inside.webp", alt: "Board: How it comes apart. Knob display and encoder, keys, screen, the machined body, the main board and the base." },
+      { src: "/projects/n1/n1-09-layers.webp", alt: "Board: Built in layers. Every part drops into the machined body from above." },
+      { src: "/projects/n1/n1-10-under.webp", alt: "Board: Finished underneath too. Four feet, hidden screws and the mark on the base." },
     ],
   },
   wetility: {
