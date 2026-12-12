@@ -914,7 +914,19 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 @media (max-width:720px){.drelg{grid-template-columns:repeat(2,minmax(0,1fr))}.drct{flex-direction:column;gap:2px;font-size:13px}.drct span:last-child{text-align:left}}
 @media (prefers-reduced-motion:reduce){.drci img{transition:none}}
 
-/* All projects page (canvas 1797059505-9033, 1797059896-3bda) */
+/* All projects page (canvas 1797059505-9033, 1797059896-3bda, 1797059997-f08a) */
+.band.band--plain {
+  height: 37.5vh;
+  height: 37.5svh;
+  min-height: 160px;
+}
+@media (max-width: 720px) {
+  .band.band--plain {
+    height: 22.5vh;
+    height: 22.5svh;
+    min-height: 100px;
+  }
+}
 .band--plain {
   --band-poster: url(/shader/plain-dark-wide.webp);
 }
