@@ -3,7 +3,7 @@ import "@/styles/globals.css";
 import { inter } from "@/lib/fonts";
 import { metadataBase } from "@/lib/metadata";
 import { MenuPanel } from "@/components/Menu";
-import { SITE_URL, contact, homeDescription, site } from "@/content/site";
+import { SITE_URL, contactPage, homeDescription, site } from "@/content/site";
 
 export const metadata: Metadata = {
   metadataBase,
@@ -35,7 +35,9 @@ const person = {
   url: SITE_URL,
   image: `${SITE_URL}/about/max-photo.webp`,
   address: { "@type": "PostalAddress", addressLocality: "Johannesburg", addressCountry: "ZA" },
-  sameAs: contact.links.map((l) => l.href),
+  email: "mailto:max@maxnkosi.com",
+  // Every public profile on the contact page, LinkedIn included.
+  sameAs: contactPage.rows.flatMap((r) => (r.href?.startsWith("https://") ? [r.href] : [])),
 };
 
 const website = {
