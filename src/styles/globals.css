@@ -1468,3 +1468,6 @@ html:has(.ppage[data-d="wetility"]),html:has(.ppage[data-d="wetility"]) body{bac
 
 /* No text in the home hero and footer bands on mobile (canvas 1797149530-cec6) */
 @media (max-width:720px){.band .col-label,.stage .tag,.band .tag{display:none}}
+
+/* Home grid: a whole 4:5 card fits the viewport on wide screens (canvas 1797149862-4e0a) */
+@media (min-width:721px){.work-grid--home{max-width:calc((100svh - 140px) * 1.6 + 24px);margin-inline:auto}}

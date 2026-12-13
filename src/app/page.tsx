@@ -51,7 +51,7 @@ export default function Home() {
       <RefractFilter html={refractFilter} watch="#work" />
 
       <section id="work" className="work" aria-label="Work">
-        <ul className="work-grid">
+        <ul className="work-grid work-grid--home">
           {homeProjects.map((p) => (
             <li key={p.name} style={{ display: "contents" }}>
               <ProjectCard project={p} />
