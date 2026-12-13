@@ -1399,7 +1399,7 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
   gap: 10px;
   border-radius: 0;
   background: none;
-  border: 1px solid var(--rule);
+  border: 0;
   font-size: 12px;
   line-height: 1.2;
   color: var(--dim);
@@ -1443,10 +1443,12 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
 .pgen .pwideph{aspect-ratio:16/9}
 
 /* About tool tiles, 8 across (canvas 1797092859-ce0c) */
-.atg ul{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
-.atg li{font-size:9px;line-height:1.15;padding:0 3px;gap:5px;overflow:hidden}
-.atg li svg{width:16px;height:16px}
-@media (max-width:420px){.atg ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.atg ul{grid-template-columns:repeat(4,minmax(0,72px));gap:8px}
+.atg li{font-size:13px;line-height:1.15;padding:0 3px;gap:7px;overflow:hidden}
+.atg li svg{width:23px;height:23px}
+@media (max-width:420px){.atg ul{grid-template-columns:repeat(4,minmax(0,72px))}}
+.atools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:8px}
+@media (max-width:700px){.atools{grid-template-columns:minmax(0,1fr)}}
 /* N1 live stage: the model fills the stage at its own size, no scaling */
 .ppage .n1stage iframe{width:100%;height:100%;right:0;bottom:0;transform:none}
 
@@ -1460,3 +1462,6 @@ html:has(.ppage[data-d="wetility"]),html:has(.ppage[data-d="wetility"]) body{bac
 .lboard-frame{position:absolute;top:0;left:0;width:1920px;height:1280px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .4s ease;color-scheme:normal}
 .lboard-frame.is-ready{opacity:1}
 @media (prefers-reduced-motion:reduce){.lboard-frame{transition:none}}
+
+/* Wetility card: taller progressive blur (canvas 1797123147-30a4) */
+.card--tall-blur .pbk{height:38%}

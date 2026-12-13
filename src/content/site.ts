@@ -16,7 +16,7 @@ export const site = {
 
 export const intro = {
   headline: "Design Generalist.",
-  bio: "Max Nkosi is a design generalist in Johannesburg. He works across brand, systems, prototyping, business and product design, and builds his concepts as working prototypes: a live EV cluster in HTML, a desk controller for AI agents, a brand mark that runs in the browser. He was the sole product designer on Wetility. Open to client projects, collaborations and talks.",
+  bio: "Max Nkosi is a design generalist from Johannesburg. For ten years he has moved between product, interface and brand work, because what matters to him is whether something works for the person using it, not which discipline it belongs to. He thinks by making: sketch, build, test, repeat. He'd rather show you a working version than talk about one.",
 } as const;
 
 export const contact = {
@@ -40,7 +40,7 @@ export const contactPage = {
     { label: "Instagram", value: "@maxnkosi_", href: "https://www.instagram.com/maxnkosi_" },
     { label: "TikTok", value: "@maxnkosi_", href: "https://www.tiktok.com/@maxnkosi_" },
     { label: "YouTube", value: "@maxnkosi_", href: "https://www.youtube.com/@maxnkosi_" },
-    { label: "LinkedIn", value: "Makabongwe Hlomendlini [LINKEDIN URL]" },
+    { label: "LinkedIn", value: "Makabongwe Hlomendlini", href: "https://www.linkedin.com/in/makabongwe-hlomendlini-764b8911b/" },
     { label: "GitHub", value: "maxnkosi", href: "https://github.com/maxnkosi" },
     { label: "Location", value: "Johannesburg GP, South Africa" },
   ] as { label: string; value: string; href?: string }[],
@@ -80,8 +80,10 @@ export type Project = {
   darkBottom?: boolean;
   /** Image cards: darken the blur under white text where the image bottom is light. */
   darkenBlur?: boolean;
+  /** Taller progressive blur (38% instead of 19%), Wetility only (canvas 1797123147-30a4). */
+  tallBlur?: boolean;
   /** Live HTML thumbnail shown over the image, from public/embeds. */
-  embed?: { src: string; title: string; /** The embed draws its own top bar and text: hide the card's. */ ownChrome?: boolean; /** Clicks inside this selector stay in the embed instead of opening href. */ pass?: string; /** CSS injected into the embed. */ css?: string };
+  embed?: { src: string; title: string; /** The embed draws its own top bar and text: hide the card's. */ ownChrome?: boolean; /** Clicks inside this selector stay in the embed instead of opening href. */ pass?: string; /** CSS injected into the embed. */ css?: string; /** Logo SVG that replaces the embed's title text. */ titleLogo?: string };
   /** Show the "Explore" button on the card (no action until project pages exist). */
   explore?: boolean;
   /**
@@ -100,7 +102,8 @@ export const projects: Project[] = [
   {
     slug: "wetility", href: "/projects/wetility", name: "Wetility", cats: ["systems"],
     wordmark: "wetility",
-    role: "Sole Product Designer",
+    tallBlur: true,
+    role: "Product Designer",
     category: "Website case study",
     summary: "Wetility", lead: "[ONE LINE ABOUT WETILITY]",
     year: "2025",
@@ -112,18 +115,18 @@ export const projects: Project[] = [
   {
     slug: "n1-ai-controller", href: "/projects/n1-ai-controller", name: "N1 AI controller", cats: ["product"],
     wordmark: "normol",
-    role: "[YOUR ROLE]",
+    role: "Product Designer",
     category: "3D product",
     summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
     year: "2026",
     image: "n1-ai-controller",
     imageAlt: "N1 AI controller project image",
-    embed: { src: "/embeds/n1-thumbnail.html?embed", title: "N1 AI controller, live card", ownChrome: true },
+    embed: { titleLogo: "/logos/n1-wordmark.svg", src: "/embeds/n1-thumbnail.html?embed", title: "N1 AI controller, live card", ownChrome: true },
   },
   {
     name: "Audi eTron", cats: ["prototyping"],
     wordmark: "audi",
-    role: "[YOUR ROLE]",
+    role: "UX/UI Designer",
     category: "HMI design concept",
     summary: "Audi e-tron HMI", lead: "[ONE LINE ABOUT AUDI ETRON]",
     year: "2023",
@@ -136,7 +139,7 @@ export const projects: Project[] = [
   {
     slug: "capitec-bank-app", href: "/projects/capitec-bank-app", name: "Capitec Bank App", cats: ["systems"],
     wordmark: "capitec",
-    role: "[YOUR ROLE]",
+    role: "UX/UI Designer",
     category: "App design case study",
     summary: "Capitec Bank App", lead: "[ONE LINE ABOUT CAPITEC BANK APP]",
     year: "2023",
@@ -148,19 +151,19 @@ export const projects: Project[] = [
   {
     name: "KUDUSURE", cats: ["business", "engineering"],
     wordmark: "kudusure",
-    role: "[YOUR ROLE]",
+    role: "Brand Designer",
     category: "Brand identity",
     summary: "[ONE LINE ABOUT KUDUSURE]",
     year: "2026",
     image: "kudusure",
     imageAlt: "KUDUSURE project image",
     // Max's live thumbnail draws its own title, labels and text (canvas 1797063816-2cb7).
-    embed: { src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE brand identity, live thumbnail", ownChrome: true, pass: ".mark" },
+    embed: { titleLogo: "/logos/kudusure-lockup.svg", src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE brand identity, live thumbnail", ownChrome: true, pass: ".mark" },
     href: "/projects/kudusure",
   },
   {
     slug: "grandeur-gin", href: "/projects/grandeur-gin", name: "Grandeur Gin", cats: ["product"],
-    role: "[YOUR ROLE]",
+    role: "Product Designer",
     category: "Redesign",
     summary: "Grandeur Gin", lead: "[ONE LINE ABOUT GRANDEUR GIN]",
     year: "2022",
@@ -170,7 +173,7 @@ export const projects: Project[] = [
   {
     slug: "vw-polo", href: "/projects/vw-polo", name: "VW Polo", cats: ["photography"],
     wordmark: "volkswagen",
-    role: "[YOUR ROLE]",
+    role: "Photographer / Creative Director",
     category: "Product photography",
     summary: "VW Polo", lead: "[ONE LINE ABOUT VW POLO]",
     year: "2021",
@@ -179,7 +182,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ac-wines", href: "/projects/ac-wines", name: "AC Wines", cats: ["product"],
-    role: "Sole Product Designer",
+    role: "Product Designer",
     category: "3D product",
     summary: "AC Wines", lead: "[ONE LINE ABOUT AC WINES]",
     year: "2022",
@@ -189,7 +192,7 @@ export const projects: Project[] = [
   },
   {
     slug: "uqiqa", href: "/projects/uqiqa", name: "uQiqa", cats: ["art"],
-    role: "[YOUR ROLE]",
+    role: "Artist / Painter",
     category: "Artwork",
     summary: "uQiqa", lead: "[ONE LINE ABOUT uQiqa]",
     year: "2022",
@@ -197,7 +200,7 @@ export const projects: Project[] = [
     imageAlt: "uQiqa project image",
   },
   // Last on /projects (canvas 1797093897-9dc6); hidden on Home.
-  { slug: "skye-ai", href: "/projects/skye-ai", home: false, name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
+  { slug: "skye-ai", href: "/projects/skye-ai", home: false, name: "Skye.ai", cats: ["systems"], role: "UX/UI Designer", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -234,7 +237,7 @@ export const disciplines: Discipline[] = [
     tools: [
       { icon: "github", name: "GitHub" },
       { icon: "xcode", name: "Xcode" },
-      { icon: "replit", name: "Replit" },
+      { icon: "chatgpt", name: "ChatGPT" },
       { icon: "claude", name: "Claude" },
     ],
     // KUDUSURE here is pending Max's confirmation (canvas 1797059210-e3f7).
@@ -265,7 +268,7 @@ export const disciplines: Discipline[] = [
     tools: [
       { icon: "figma", name: "Figma" },
       { icon: "xcode", name: "Xcode" },
-      { icon: "replit", name: "Replit" },
+      { icon: "chatgpt", name: "ChatGPT" },
       { icon: "freecad", name: "FreeCAD" },
     ],
     projects: ["Audi eTron"],
@@ -311,7 +314,7 @@ export const audiPage = {
   meta: [
     { label: "Category", value: "Automotive HMI" },
     { label: "Scope", value: "Concept, motion and prototype" },
-    { label: "Role", value: "[YOUR ROLE]" },
+    { label: "Role", value: "UX/UI Designer" },
     { label: "Year", value: "2023" },
   ],
   poster: "audi-etron",
@@ -343,7 +346,7 @@ export const kudusurePage = {
   meta: [
     { label: "Category", value: "Brand identity" },
     { label: "Scope", value: "Brand identity and motion" },
-    { label: "Role", value: "[YOUR ROLE]" },
+    { label: "Role", value: "Brand Designer" },
     { label: "Year", value: "2026" },
   ],
   /** Board 01 is live (canvas 1797064621-6ae6): the card thumbnail over the board as its poster. */
@@ -428,6 +431,12 @@ export const aboutPage = {
   rows: [
     { label: "Disciplines", value: "Brand design, Systems design, Prototyping, Business design, Product design" },
     { label: "Location", value: "Johannesburg GP, South Africa" },
-    { label: "Experience", value: "[ROLES AND YEARS]" },
+    // One role per line, then the years (canvas 1797122964-0d01).
+    {
+      label: "Experience",
+      value: "Product Designer, UX/UI Designer, Brand Designer, Photographer / Creative Director, Artist / Painter. 10 years XP",
+      lines: ["Product Designer", "UX/UI Designer", "Brand Designer", "Photographer / Creative Director", "Artist / Painter"],
+      since: "10 years XP",
+    },
   ],
 };

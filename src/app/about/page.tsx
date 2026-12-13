@@ -46,7 +46,18 @@ export default function AboutPage() {
             {aboutPage.rows.map((r) => (
               <li key={r.label}>
                 <span>{r.label}</span>
-                <span>{r.value}</span>
+                {"lines" in r && r.lines ? (
+                  <span>
+                    {r.lines.map((l) => (
+                      <span key={l} style={{ display: "block" }}>
+                        {l}
+                      </span>
+                    ))}
+                    <span style={{ display: "block", marginTop: 6 }}>{r.since}</span>
+                  </span>
+                ) : (
+                  <span>{r.value}</span>
+                )}
               </li>
             ))}
           </ul>

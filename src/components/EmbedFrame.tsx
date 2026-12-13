@@ -17,6 +17,7 @@ export function EmbedFrame({
   css,
   intercept,
   decorative,
+  titleLogo,
   className = "card-embed",
 }: {
   src: string;
@@ -32,13 +33,32 @@ export function EmbedFrame({
   intercept?: boolean;
   /** Background only: hidden from assistive tech, out of the tab order, no pointer events. */
   decorative?: boolean;
+  /** currentColor SVG that replaces the embed's .card-title text, 20px tall (canvas 1797121264-3638). */
+  titleLogo?: string;
 }) {
   const [ready, setReady] = useState(false);
   const router = useRouter();
   const ref = useRef<HTMLIFrameElement>(null);
   const wired = useRef(false);
   const styled = useRef(false);
+  const logoed = useRef(false);
   const onReady = (el: HTMLIFrameElement) => {
+    if (titleLogo && !logoed.current) {
+      logoed.current = true;
+      fetch(titleLogo)
+        .then((r) => (r.ok ? r.text() : ""))
+        .then((svg) => {
+          const t = el.contentDocument?.querySelector<HTMLElement>(".card-title");
+          if (!svg || !t) return;
+          // Keep the name for assistive tech; the SVG itself is aria-hidden.
+          t.setAttribute("aria-label", (t.textContent ?? "").trim());
+          t.innerHTML = svg;
+          t.style.lineHeight = "0";
+          const g = t.querySelector("svg");
+          if (g) g.style.cssText = "height:20px;width:auto;display:block";
+        })
+        .catch(() => {});
+    }
     if (css && !styled.current) {
       try {
         const doc = el.contentDocument;

@@ -12,6 +12,7 @@ export function ProjectCard({ project }: { project: Project }) {
     if (project.darkTop) cls.push("card--dark-top");
     if (project.darkBottom) cls.push("card--dark-bottom");
     if (project.darkenBlur) cls.push("card--darken-blur");
+    if (project.tallBlur) cls.push("card--tall-blur");
   }
   if (project.href) cls.push("pcard");
   const chrome = !project.embed?.ownChrome;
@@ -31,6 +32,7 @@ export function ProjectCard({ project }: { project: Project }) {
               href={project.href}
               pass={project.embed.pass}
               css={project.embed.css}
+              titleLogo={project.embed.titleLogo}
               intercept={project.embed.ownChrome}
             />
           )}
