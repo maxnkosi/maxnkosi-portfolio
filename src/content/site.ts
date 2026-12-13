@@ -16,7 +16,7 @@ export const site = {
 
 export const intro = {
   headline: "Design Generalist.",
-  bio: "Max Nkosi is a design generalist in Johannesburg. He works across brand, systems, prototyping, business and product design, and builds his concepts as working prototypes: a live EV cluster in HTML, a desk controller for AI agents, a brand mark that runs in the browser. He was the sole product designer on Wetility. Open to client projects, collaborations and talks.",
+  bio: "Max Nkosi is a design generalist from Johannesburg. For ten years he has moved between product, interface and brand work, because what matters to him is whether something works for the person using it, not which discipline it belongs to. He thinks by making: sketch, build, test, repeat. He'd rather show you a working version than talk about one.",
 } as const;
 
 export const contact = {
