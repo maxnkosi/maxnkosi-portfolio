@@ -100,7 +100,7 @@ export const projects: Project[] = [
   {
     slug: "wetility", href: "/projects/wetility", name: "Wetility", cats: ["systems"],
     wordmark: "wetility",
-    role: "Sole Product Designer",
+    role: "Product Designer",
     category: "Website case study",
     summary: "Wetility", lead: "[ONE LINE ABOUT WETILITY]",
     year: "2025",
@@ -179,7 +179,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ac-wines", href: "/projects/ac-wines", name: "AC Wines", cats: ["product"],
-    role: "Sole Product Designer",
+    role: "Product Designer",
     category: "3D product",
     summary: "AC Wines", lead: "[ONE LINE ABOUT AC WINES]",
     year: "2022",
