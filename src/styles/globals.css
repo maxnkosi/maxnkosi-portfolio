@@ -83,10 +83,16 @@ button:focus-visible {
   background: var(--fg);
   color: var(--bg);
   font-size: var(--text-small);
-  transform: translateY(-200%);
 }
-.skip-link:focus-visible {
-  transform: none;
+/* Hidden until focused from the keyboard. Visually hidden (not moved above the
+   page), so it can't show in a phone's pull-to-refresh overscroll area. */
+.skip-link:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ---------------------------------------------------------------- Logo + theme toggle */
