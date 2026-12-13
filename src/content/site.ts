@@ -40,7 +40,7 @@ export const contactPage = {
     { label: "Instagram", value: "@maxnkosi_", href: "https://www.instagram.com/maxnkosi_" },
     { label: "TikTok", value: "@maxnkosi_", href: "https://www.tiktok.com/@maxnkosi_" },
     { label: "YouTube", value: "@maxnkosi_", href: "https://www.youtube.com/@maxnkosi_" },
-    { label: "LinkedIn", value: "Makabongwe Hlomendlini [LINKEDIN URL]" },
+    { label: "LinkedIn", value: "Makabongwe Hlomendlini", href: "https://www.linkedin.com/in/makabongwe-hlomendlini-764b8911b/" },
     { label: "GitHub", value: "maxnkosi", href: "https://github.com/maxnkosi" },
     { label: "Location", value: "Johannesburg GP, South Africa" },
   ] as { label: string; value: string; href?: string }[],
