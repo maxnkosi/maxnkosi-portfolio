@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { usePauseOffscreen } from "@/lib/pauseFrame";
 
 /**
  * Interactive model on a project page (canvas 1797092859-ce0c, N1 stage). The frame fills the
@@ -9,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
  */
 export function LiveStage({ src, title, css, pill }: { src: string; title: string; css: string; pill: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
+  usePauseOffscreen(ref);
   const [ready, setReady] = useState(false);
   const wired = useRef(false);
   const onReady = () => {

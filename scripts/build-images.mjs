@@ -6,7 +6,8 @@
 //
 // Runs before `next dev` and `next build`. Files are only re-encoded when the
 // source is newer than the output, so repeat runs are fast.
-import { mkdir, readdir, stat, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -87,3 +88,31 @@ for (const project of (await readdir(BOARDS, { withFileTypes: true })).filter((d
   }
   console.log(`boards: ${project.name} (${boards.length}) -> ${BOARD_WIDTHS.join(", ")} + original`);
 }
+
+// Logo loop (public/logo-loop.svg, regenerated from the design canvas): its
+// embedded PNGs are re-encoded as WebP (the photo at q90, the tiny pixel-art
+// images lossless) so the file is ~40% lighter with the same look. Written to
+// public/img/logo-loop.<hash>.svg (content-hashed, so it can be cached for
+// good) and named in src/generated/logos.json for <PaintedLogo>.
+const LOGOS = { loop: "logo-loop.svg", hero: "logo-paint.svg" };
+const logoManifest = {};
+for (const [key, file] of Object.entries(LOGOS)) {
+  let svg = await readFile(path.join(ROOT, "public", file), "utf8");
+  const before = svg.length;
+  const pngs = [...new Set(svg.match(/data:image\/png;base64,[A-Za-z0-9+/=]+/g) ?? [])];
+  for (const uri of pngs) {
+    const png = Buffer.from(uri.slice(uri.indexOf(",") + 1), "base64");
+    const { width } = await sharp(png).metadata();
+    // Small images are pixel art drawn with image-rendering:pixelated: keep every pixel.
+    const webp = await sharp(png)
+      .webp(width <= 300 ? { lossless: true, effort: 6 } : { quality: 90, alphaQuality: 100, effort: 6 })
+      .toBuffer();
+    if (webp.length < png.length) svg = svg.split(uri).join(`data:image/webp;base64,${webp.toString("base64")}`);
+  }
+  const hash = createHash("sha256").update(svg).digest("hex").slice(0, 10);
+  const name = `${file.replace(/\.svg$/, "")}.${hash}.svg`;
+  await writeFile(path.join(OUT, name), svg);
+  logoManifest[key] = `/img/${name}`;
+  console.log(`logos: ${file} ${Math.round(before / 1024)} KB -> ${Math.round(svg.length / 1024)} KB (${name})`);
+}
+await writeFile(path.join(ROOT, "src/generated/logos.json"), JSON.stringify(logoManifest, null, 2) + "\n");

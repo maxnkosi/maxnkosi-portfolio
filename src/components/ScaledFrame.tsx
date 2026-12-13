@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { usePauseOffscreen } from "@/lib/pauseFrame";
 
 /**
  * The full cluster rendered at 1280x720 and scaled to the stage width (canvas setAudiFull),
@@ -7,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
  */
 export function ScaledFrame({ src, title }: { src: string; title: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
+  usePauseOffscreen(ref);
   const [ready, setReady] = useState(false);
   const wired = useRef(false);
 

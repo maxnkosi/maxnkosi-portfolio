@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { pauseWhenOffscreen } from "@/lib/pauseFrame";
 import { BOARD_SIZES, boardSrcSet } from "@/lib/boards";
 
 /** A board figure: the webp poster, with its live 1920x1280 HTML board drawn over it once the
@@ -13,6 +14,7 @@ export function LiveBoard({ src, alt, live }: { src: string; alt: string; live: 
     const el = fig.current;
     if (!el) return;
     let frame: HTMLIFrameElement | null = null;
+    let stopPause = () => {};
     const fit = () => {
       if (frame) frame.style.transform = `scale(${el.clientWidth / 1920})`;
     };
@@ -29,7 +31,15 @@ export function LiveBoard({ src, alt, live }: { src: string; alt: string; live: 
         frame.tabIndex = -1;
         frame.width = "1920";
         frame.height = "1280";
-        frame.addEventListener("load", () => frame?.classList.add("is-ready"), { once: true });
+        frame.addEventListener(
+          "load",
+          () => {
+            if (!frame) return;
+            frame.classList.add("is-ready");
+            stopPause = pauseWhenOffscreen(frame);
+          },
+          { once: true },
+        );
         fit();
         el.appendChild(frame);
         ro.observe(el);
@@ -40,6 +50,7 @@ export function LiveBoard({ src, alt, live }: { src: string; alt: string; live: 
     return () => {
       io.disconnect();
       ro.disconnect();
+      stopPause();
       frame?.remove();
       frame = null;
     };

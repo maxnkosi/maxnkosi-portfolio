@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { usePauseOffscreen } from "@/lib/pauseFrame";
 
 /**
  * Live HTML thumbnail over the card's static poster image; fades in once loaded.
@@ -39,6 +40,7 @@ export function EmbedFrame({
   const [ready, setReady] = useState(false);
   const router = useRouter();
   const ref = useRef<HTMLIFrameElement>(null);
+  usePauseOffscreen(ref);
   const wired = useRef(false);
   const styled = useRef(false);
   const logoed = useRef(false);

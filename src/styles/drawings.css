@@ -168,8 +168,9 @@
   50% { opacity: 0.04; }
 }
 
-/* Reduced motion: show each drawing complete and still */
-@media (prefers-reduced-motion: reduce) {
+/* Reduced motion, and every phone-width screen (Max, Dec 13: no drawing
+   animations on mobile, whatever the device): show each drawing complete and still */
+@media (prefers-reduced-motion: reduce), (max-width: 720px) {
   .anat * {
     animation: none !important;
     stroke-dashoffset: 0 !important;
