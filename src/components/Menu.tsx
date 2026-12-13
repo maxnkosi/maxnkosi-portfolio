@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 // Menu (canvas 1797061608-88da): a Menu button in every top bar opens an
 // orange panel over half the screen (full width, half height, from the top at
@@ -29,6 +29,12 @@ export function MenuButton() {
       onClick={(e) => {
         opener = e.currentTarget;
         set(true);
+      }}
+      // Hover glitch (canvas 1797159859-6924): runs once per pointer entry. A class instead of
+      // :hover, because its clip-path cuts would drop :hover and restart it in a loop.
+      onMouseEnter={(e) => e.currentTarget.classList.add("glitch")}
+      onAnimationEnd={(e) => {
+        if (e.animationName === "mbx") e.currentTarget.classList.remove("glitch");
       }}
     >
       Menu
@@ -79,12 +85,6 @@ function ThemeSwitch() {
   );
 }
 
-
-// Glitch cells in the panel's bottom-left corner (canvas 1797159356-0b33, 1797159473-35f2): per cell
-// [--x, --y desktop grid cell, --mx, --my mobile grid cell, --a open keyframe, --t duration,
-// --d delay, --b close keyframe, --u duration, --e delay], times in seconds.
-const PX: [number, number, number, number, string, number, number, string, number, number][] = [[1,10,1,5,"mo7",0.56,0.0,"mc5",0.42,0.05],[1,7,2,5,"mo6",0.56,0.02,"mc4",0.42,0.0],[1,8,3,5,"mo3",0.44,0.12,"mc2",0.42,0.08],[1,9,1,4,"mo4",0.38,0.02,"mc4",0.36,0.01],[2,9,5,5,"mo8",0.44,0.05,"mc8",0.42,0.07],[2,8,2,3,"mo7",0.56,0.08,"mc4",0.36,0.04],[2,10,4,4,"mo2",0.44,0.01,"mc4",0.42,0.08],[3,10,4,5,"mo9",0.5,0.02,"mc7",0.36,0.02],[2,7,7,5,"mo5",0.5,0.01,"mc5",0.36,0.06],[3,9,2,4,"mo9",0.5,0.07,"mc8",0.42,0.02],[1,6,3,3,"mo3",0.5,0.11,"mc6",0.36,0.05],[1,5,3,4,"mo9",0.56,0.07,"mc7",0.36,0.03],[3,7,1,3,"mo2",0.5,0.04,"mc3",0.42,0.03],[2,6,6,5,"mo7",0.5,0.11,"mc4",0.3,0.07],[3,6,6,4,"mo8",0.5,0.06,"mc8",0.42,0.08],[2,5,4,3,"mo1",0.56,0.03,"mc3",0.3,0.06],[1,4,1,2,"mo4",0.56,0.04,"mc2",0.42,0.06],[2,4,9,5,"mo4",0.38,0.02,"mc6",0.42,0.04]];
-
 export function MenuPanel() {
   const isOpen = useOpen();
   const close = useRef<HTMLButtonElement>(null);
@@ -108,14 +108,6 @@ export function MenuPanel() {
     <>
       <div className="mscrim" data-open={isOpen} onClick={() => shut(true)} aria-hidden="true" />
       <nav id="mnav" className="mnav" data-open={isOpen} aria-label="Menu">
-        <div className="mpx" aria-hidden="true">
-          {PX.map(([x, y, mx, my, a, t, d, b, u, e], i) => (
-            <i
-              key={i}
-              style={{ "--x": x, "--y": y, "--mx": mx, "--my": my, "--a": a, "--t": `${t}s`, "--d": `${d}s`, "--b": b, "--u": `${u}s`, "--e": `${e}s` } as CSSProperties}
-            />
-          ))}
-        </div>
         <div className="mtop">
           <ThemeSwitch />
           <button type="button" className="mclose" ref={close} onClick={() => shut(true)}>
