@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import logos from "@/generated/logos.json";
 
 /*
  * The animated logos from the design canvas (latest port: 1796919765-e7da).
@@ -20,7 +21,8 @@ export function PaintedLogo({ variant = "hero" }: { variant?: "hero" | "loop" })
     if (!el) return;
     let live = true;
     const inject = () =>
-      fetch(variant === "loop" ? "/logo-loop.svg" : "/logo-paint.svg")
+      // Lighter, content-hashed copies made by scripts/build-images.mjs.
+      fetch(variant === "loop" ? logos.loop : logos.hero)
         .then((r) => (r.ok ? r.text() : Promise.reject()))
         .then((svg) => {
           if (live) el.innerHTML = svg;
