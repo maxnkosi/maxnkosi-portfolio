@@ -381,7 +381,11 @@ export const projectPageSections = [
 
 /** Home card order (canvas 1797093521-87b8): KUDUSURE and Capitec swap places on Home only; /projects keeps the list order. */
 export const homeOrder = ["Wetility", "N1 AI controller", "Audi eTron", "KUDUSURE", "Capitec Bank App", "Grandeur Gin", "VW Polo", "AC Wines", "uQiqa"];
-export const homeProjects = homeOrder.map((n) => projects.find((p) => p.name === n)!).filter((p) => p && p.home !== false);
+/** Home shows only the first six (canvas 1797149755-4840, 1797149862-4e0a); the rest stay on /projects. */
+export const homeProjects = homeOrder
+  .map((n) => projects.find((p) => p.name === n)!)
+  .filter((p) => p && p.home !== false)
+  .slice(0, 6);
 
 /** Extras for generic project pages (canvas 1797092859-ce0c). With boards, the cover and the
  *  [PROJECT IMAGES] box are dropped. Boards are 3840x2560, served as-is. */

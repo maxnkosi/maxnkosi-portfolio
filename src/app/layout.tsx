@@ -3,6 +3,7 @@ import "@/styles/globals.css";
 import { inter } from "@/lib/fonts";
 import { metadataBase } from "@/lib/metadata";
 import { MenuPanel } from "@/components/Menu";
+import { StickyNav } from "@/components/StickyNav";
 import { SITE_URL, contactPage, homeDescription, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <div className="root">
           <MenuPanel />
+          <StickyNav />
           {children}
         </div>
       </body>
