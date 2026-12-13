@@ -15,6 +15,7 @@ export function ProjectCard({ project }: { project: Project }) {
     if (project.tallBlur) cls.push("card--tall-blur");
   }
   if (project.href) cls.push("pcard");
+  if (project.embed?.ownChrome) cls.push("card--own");
   const chrome = !project.embed?.ownChrome;
   const inner = (
     <>
