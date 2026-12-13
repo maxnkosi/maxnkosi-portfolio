@@ -201,6 +201,8 @@ export const projects: Project[] = [
   },
   // Last on /projects (canvas 1797093897-9dc6); hidden on Home.
   { home: false, name: "Skye.ai", cats: ["systems"], role: "UX/UI Designer", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
+  // Placeholder at the end of /projects (canvas 1797160945-228c); Max is Product Designer. Currency Stream is held until Max fills it in.
+  { home: false, name: "Imali", cats: [], role: "Product Designer", category: "[CATEGORY]", summary: "Imali", lead: "[ONE LINE ABOUT IMALI]", year: "[YEAR]" },
 ];
 
 // ---------------------------------------------------------------------------
