@@ -112,7 +112,7 @@ export const projects: Project[] = [
   {
     slug: "n1-ai-controller", href: "/projects/n1-ai-controller", name: "N1 AI controller", cats: ["product"],
     wordmark: "normol",
-    role: "[YOUR ROLE]",
+    role: "Product Designer",
     category: "3D product",
     summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
     year: "2026",
@@ -136,7 +136,7 @@ export const projects: Project[] = [
   {
     slug: "capitec-bank-app", href: "/projects/capitec-bank-app", name: "Capitec Bank App", cats: ["systems"],
     wordmark: "capitec",
-    role: "[YOUR ROLE]",
+    role: "UX/UI Designer",
     category: "App design case study",
     summary: "Capitec Bank App", lead: "[ONE LINE ABOUT CAPITEC BANK APP]",
     year: "2023",
@@ -148,7 +148,7 @@ export const projects: Project[] = [
   {
     name: "KUDUSURE", cats: ["business", "engineering"],
     wordmark: "kudusure",
-    role: "[YOUR ROLE]",
+    role: "Brand Designer",
     category: "Brand identity",
     summary: "[ONE LINE ABOUT KUDUSURE]",
     year: "2026",
@@ -160,7 +160,7 @@ export const projects: Project[] = [
   },
   {
     slug: "grandeur-gin", href: "/projects/grandeur-gin", name: "Grandeur Gin", cats: ["product"],
-    role: "[YOUR ROLE]",
+    role: "Product Designer",
     category: "Redesign",
     summary: "Grandeur Gin", lead: "[ONE LINE ABOUT GRANDEUR GIN]",
     year: "2022",
@@ -170,7 +170,7 @@ export const projects: Project[] = [
   {
     slug: "vw-polo", href: "/projects/vw-polo", name: "VW Polo", cats: ["photography"],
     wordmark: "volkswagen",
-    role: "[YOUR ROLE]",
+    role: "Photographer / Creative Director",
     category: "Product photography",
     summary: "VW Polo", lead: "[ONE LINE ABOUT VW POLO]",
     year: "2021",
@@ -189,7 +189,7 @@ export const projects: Project[] = [
   },
   {
     slug: "uqiqa", href: "/projects/uqiqa", name: "uQiqa", cats: ["art"],
-    role: "[YOUR ROLE]",
+    role: "Artist / Painter",
     category: "Artwork",
     summary: "uQiqa", lead: "[ONE LINE ABOUT uQiqa]",
     year: "2022",
@@ -197,7 +197,7 @@ export const projects: Project[] = [
     imageAlt: "uQiqa project image",
   },
   // Last on /projects (canvas 1797093897-9dc6); hidden on Home.
-  { slug: "skye-ai", href: "/projects/skye-ai", home: false, name: "Skye.ai", cats: ["systems"], role: "[YOUR ROLE]", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
+  { slug: "skye-ai", href: "/projects/skye-ai", home: false, name: "Skye.ai", cats: ["systems"], role: "UX/UI Designer", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -343,7 +343,7 @@ export const kudusurePage = {
   meta: [
     { label: "Category", value: "Brand identity" },
     { label: "Scope", value: "Brand identity and motion" },
-    { label: "Role", value: "[YOUR ROLE]" },
+    { label: "Role", value: "Brand Designer" },
     { label: "Year", value: "2026" },
   ],
   /** Board 01 is live (canvas 1797064621-6ae6): the card thumbnail over the board as its poster. */
