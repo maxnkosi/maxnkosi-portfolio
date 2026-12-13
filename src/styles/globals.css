@@ -1462,3 +1462,6 @@ html:has(.ppage[data-d="wetility"]),html:has(.ppage[data-d="wetility"]) body{bac
 .lboard-frame{position:absolute;top:0;left:0;width:1920px;height:1280px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .4s ease;color-scheme:normal}
 .lboard-frame.is-ready{opacity:1}
 @media (prefers-reduced-motion:reduce){.lboard-frame{transition:none}}
+
+/* Wetility card: taller progressive blur (canvas 1797123147-30a4) */
+.card--tall-blur .pbk{height:38%}

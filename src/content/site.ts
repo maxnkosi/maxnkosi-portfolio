@@ -80,6 +80,8 @@ export type Project = {
   darkBottom?: boolean;
   /** Image cards: darken the blur under white text where the image bottom is light. */
   darkenBlur?: boolean;
+  /** Taller progressive blur (38% instead of 19%), Wetility only (canvas 1797123147-30a4). */
+  tallBlur?: boolean;
   /** Live HTML thumbnail shown over the image, from public/embeds. */
   embed?: { src: string; title: string; /** The embed draws its own top bar and text: hide the card's. */ ownChrome?: boolean; /** Clicks inside this selector stay in the embed instead of opening href. */ pass?: string; /** CSS injected into the embed. */ css?: string; /** Logo SVG that replaces the embed's title text. */ titleLogo?: string };
   /** Show the "Explore" button on the card (no action until project pages exist). */
@@ -100,6 +102,7 @@ export const projects: Project[] = [
   {
     slug: "wetility", href: "/projects/wetility", name: "Wetility", cats: ["systems"],
     wordmark: "wetility",
+    tallBlur: true,
     role: "Product Designer",
     category: "Website case study",
     summary: "Wetility", lead: "[ONE LINE ABOUT WETILITY]",
