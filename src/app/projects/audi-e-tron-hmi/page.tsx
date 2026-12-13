@@ -41,7 +41,6 @@ export default function AudiPage() {
         <div className="pstage">
           <ScaledFrame src={audiPage.embed.src} title={audiPage.embed.title} />
           <div className="ptry" aria-hidden="true">
-            <span className="ptdot" />
             Interactive prototype · Press Start
           </div>
         </div>

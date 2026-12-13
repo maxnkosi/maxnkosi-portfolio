@@ -59,8 +59,15 @@ export default function Home() {
           ))}
         </ul>
         <div className="work-more">
-          <Link href="/projects" className="vbtn">
-            View All Projects
+          <Link href="/projects" className="button02" aria-label="View All Projects">
+            <span className="button02_bg" aria-hidden="true">
+              <span className="button02_bg-left"><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /></span>
+              <span className="button02_bg-mid" />
+              <span className="button02_bg-right"><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /><span className="button02_bg-pixel" /></span>
+            </span>
+            <span data-text="View All Projects" className="button02_inner">
+              <span className="button02_text">View All Projects</span>
+            </span>
           </Link>
         </div>
       </section>

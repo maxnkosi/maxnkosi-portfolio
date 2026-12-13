@@ -16,7 +16,7 @@ export const site = {
 
 export const intro = {
   headline: "Design Generalist.",
-  bio: "Max Nkosi is a design generalist from Johannesburg. For ten years he has moved between product, interface and brand work, because what matters to him is whether something works for the person using it, not which discipline it belongs to. He thinks by making: sketch, build, test, repeat. He'd rather show you a working version than talk about one.",
+  bio: "Max Nkosi is a design generalist living in Johannesburg. For ten years he has moved between product, interface and brand work, because what matters to him is whether something works for the person using it, not which discipline it belongs to. He thinks by making: sketch, build, test, repeat.",
 } as const;
 
 export const contact = {
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     href: "/projects/audi-e-tron-hmi",
   },
   {
-    slug: "capitec-bank-app", href: "/projects/capitec-bank-app", name: "Capitec Bank App", cats: ["systems"],
+    name: "Capitec Bank App", cats: ["systems"],
     wordmark: "capitec",
     role: "UX/UI Designer",
     category: "App design case study",
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     href: "/projects/kudusure",
   },
   {
-    slug: "grandeur-gin", href: "/projects/grandeur-gin", name: "Grandeur Gin", cats: ["product"],
+    name: "Grandeur Gin", cats: ["product"],
     role: "Product Designer",
     category: "Redesign",
     summary: "Grandeur Gin", lead: "[ONE LINE ABOUT GRANDEUR GIN]",
@@ -171,7 +171,7 @@ export const projects: Project[] = [
     imageAlt: "Grandeur Gin project image",
   },
   {
-    slug: "vw-polo", href: "/projects/vw-polo", name: "VW Polo", cats: ["photography"],
+    name: "VW Polo", cats: ["photography"],
     wordmark: "volkswagen",
     role: "Photographer / Creative Director",
     category: "Product photography",
@@ -181,7 +181,7 @@ export const projects: Project[] = [
     imageAlt: "VW Polo product photo",
   },
   {
-    slug: "ac-wines", href: "/projects/ac-wines", name: "AC Wines", cats: ["product"],
+    name: "AC Wines", cats: ["product"],
     role: "Product Designer",
     category: "3D product",
     summary: "AC Wines", lead: "[ONE LINE ABOUT AC WINES]",
@@ -191,7 +191,7 @@ export const projects: Project[] = [
     darkenBlur: true,
   },
   {
-    slug: "uqiqa", href: "/projects/uqiqa", name: "uQiqa", cats: ["art"],
+    name: "uQiqa", cats: ["art"],
     role: "Artist / Painter",
     category: "Artwork",
     summary: "uQiqa", lead: "[ONE LINE ABOUT uQiqa]",
@@ -200,7 +200,7 @@ export const projects: Project[] = [
     imageAlt: "uQiqa project image",
   },
   // Last on /projects (canvas 1797093897-9dc6); hidden on Home.
-  { slug: "skye-ai", href: "/projects/skye-ai", home: false, name: "Skye.ai", cats: ["systems"], role: "UX/UI Designer", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
+  { home: false, name: "Skye.ai", cats: ["systems"], role: "UX/UI Designer", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
 ];
 
 // ---------------------------------------------------------------------------

@@ -15,6 +15,7 @@ export function ProjectCard({ project }: { project: Project }) {
     if (project.tallBlur) cls.push("card--tall-blur");
   }
   if (project.href) cls.push("pcard");
+  if (project.embed?.ownChrome) cls.push("card--own");
   const chrome = !project.embed?.ownChrome;
   const inner = (
     <>
@@ -113,6 +114,9 @@ export function ProjectCard({ project }: { project: Project }) {
       {inner}
     </CardLink>
   ) : (
-    <article className={cls.join(" ")}>{inner}</article>
+    <article className={cls.join(" ")} data-soon="">
+      {inner}
+      <span className="soon-pill">Coming soon</span>
+    </article>
   );
 }
