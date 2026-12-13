@@ -30,12 +30,6 @@ export function MenuButton() {
         opener = e.currentTarget;
         set(true);
       }}
-      // Hover glitch (canvas 1797159859-6924): runs once per pointer entry. A class instead of
-      // :hover, because its clip-path cuts would drop :hover and restart it in a loop.
-      onMouseEnter={(e) => e.currentTarget.classList.add("glitch")}
-      onAnimationEnd={(e) => {
-        if (e.animationName === "mbx") e.currentTarget.classList.remove("glitch");
-      }}
     >
       Menu
     </button>
