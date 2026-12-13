@@ -98,7 +98,7 @@ export default async function DisciplinePage({ params }: { params: Promise<Param
                   {inner}
                 </Link>
               ) : (
-                <div key={p.name} className="drc">
+                <div key={p.name} className="drc" data-soon="">
                   {inner}
                 </div>
               );

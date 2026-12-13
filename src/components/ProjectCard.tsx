@@ -113,6 +113,6 @@ export function ProjectCard({ project }: { project: Project }) {
       {inner}
     </CardLink>
   ) : (
-    <article className={cls.join(" ")}>{inner}</article>
+    <article className={cls.join(" ")} data-soon="">{inner}</article>
   );
 }
