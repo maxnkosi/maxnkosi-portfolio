@@ -20,8 +20,38 @@
 /logo.svg
   Cache-Control: public, max-age=86400
 
+# Project boards, shader stills, the About photo and card logos: static files,
+# replaced only by a new filename or a redeploy; refresh weekly.
+/projects/audi/*
+  Cache-Control: public, max-age=604800
+/projects/kudusure/*
+  Cache-Control: public, max-age=604800
+/projects/n1/*
+  Cache-Control: public, max-age=604800
+/projects/wetility/*
+  Cache-Control: public, max-age=604800
+/shader/*
+  Cache-Control: public, max-age=604800
+/about/*
+  Cache-Control: public, max-age=604800
+/logos/*
+  Cache-Control: public, max-age=86400
+/logo-paint.svg
+  Cache-Control: public, max-age=86400
+/logo-loop.svg
+  Cache-Control: public, max-age=86400
+
 # Live project thumbnails are framed by the home page, so allow same-origin framing.
+# They are fragments of other pages, so keep them out of search results.
 /embeds/*
   ! X-Frame-Options
   X-Frame-Options: SAMEORIGIN
   Cache-Control: public, max-age=86400
+  X-Robots-Tag: noindex
+
+# The pages.dev copies (production and branch previews) duplicate maxnkosi.com:
+# keep them out of search results so only the real domain is indexed.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

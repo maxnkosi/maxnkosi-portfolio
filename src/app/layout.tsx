@@ -33,8 +33,16 @@ const person = {
   name: site.name,
   jobTitle: site.jobTitle,
   url: SITE_URL,
-  image: `${SITE_URL}/og.png`,
+  image: `${SITE_URL}/about/max-photo.webp`,
+  address: { "@type": "PostalAddress", addressLocality: "Johannesburg", addressCountry: "ZA" },
   sameAs: contact.links.map((l) => l.href),
+};
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  url: SITE_URL,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -45,6 +53,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
         />
       </head>
       <body>
