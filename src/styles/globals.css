@@ -1465,3 +1465,6 @@ html:has(.ppage[data-d="wetility"]),html:has(.ppage[data-d="wetility"]) body{bac
 
 /* Wetility card: taller progressive blur (canvas 1797123147-30a4) */
 .card--tall-blur .pbk{height:38%}
+
+/* No text in the home hero and footer bands on mobile (canvas 1797149530-cec6) */
+@media (max-width:720px){.band .col-label,.stage .tag,.band .tag{display:none}}
