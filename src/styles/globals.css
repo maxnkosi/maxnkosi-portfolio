@@ -1399,7 +1399,7 @@ html:has(.ppage),html:has(.ppage) body{background:#000}
   gap: 10px;
   border-radius: 0;
   background: none;
-  border: 1px solid var(--rule);
+  border: 0;
   font-size: 12px;
   line-height: 1.2;
   color: var(--dim);
