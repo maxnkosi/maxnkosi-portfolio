@@ -123,7 +123,7 @@ export const projects: Project[] = [
   {
     name: "Audi eTron", cats: ["prototyping"],
     wordmark: "audi",
-    role: "[YOUR ROLE]",
+    role: "UX/UI Designer, concept project",
     category: "HMI design concept",
     summary: "Audi e-tron HMI", lead: "[ONE LINE ABOUT AUDI ETRON]",
     year: "2023",
@@ -311,7 +311,7 @@ export const audiPage = {
   meta: [
     { label: "Category", value: "Automotive HMI" },
     { label: "Scope", value: "Concept, motion and prototype" },
-    { label: "Role", value: "[YOUR ROLE]" },
+    { label: "Role", value: "UX/UI Designer, concept project" },
     { label: "Year", value: "2023" },
   ],
   poster: "audi-etron",
