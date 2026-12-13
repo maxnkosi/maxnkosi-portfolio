@@ -1471,3 +1471,9 @@ html:has(.ppage[data-d="wetility"]),html:has(.ppage[data-d="wetility"]) body{bac
 
 /* From 1800px: Home 3 per row, /projects 4 per row (canvas 1797150082-9a6b, 1797150386-e409) */
 @media (min-width:1800px){.work-grid--home{grid-template-columns:repeat(3,minmax(0,1fr))}.allpg .work-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Sticky top bar on scroll up (canvas 1797150527-83ad) */
+.snav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;box-sizing:border-box;padding:14px clamp(20px,5vw,56px);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);transform:translate3d(0,-101%,0);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.snav.on,.snav:focus-within{transform:none}
+.snav .logo{width:72px}
+@media (prefers-reduced-motion:reduce){.snav{transition:none}}
