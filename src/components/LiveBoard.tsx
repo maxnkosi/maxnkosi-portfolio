@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { BOARD_SIZES, boardSrcSet } from "@/lib/boards";
 
 /** A board figure: the webp poster, with its live 1920x1280 HTML board drawn over it once the
  *  figure scrolls into view, so the board's entrance animation plays when seen (canvas 1797093388-779d).
@@ -46,9 +47,9 @@ export function LiveBoard({ src, alt, live }: { src: string; alt: string; live: 
 
   return (
     <figure className="pwide lboard" ref={fig}>
-      {/* Boards ship unchanged (no resizing or re-encoding), so a plain img. */}
+      {/* The original board stays the largest candidate; smaller copies serve phones (src/lib/boards.ts). */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} width={3840} height={2560} loading="lazy" decoding="async" />
+      <img src={src} srcSet={boardSrcSet(src)} sizes={BOARD_SIZES} alt={alt} width={3840} height={2560} loading="lazy" decoding="async" />
     </figure>
   );
 }

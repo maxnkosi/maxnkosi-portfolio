@@ -62,3 +62,28 @@ for (const file of files) {
 }
 
 await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
+
+// Project boards (public/projects/<project>/*.webp, Max's 3840px originals) stay
+// untouched and are still served to large screens. Smaller WebP copies go to
+// public/img/boards/<project>/<name>-<width>.webp for phones and laptops; see
+// src/lib/boards.ts for the matching srcset.
+const BOARDS = path.join(ROOT, "public/projects");
+const BOARD_OUT = path.join(ROOT, "public/img/boards");
+const BOARD_WIDTHS = [800, 1200, 1600, 2400];
+
+for (const project of (await readdir(BOARDS, { withFileTypes: true })).filter((d) => d.isDirectory())) {
+  const dir = path.join(BOARDS, project.name);
+  const outDir = path.join(BOARD_OUT, project.name);
+  await mkdir(outDir, { recursive: true });
+  const boards = (await readdir(dir)).filter((f) => f.endsWith(".webp")).sort();
+  for (const file of boards) {
+    const input = path.join(dir, file);
+    for (const w of BOARD_WIDTHS) {
+      const out = path.join(outDir, file.replace(/\.webp$/, `-${w}.webp`));
+      if (await newer(input, out)) {
+        await sharp(input).resize({ width: w, withoutEnlargement: true }).webp({ quality: 82, effort: 5 }).toFile(out);
+      }
+    }
+  }
+  console.log(`boards: ${project.name} (${boards.length}) -> ${BOARD_WIDTHS.join(", ")} + original`);
+}

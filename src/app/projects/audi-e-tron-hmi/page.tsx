@@ -1,4 +1,5 @@
 import { BackLink } from "@/components/BackLink";
+import { BOARD_SIZES, boardSrcSet } from "@/lib/boards";
 import { MenuButton } from "@/components/Menu";
 import { Logo } from "@/components/Logo";
 import { ScaledFrame } from "@/components/ScaledFrame";
@@ -49,9 +50,9 @@ export default function AudiPage() {
       <div className="pgal pboards">
         {audiPage.boards.map((b) => (
           <figure className="pwide" key={b.src}>
-            {/* Max's boards ship unchanged (no resizing or re-encoding), so a plain img. */}
+            {/* Max's original board stays the largest candidate; smaller copies serve phones (src/lib/boards.ts). */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={b.src} alt={b.alt} width={3840} height={2160} loading="lazy" decoding="async" />
+            <img src={b.src} srcSet={boardSrcSet(b.src)} sizes={BOARD_SIZES} alt={b.alt} width={3840} height={2160} loading="lazy" decoding="async" />
           </figure>
         ))}
       </div>
