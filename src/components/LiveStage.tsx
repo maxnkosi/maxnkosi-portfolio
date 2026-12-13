@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
  * Interactive model on a project page (canvas 1797092859-ce0c, N1 stage). The frame fills the
  * 16:9 stage at its own size (no scaling) and only loads while the page is open. Once loaded it
  * gets the page's CSS, shows the pill until the first press inside, and lets the wheel scroll the
- * page unless the model has focus (then the wheel turns the knob).
+ * page unless the pointer is over the knob (then the wheel turns it; canvas 1797148757-c1ec).
  */
 export function LiveStage({ src, title, css, pill }: { src: string; title: string; css: string; pill: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
@@ -26,7 +26,16 @@ export function LiveStage({ src, title, css, pill }: { src: string; title: strin
         win.addEventListener(
           "wheel",
           (ev) => {
-            if (!doc.hasFocus()) ev.stopImmediatePropagation();
+            const knob = doc.querySelector(".knob-face");
+            if (!knob) {
+              ev.stopImmediatePropagation();
+              return;
+            }
+            const r = knob.getBoundingClientRect();
+            const rad = Math.max(r.width, r.height) * 0.6;
+            const dx = ev.clientX - (r.left + r.width / 2);
+            const dy = ev.clientY - (r.top + r.height / 2);
+            if (Math.hypot(dx, dy) > rad) ev.stopImmediatePropagation();
           },
           { capture: true },
         );
