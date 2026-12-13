@@ -428,6 +428,6 @@ export const aboutPage = {
   rows: [
     { label: "Disciplines", value: "Brand design, Systems design, Prototyping, Business design, Product design" },
     { label: "Location", value: "Johannesburg GP, South Africa" },
-    { label: "Experience", value: "[ROLES AND YEARS]" },
+    { label: "Experience", value: "Product Designer, UX/UI Designer, Brand Designer, Photographer / Creative Director, Artist / Painter. 2016 – now" },
   ],
 };
