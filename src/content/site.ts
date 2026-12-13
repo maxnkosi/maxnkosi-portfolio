@@ -81,7 +81,7 @@ export type Project = {
   /** Image cards: darken the blur under white text where the image bottom is light. */
   darkenBlur?: boolean;
   /** Live HTML thumbnail shown over the image, from public/embeds. */
-  embed?: { src: string; title: string; /** The embed draws its own top bar and text: hide the card's. */ ownChrome?: boolean; /** Clicks inside this selector stay in the embed instead of opening href. */ pass?: string; /** CSS injected into the embed. */ css?: string };
+  embed?: { src: string; title: string; /** The embed draws its own top bar and text: hide the card's. */ ownChrome?: boolean; /** Clicks inside this selector stay in the embed instead of opening href. */ pass?: string; /** CSS injected into the embed. */ css?: string; /** Logo SVG that replaces the embed's title text. */ titleLogo?: string };
   /** Show the "Explore" button on the card (no action until project pages exist). */
   explore?: boolean;
   /**
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     year: "2026",
     image: "n1-ai-controller",
     imageAlt: "N1 AI controller project image",
-    embed: { src: "/embeds/n1-thumbnail.html?embed", title: "N1 AI controller, live card", ownChrome: true },
+    embed: { titleLogo: "/logos/n1-wordmark.svg", src: "/embeds/n1-thumbnail.html?embed", title: "N1 AI controller, live card", ownChrome: true },
   },
   {
     name: "Audi eTron", cats: ["prototyping"],
@@ -155,7 +155,7 @@ export const projects: Project[] = [
     image: "kudusure",
     imageAlt: "KUDUSURE project image",
     // Max's live thumbnail draws its own title, labels and text (canvas 1797063816-2cb7).
-    embed: { src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE brand identity, live thumbnail", ownChrome: true, pass: ".mark" },
+    embed: { titleLogo: "/logos/kudusure-lockup.svg", src: "/embeds/kudusure-thumbnail.html?embed", title: "KUDUSURE brand identity, live thumbnail", ownChrome: true, pass: ".mark" },
     href: "/projects/kudusure",
   },
   {

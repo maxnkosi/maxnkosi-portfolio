@@ -31,6 +31,7 @@ export function ProjectCard({ project }: { project: Project }) {
               href={project.href}
               pass={project.embed.pass}
               css={project.embed.css}
+              titleLogo={project.embed.titleLogo}
               intercept={project.embed.ownChrome}
             />
           )}
