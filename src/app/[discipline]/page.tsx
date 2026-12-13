@@ -86,6 +86,7 @@ export default async function DisciplinePage({ params }: { params: Promise<Param
                     ) : (
                       <span className="drph">[PROJECT IMAGE]</span>
                     )}
+                    {!p.href && <span className="soon-pill">Coming soon</span>}
                   </div>
                   <div className="drct">
                     <span>{p.href === `/projects/${audiPage.slug}` ? audiPage.title : p.name}</span>
