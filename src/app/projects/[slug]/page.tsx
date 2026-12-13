@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { BOARD_SIZES, boardSrcSet } from "@/lib/boards";
 import { BackLink } from "@/components/BackLink";
 import { Logo } from "@/components/Logo";
 import { MenuButton } from "@/components/Menu";
@@ -72,9 +73,9 @@ export default async function ProjectPage({ params }: Props) {
             <LiveBoard key={b.src} src={b.src} alt={b.alt} live={b.live} />
           ) : (
             <figure className="pwide" key={b.src}>
-              {/* Boards ship unchanged (no resizing or re-encoding), so a plain img. */}
+              {/* The original board stays the largest candidate; smaller copies serve phones (src/lib/boards.ts). */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={b.src} alt={b.alt} width={3840} height={2560} loading="lazy" decoding="async" />
+              <img src={b.src} srcSet={boardSrcSet(b.src)} sizes={BOARD_SIZES} alt={b.alt} width={3840} height={2560} loading="lazy" decoding="async" />
             </figure>
           ))}
         </div>
