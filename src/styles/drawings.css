@@ -176,7 +176,9 @@
     stroke-dashoffset: 0 !important;
     opacity: 1;
   }
-  .anat .sc:not(:first-child) {
+  /* Only the first scene; "~" rather than :not(:first-child), because some
+     drawings open with <defs>, which made their only scene disappear. */
+  .anat .sc ~ .sc {
     display: none;
   }
 }
