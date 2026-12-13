@@ -428,6 +428,12 @@ export const aboutPage = {
   rows: [
     { label: "Disciplines", value: "Brand design, Systems design, Prototyping, Business design, Product design" },
     { label: "Location", value: "Johannesburg GP, South Africa" },
-    { label: "Experience", value: "Product Designer, UX/UI Designer, Brand Designer, Photographer / Creative Director, Artist / Painter. 2016 – now" },
+    // One role per line, then the years (canvas 1797122964-0d01).
+    {
+      label: "Experience",
+      value: "Product Designer, UX/UI Designer, Brand Designer, Photographer / Creative Director, Artist / Painter. 2016 – now",
+      lines: ["Product Designer", "UX/UI Designer", "Brand Designer", "Photographer / Creative Director", "Artist / Painter"],
+      since: "2016 – now",
+    },
   ],
 };
