@@ -234,7 +234,7 @@ export const disciplines: Discipline[] = [
     tools: [
       { icon: "github", name: "GitHub" },
       { icon: "xcode", name: "Xcode" },
-      { icon: "replit", name: "Replit" },
+      { icon: "chatgpt", name: "ChatGPT" },
       { icon: "claude", name: "Claude" },
     ],
     // KUDUSURE here is pending Max's confirmation (canvas 1797059210-e3f7).
@@ -265,7 +265,7 @@ export const disciplines: Discipline[] = [
     tools: [
       { icon: "figma", name: "Figma" },
       { icon: "xcode", name: "Xcode" },
-      { icon: "replit", name: "Replit" },
+      { icon: "chatgpt", name: "ChatGPT" },
       { icon: "freecad", name: "FreeCAD" },
     ],
     projects: ["Audi eTron"],
