@@ -1469,5 +1469,5 @@ html:has(.ppage[data-d="wetility"]),html:has(.ppage[data-d="wetility"]) body{bac
 /* No text in the home hero and footer bands on mobile (canvas 1797149530-cec6) */
 @media (max-width:720px){.band .col-label,.stage .tag,.band .tag{display:none}}
 
-/* Home grid: 3 per row from 1800px (canvas 1797150082-9a6b) */
-@media (min-width:1800px){.work-grid--home{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* From 1800px: Home 3 per row, /projects 4 per row (canvas 1797150082-9a6b, 1797150386-e409) */
+@media (min-width:1800px){.work-grid--home{grid-template-columns:repeat(3,minmax(0,1fr))}.allpg .work-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
