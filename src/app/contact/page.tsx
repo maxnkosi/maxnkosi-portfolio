@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: `Contact, ${site.name}`,
-  description: contactPage.line,
+  description: `${contactPage.line} Email, phone and social links for Max Nkosi.`,
   path: "/contact",
 });
 

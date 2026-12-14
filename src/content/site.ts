@@ -21,7 +21,7 @@ export const intro = {
 
 export const contact = {
   headline: "Let's make the next one.",
-  line: "Projects, collabs, talks: DMs open.",
+  line: "Let's talk.",
   links: [
     { label: "Instagram", href: "https://www.instagram.com/maxnkosi_" },
     { label: "TikTok", href: "https://www.tiktok.com/@maxnkosi_" },
@@ -33,7 +33,7 @@ export const contact = {
 /** The contact page (/contact). Rows are label, value and optional link. */
 export const contactPage = {
   headline: "Let's make the next one.",
-  line: "Projects, collabs, talks: DMs open.",
+  line: "Let's talk.",
   rows: [
     { label: "Email", value: "max@maxnkosi.com", href: "mailto:max@maxnkosi.com" },
     { label: "Phone", value: "060 613 8179", href: "tel:+27606138179" },
@@ -201,8 +201,12 @@ export const projects: Project[] = [
   },
   // Last on /projects (canvas 1797093897-9dc6); hidden on Home.
   { home: false, name: "Skye.ai", cats: ["systems"], role: "UX/UI Designer", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
-  // Placeholder at the end of /projects (canvas 1797160945-228c); Max is Product Designer. Currency Stream is held until Max fills it in.
-  { home: false, name: "Imali", cats: [], role: "Product Designer", category: "[CATEGORY]", summary: "Imali", lead: "[ONE LINE ABOUT IMALI]", year: "[YEAR]" },
+  // At the end of /projects (canvas 1797160945-228c, image in 1797233013-9442); Max is Product Designer. Currency Stream is held until Max fills it in.
+  {
+    home: false, name: "Imali", cats: [], role: "Product Designer", category: "App design case study",
+    summary: "Imali", lead: "[ONE LINE ABOUT IMALI]", year: "[YEAR]",
+    image: "imali", imageAlt: "Imali app screen", imagePosition: "50% 0%",
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -247,11 +251,11 @@ export const disciplines: Discipline[] = [
   },
   {
     slug: "systems-design",
-    drawing: "systems",
-    title: "Systems design",
+    drawing: "interaction",
+    title: "Interaction design",
     description:
-      "Systems design sets out how the parts of a product work together. It covers the services, data and rules behind the screens, and makes that structure clear enough to build and to change.",
-    practices: ["Service and data mapping", "Flows, states and edge cases", "Design systems and component rules"],
+      "Interaction design sets out how a product responds to the person using it. It covers states, gestures, feedback and motion timing, and makes each response clear enough to build and to test.",
+    practices: ["Flows, states and edge cases", "Gestures, feedback and motion timing", "Component states and interaction rules"],
     tools: [
       { icon: "figma", name: "Figma" },
       { icon: "notion", name: "Notion" },
@@ -435,7 +439,7 @@ export const projectPageExtras: Record<string, {
 // About page (canvas 1797061608-88da). Bracketed values are the canvas's placeholders.
 export const aboutPage = {
   rows: [
-    { label: "Disciplines", value: "Brand design, Systems design, Prototyping, Business design, Product design" },
+    { label: "Disciplines", value: "Brand design, Interaction design, Prototyping, Business design, Product design" },
     { label: "Location", value: "Johannesburg GP, South Africa" },
     // One role per line, then the years (canvas 1797122964-0d01).
     {
