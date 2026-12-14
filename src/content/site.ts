@@ -201,11 +201,10 @@ export const projects: Project[] = [
   },
   // Last on /projects (canvas 1797093897-9dc6); hidden on Home.
   { home: false, name: "Skye.ai", cats: ["systems"], role: "UX/UI Designer", category: "Website design", summary: "Skye.ai", lead: "[ONE LINE ABOUT SKYE.AI]", year: "[YEAR]" },
-  // At the end of /projects (canvas 1797160945-228c, image in 1797233013-9442); Max is Product Designer. Currency Stream is held until Max fills it in.
+  // At the end of /projects (canvas 1797160945-228c; photo removed, canvas 1797238827-ca5e); Max is Product Designer. Currency Stream is held until Max fills it in.
   {
     home: false, name: "Imali", cats: [], role: "Product Designer", category: "App design case study",
     summary: "Imali", lead: "[ONE LINE ABOUT IMALI]", year: "[YEAR]",
-    image: "imali", imageAlt: "Imali app screen", imagePosition: "50% 0%",
   },
 ];
 
