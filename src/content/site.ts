@@ -153,7 +153,7 @@ export const projects: Project[] = [
     wordmark: "kudusure",
     role: "Brand Designer",
     category: "Brand identity",
-    summary: "A live, animated brand mark.",
+    summary: "A brand identity built from one K and two colours.",
     year: "2026",
     image: "kudusure",
     imageAlt: "KUDUSURE project image",
@@ -344,7 +344,7 @@ export const audiPage = {
 export const kudusurePage = {
   slug: "kudusure",
   title: "KUDUSURE",
-  lead: "A live, animated brand mark.",
+  lead: "A brand identity built from one K and two colours.",
   meta: [
     { label: "Category", value: "Brand identity" },
     { label: "Scope", value: "Brand identity and motion" },
@@ -368,9 +368,9 @@ export const kudusurePage = {
     { src: "/projects/kudusure/kudusure-07-social.webp", alt: "Board 07 In the feed. Social posts that carry the K." },
   ],
   sections: [
-    { heading: "Brief", body: "A brand identity for Kudusure: a mark, a colour palette and the way they apply across stationery, merchandise, signage and social media. The identity has to hold from a small embroidered patch to lettering on a wall, and to work in motion on screen as well as in print." },
-    { heading: "Process", body: "The mark reduces the K to three geometric shapes: a square, a comma and a chevron. Built from simple shapes, it scales cleanly and animates well. The palette pairs deep teal (#0C4651) with lime (#E6FF2A) for strong contrast in both directions. The mark was then animated live so its motion and colourways could be tested, and the system was applied to a letterhead, business cards, caps, tumblers, a polo shirt, wall lettering, an embroidered patch and social posts." },
-    { heading: "Outcome", body: "A complete identity system: the Kudusure lockup, the K mark, a two-colour palette with alternate colourways, a live animated version of the mark, and applications across stationery, merchandise, signage and social media." },
+    { heading: "Brief", body: "A brand identity for Kudusure: a mark, a colour palette and the way they apply across stationery, merchandise, signage and social media. The identity has to hold from a small embroidered patch to lettering on a wall." },
+    { heading: "Process", body: "The mark reduces the K to three geometric shapes: a square, a comma and a chevron. Built from simple shapes, it holds at any size. The palette pairs deep teal (#0C4651) with lime (#E6FF2A) for strong contrast in both directions, and works in either colourway. The identity was then developed outwards, from the mark and the colours to a letterhead and business cards, then caps, tumblers and a polo shirt, then lettering on a wall, an embroidered patch and social posts." },
+    { heading: "Outcome", body: "A complete identity system: the Kudusure lockup, the K mark, a two-colour palette with alternate colourways, and its applications across stationery, merchandise, signage and social media." },
   ],
 };
 
