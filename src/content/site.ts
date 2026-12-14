@@ -105,7 +105,7 @@ export const projects: Project[] = [
     tallBlur: true,
     role: "Product Designer",
     category: "Website case study",
-    summary: "Wetility", lead: "A design system and mobile-first website for power and finance plans.",
+    summary: "Wetility", lead: "A mobile-first eCommerce site where South African homes and small businesses choose and subscribe to Wetility solar and backup power systems.",
     year: "2025",
     image: "wetility",
     imageAlt: "Wetility project screen",
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     wordmark: "normol",
     role: "Product Designer",
     category: "3D product",
-    summary: "A desk controller for AI agents: one knob, six keys and a screen.",
+    summary: "A desk controller for AI agents, with one knob, six keys and a screen.",
     year: "2026",
     image: "n1-ai-controller",
     imageAlt: "N1 AI controller project image",
@@ -153,7 +153,7 @@ export const projects: Project[] = [
     wordmark: "kudusure",
     role: "Brand Designer",
     category: "Brand identity",
-    summary: "A brand identity built from one K and two colours.",
+    summary: "A brand identity built from a geometric K, a two-colour palette and rules for print, merchandise and screen.",
     year: "2026",
     image: "kudusure",
     imageAlt: "KUDUSURE project image",
@@ -312,7 +312,7 @@ export const disciplines: Discipline[] = [
 export const audiPage = {
   slug: "audi-e-tron-hmi",
   title: "Audi e-tron HMI",
-  lead: "A live EV cluster.",
+  lead: "A live EV instrument cluster.",
   meta: [
     { label: "Category", value: "Automotive HMI" },
     { label: "Scope", value: "Concept, motion and prototype" },
@@ -344,7 +344,7 @@ export const audiPage = {
 export const kudusurePage = {
   slug: "kudusure",
   title: "KUDUSURE",
-  lead: "A brand identity built from one K and two colours.",
+  lead: "A brand identity built from a geometric K, a two-colour palette and rules for print, merchandise and screen.",
   meta: [
     { label: "Category", value: "Brand identity" },
     { label: "Scope", value: "Brand identity and motion" },
