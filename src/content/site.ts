@@ -400,7 +400,7 @@ export const projectPageExtras: Record<string, {
   boards?: { src: string; alt: string; live?: string }[];
 }> = {
   "n1-ai-controller": {
-    scope: "Stage 1 industrial design",
+    scope: "AI controller device",
     sections: [
       { heading: "Brief", body: "N1 is a desk controller for AI agents. It should show which agent needs attention at a glance and let the user act on it from the desk, with one knob, six keys and a screen in a compact body that stays put with a single cable." },
       { heading: "Process", body: "The layout puts a knob with its own display, six keys and a side screen on a low aluminium body. The form was developed in 3D in brushed metal with soft edges, studied in profile and from above, and shown in a white variant. Engineering views break the device into layers: knob display and encoder, keys, screen, the machined body, the main board and the base, with every part dropping into the body from above. The underside is finished too, with four feet, hidden screws and the mark on the base." },
