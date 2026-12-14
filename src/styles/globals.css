@@ -431,7 +431,7 @@ button:focus-visible {
   letter-spacing: -0.04em;
 }
 .intro-bio {
-  flex: 0 1 400px;
+  flex: 0 1 500px; /* canvas 1797228814-1226: 25% wider */
   color: var(--fg);
   font-size: var(--text-bio);
   line-height: 1.55;
