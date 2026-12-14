@@ -427,7 +427,7 @@ export const projectPageExtras: Record<string, {
     ],
   },
   wetility: {
-    scope: "Design system, navigation and responsive site",
+    scope: "eCommerce Website",
     sections: [
       { heading: "Brief", body: "Design the Wetility website as a product: a mobile-first site where customers can understand and choose power and finance plans on the phone they will buy them on. It needed a design system that works in light and dark modes, a consistent icon set, and navigation that scales from the main site to its secondary sections." },
       { heading: "Process", body: "Work started with the design system. Colour, type and components were defined once and shown in light and dark modes, and the icon set was drawn on a single grid. Main and secondary navigation were structured around the product range. Key flows, including the wallet, the PACE MONO plan card and a one-tap power selector, were designed mobile first across five core screens, then carried to laptop from the same build." },
