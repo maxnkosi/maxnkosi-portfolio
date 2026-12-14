@@ -105,7 +105,7 @@ export const projects: Project[] = [
     tallBlur: true,
     role: "Product Designer",
     category: "Website case study",
-    summary: "Wetility", lead: "[ONE LINE ABOUT WETILITY]",
+    summary: "Wetility", lead: "A mobile-first eCommerce site where South African homes and small businesses choose and subscribe to Wetility solar and backup power systems.",
     year: "2025",
     image: "wetility",
     imageAlt: "Wetility project screen",
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     wordmark: "normol",
     role: "Product Designer",
     category: "3D product",
-    summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
+    summary: "A desk controller for AI agents, with one knob, six keys and a screen.",
     year: "2026",
     image: "n1-ai-controller",
     imageAlt: "N1 AI controller project image",
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     wordmark: "audi",
     role: "UX/UI Designer",
     category: "HMI design concept",
-    summary: "Audi e-tron HMI", lead: "[ONE LINE ABOUT AUDI ETRON]",
+    summary: "Audi e-tron HMI", lead: "A live EV instrument cluster.",
     year: "2023",
     image: "audi-etron",
     imageAlt: "Audi eTron project image",
@@ -153,7 +153,7 @@ export const projects: Project[] = [
     wordmark: "kudusure",
     role: "Brand Designer",
     category: "Brand identity",
-    summary: "[ONE LINE ABOUT KUDUSURE]",
+    summary: "A brand identity built from a geometric K, a two-colour palette and rules for print, merchandise and screen.",
     year: "2026",
     image: "kudusure",
     imageAlt: "KUDUSURE project image",
@@ -312,7 +312,7 @@ export const disciplines: Discipline[] = [
 export const audiPage = {
   slug: "audi-e-tron-hmi",
   title: "Audi e-tron HMI",
-  lead: "A live EV cluster, built in HTML.",
+  lead: "A live EV instrument cluster.",
   meta: [
     { label: "Category", value: "Automotive HMI" },
     { label: "Scope", value: "Concept, motion and prototype" },
@@ -334,9 +334,9 @@ export const audiPage = {
     { src: "/projects/audi/audi-etron-hud-09-warning-lamps.webp", alt: "Board: Every lamp, once. The cluster at rest with the full set of warning lamps lit." },
   ],
   sections: [
-    { heading: "Brief", body: "[THE BRIEF]" },
-    { heading: "Process", body: "[PROCESS NOTES]" },
-    { heading: "Outcome", body: "[OUTCOME]" },
+    { heading: "Brief", body: "An instrument cluster concept for an electric Audi e-tron: a driver display that shows only what the road needs, keeps one layout across the Sport, Comfort and Eco drive modes, and carries navigation, media and vehicle status next to the speed readout. It is meant to be read at a glance, over the steering wheel rim." },
+    { heading: "Process", body: "The cluster was designed as a live system, not a set of static screens. It runs live, so every state can be judged in motion: the start-up sequence from Wake to Self-check to Ready, the three drive modes sharing one face, and the full warning lamp set. Speed, power and mode respond to the pedals, so hierarchy and motion timing can be tested by driving the prototype. Each mode changes the colour and density of the information, never the structure." },
+    { heading: "Outcome", body: "A working, interactive EV cluster prototype. It covers the Wake, Self-check and Ready states, the Sport, Comfort and Eco modes, a navigation view with a street map between the dials, a media view with cover art and track progress, a Sport Mode view with G-force, battery and motor temperature, launch status and live power, and a complete warning lamp set. The cluster at the top of this page is the same prototype shown in the boards." },
   ],
 };
 
@@ -344,7 +344,7 @@ export const audiPage = {
 export const kudusurePage = {
   slug: "kudusure",
   title: "KUDUSURE",
-  lead: "A brand mark, built live in HTML.",
+  lead: "A brand identity built from a geometric K, a two-colour palette and rules for print, merchandise and screen.",
   meta: [
     { label: "Category", value: "Brand identity" },
     { label: "Scope", value: "Brand identity and motion" },
@@ -368,9 +368,9 @@ export const kudusurePage = {
     { src: "/projects/kudusure/kudusure-07-social.webp", alt: "Board 07 In the feed. Social posts that carry the K." },
   ],
   sections: [
-    { heading: "Brief", body: "[THE BRIEF]" },
-    { heading: "Process", body: "[PROCESS NOTES]" },
-    { heading: "Outcome", body: "[OUTCOME]" },
+    { heading: "Brief", body: "A brand identity for Kudusure: a mark, a colour palette and the way they apply across stationery, merchandise, signage and social media. The identity has to hold from a small embroidered patch to lettering on a wall." },
+    { heading: "Process", body: "The mark reduces the K to three geometric shapes: a square, a comma and a chevron. Built from simple shapes, it holds at any size. The palette pairs deep teal (#0C4651) with lime (#E6FF2A) for strong contrast in both directions, and works in either colourway. The identity was then developed outwards, from the mark and the colours to a letterhead and business cards, then caps, tumblers and a polo shirt, then lettering on a wall, an embroidered patch and social posts." },
+    { heading: "Outcome", body: "A complete identity system: the Kudusure lockup, the K mark, a two-colour palette with alternate colourways, and its applications across stationery, merchandise, signage and social media." },
   ],
 };
 
@@ -393,10 +393,19 @@ export const homeProjects = homeOrder
  *  [PROJECT IMAGES] box are dropped. Boards are 3840x2560, served as-is. */
 export const projectPageExtras: Record<string, {
   stage?: { src: string; title: string; css: string; pill: string; hint: string };
+  /** Scope line and Brief / Process / Outcome text for this page. */
+  scope?: string;
+  sections?: { heading: string; body: string }[];
   /** live: a same-origin 1920x1280 HTML board drawn over the webp poster (canvas 1797093388-779d). */
   boards?: { src: string; alt: string; live?: string }[];
 }> = {
   "n1-ai-controller": {
+    scope: "AI controller device",
+    sections: [
+      { heading: "Brief", body: "N1 is a desk controller for AI agents. It should show which agent needs attention at a glance and let the user act on it from the desk, with one knob, six keys and a screen in a compact body that stays put with a single cable." },
+      { heading: "Process", body: "The layout puts a knob with its own display, six keys and a side screen on a low aluminium body. The form was developed in 3D in brushed metal with soft edges, studied in profile and from above, and shown in a white variant. Engineering views break the device into layers: knob display and encoder, keys, screen, the machined body, the main board and the base, with every part dropping into the body from above. The underside is finished too, with four feet, hidden screws and the mark on the base." },
+      { heading: "Outcome", body: "A stage 1 industrial design for the N1: exterior form, materials and finish, a colour variant, a live 3D model, and exploded views showing the internal layout and assembly order." },
+    ],
     stage: {
       src: "/embeds/n1-live.html",
       title: "N1 AI controller, interactive model",
@@ -418,6 +427,12 @@ export const projectPageExtras: Record<string, {
     ],
   },
   wetility: {
+    scope: "eCommerce Website",
+    sections: [
+      { heading: "Brief", body: "Design the Wetility website as a product: a mobile-first site where customers can understand and choose power and finance plans on the phone they will buy them on. It needed a design system that works in light and dark modes, a consistent icon set, and navigation that scales from the main site to its secondary sections." },
+      { heading: "Process", body: "Work started with the design system. Colour, type and components were defined once and shown in light and dark modes, and the icon set was drawn on a single grid. Main and secondary navigation were structured around the product range. Key flows, including the wallet, the PACE MONO plan card and a one-tap power selector, were designed mobile first across five core screens, then carried to laptop from the same build." },
+      { heading: "Outcome", body: "A layered design system with light and dark modes, an icon set on one grid, main and secondary navigation, wallet and plan card components, a power selector, and a responsive site designed end to end for phone and laptop from a single build." },
+    ],
     boards: [
       { src: "/projects/wetility/wetility-01-wetility.webp", live: "/embeds/wetility/wetility-board-01-wetility.html", alt: "Board: Wetility, website case study, 2025. The design system in layers." },
       { src: "/projects/wetility/wetility-02-system.webp", live: "/embeds/wetility/wetility-board-02-system.html", alt: "Board: One system, two modes. Colour, type and components in light and dark." },
