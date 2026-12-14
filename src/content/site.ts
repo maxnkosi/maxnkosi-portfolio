@@ -128,7 +128,7 @@ export const projects: Project[] = [
     wordmark: "audi",
     role: "UX/UI Designer",
     category: "HMI design concept",
-    summary: "Audi e-tron HMI", lead: "A live EV instrument cluster, built in HTML.",
+    summary: "Audi e-tron HMI", lead: "A live EV instrument cluster.",
     year: "2023",
     image: "audi-etron",
     imageAlt: "Audi eTron project image",
@@ -312,7 +312,7 @@ export const disciplines: Discipline[] = [
 export const audiPage = {
   slug: "audi-e-tron-hmi",
   title: "Audi e-tron HMI",
-  lead: "A live EV cluster, built in HTML.",
+  lead: "A live EV cluster.",
   meta: [
     { label: "Category", value: "Automotive HMI" },
     { label: "Scope", value: "Concept, motion and prototype" },
@@ -335,8 +335,8 @@ export const audiPage = {
   ],
   sections: [
     { heading: "Brief", body: "An instrument cluster concept for an electric Audi e-tron: a driver display that shows only what the road needs, keeps one layout across the Sport, Comfort and Eco drive modes, and carries navigation, media and vehicle status next to the speed readout. It is meant to be read at a glance, over the steering wheel rim." },
-    { heading: "Process", body: "The cluster was designed as a live system, not a set of static screens. It is built in HTML, CSS and JavaScript, so every state can be judged in motion: the start-up sequence from Wake to Self-check to Ready, the three drive modes sharing one face, and the full warning lamp set. Speed, power and mode respond to the pedals, so hierarchy and motion timing can be tested by driving the prototype. Each mode changes the colour and density of the information, never the structure." },
-    { heading: "Outcome", body: "A working, interactive EV cluster prototype that runs in the browser. It covers the Wake, Self-check and Ready states, the Sport, Comfort and Eco modes, a navigation view with a street map between the dials, a media view with cover art and track progress, a Sport Mode view with G-force, battery and motor temperature, launch status and live power, and a complete warning lamp set. The cluster at the top of this page is the same prototype shown in the boards." },
+    { heading: "Process", body: "The cluster was designed as a live system, not a set of static screens. It runs live, so every state can be judged in motion: the start-up sequence from Wake to Self-check to Ready, the three drive modes sharing one face, and the full warning lamp set. Speed, power and mode respond to the pedals, so hierarchy and motion timing can be tested by driving the prototype. Each mode changes the colour and density of the information, never the structure." },
+    { heading: "Outcome", body: "A working, interactive EV cluster prototype. It covers the Wake, Self-check and Ready states, the Sport, Comfort and Eco modes, a navigation view with a street map between the dials, a media view with cover art and track progress, a Sport Mode view with G-force, battery and motor temperature, launch status and live power, and a complete warning lamp set. The cluster at the top of this page is the same prototype shown in the boards." },
   ],
 };
 
