@@ -1508,7 +1508,8 @@ a.button02{text-decoration:none}
 html{scrollbar-width:none}
 html::-webkit-scrollbar{display:none;width:0;height:0}
 .fsb{position:fixed;top:0;right:0;bottom:0;width:14px;z-index:90;touch-action:none;cursor:default}
-.fsb-thumb{position:absolute;top:0;right:3px;width:4px;background:#ff6a1a;transition:width .15s ease,background-color .15s ease}
+.fsb-thumb{position:absolute;top:0;right:3px;width:4px;background:#ff6a1a;opacity:0;transition:width .15s ease,background-color .15s ease,opacity .3s ease}
+.fsb[data-active="1"] .fsb-thumb,.fsb:hover .fsb-thumb,.fsb[data-drag="1"] .fsb-thumb{opacity:1}
 .fsb:hover .fsb-thumb,.fsb[data-drag="1"] .fsb-thumb{width:6px;right:2px;background:#ff8a45}
 @media (hover:none){.fsb{pointer-events:none}}
 @media (prefers-reduced-motion:reduce){.fsb-thumb{transition:none}}

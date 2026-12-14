@@ -34,11 +34,23 @@ export function FloatingScrollbar() {
       th.style.height = `${m.h}px`;
       th.style.transform = `translateY(${(window.scrollY / m.max) * m.room}px)`;
     };
+    // Max: the bar disappears when the page isn't scrolling. It shows while scrolling and for a
+    // moment after; it also stays while the pointer is over it or it is being dragged (CSS).
+    let hideTimer = 0;
+    const reveal = () => {
+      t.dataset.active = "1";
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => delete t.dataset.active, 900);
+    };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
+    const onScroll = () => {
+      reveal();
+      schedule();
+    };
     update();
-    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", schedule);
     const ro = new ResizeObserver(schedule);
     ro.observe(de);
@@ -74,7 +86,8 @@ export function FloatingScrollbar() {
     t.addEventListener("pointercancel", up);
     return () => {
       if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(hideTimer);
       window.removeEventListener("resize", schedule);
       ro.disconnect();
       t.removeEventListener("pointerdown", down);
