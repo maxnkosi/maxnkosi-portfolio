@@ -19,7 +19,7 @@ import {
 const CHIPS: [string, string][] = [
   ["all", "All"],
   ["engineering", "Brand design"],
-  ["systems", "Systems design"],
+  ["systems", "Interaction design"],
   ["prototyping", "Prototyping"],
   ["business", "Business design"],
   ["product", "Product design"],
