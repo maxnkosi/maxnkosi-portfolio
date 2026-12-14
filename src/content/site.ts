@@ -247,11 +247,11 @@ export const disciplines: Discipline[] = [
   },
   {
     slug: "systems-design",
-    drawing: "systems",
-    title: "Systems design",
+    drawing: "interaction",
+    title: "Interaction design",
     description:
-      "Systems design sets out how the parts of a product work together. It covers the services, data and rules behind the screens, and makes that structure clear enough to build and to change.",
-    practices: ["Service and data mapping", "Flows, states and edge cases", "Design systems and component rules"],
+      "Interaction design sets out how a product responds to the person using it. It covers states, gestures, feedback and motion timing, and makes each response clear enough to build and to test.",
+    practices: ["Flows, states and edge cases", "Gestures, feedback and motion timing", "Component states and interaction rules"],
     tools: [
       { icon: "figma", name: "Figma" },
       { icon: "notion", name: "Notion" },
@@ -435,7 +435,7 @@ export const projectPageExtras: Record<string, {
 // About page (canvas 1797061608-88da). Bracketed values are the canvas's placeholders.
 export const aboutPage = {
   rows: [
-    { label: "Disciplines", value: "Brand design, Systems design, Prototyping, Business design, Product design" },
+    { label: "Disciplines", value: "Brand design, Interaction design, Prototyping, Business design, Product design" },
     { label: "Location", value: "Johannesburg GP, South Africa" },
     // One role per line, then the years (canvas 1797122964-0d01).
     {
