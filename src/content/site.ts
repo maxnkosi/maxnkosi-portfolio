@@ -153,7 +153,7 @@ export const projects: Project[] = [
     wordmark: "kudusure",
     role: "Brand Designer",
     category: "Brand identity",
-    summary: "A brand mark, built live in HTML.",
+    summary: "A live, animated brand mark.",
     year: "2026",
     image: "kudusure",
     imageAlt: "KUDUSURE project image",
@@ -344,7 +344,7 @@ export const audiPage = {
 export const kudusurePage = {
   slug: "kudusure",
   title: "KUDUSURE",
-  lead: "A brand mark, built live in HTML.",
+  lead: "A live, animated brand mark.",
   meta: [
     { label: "Category", value: "Brand identity" },
     { label: "Scope", value: "Brand identity and motion" },
@@ -369,8 +369,8 @@ export const kudusurePage = {
   ],
   sections: [
     { heading: "Brief", body: "A brand identity for Kudusure: a mark, a colour palette and the way they apply across stationery, merchandise, signage and social media. The identity has to hold from a small embroidered patch to lettering on a wall, and to work in motion on screen as well as in print." },
-    { heading: "Process", body: "The mark reduces the K to three geometric shapes: a square, a comma and a chevron. Built from simple shapes, it scales cleanly and animates well. The palette pairs deep teal (#0C4651) with lime (#E6FF2A) for strong contrast in both directions. The mark was then built live in HTML so its motion and colourways could be tested in the browser, and the system was applied to a letterhead, business cards, caps, tumblers, a polo shirt, wall lettering, an embroidered patch and social posts." },
-    { heading: "Outcome", body: "A complete identity system: the Kudusure lockup, the K mark, a two-colour palette with alternate colourways, a live animated version of the mark that runs in HTML, and applications across stationery, merchandise, signage and social media." },
+    { heading: "Process", body: "The mark reduces the K to three geometric shapes: a square, a comma and a chevron. Built from simple shapes, it scales cleanly and animates well. The palette pairs deep teal (#0C4651) with lime (#E6FF2A) for strong contrast in both directions. The mark was then animated live so its motion and colourways could be tested, and the system was applied to a letterhead, business cards, caps, tumblers, a polo shirt, wall lettering, an embroidered patch and social posts." },
+    { heading: "Outcome", body: "A complete identity system: the Kudusure lockup, the K mark, a two-colour palette with alternate colourways, a live animated version of the mark, and applications across stationery, merchandise, signage and social media." },
   ],
 };
 
