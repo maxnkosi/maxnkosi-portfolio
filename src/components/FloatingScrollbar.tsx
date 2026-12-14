@@ -23,22 +23,30 @@ export function FloatingScrollbar() {
       const h = Math.max(40, (view / total) * view);
       return { view, total, h, room: view - h, max: total - view };
     };
-    const update = () => {
-      raf = 0;
-      const m = metrics();
+    // Layout reads (scrollHeight/clientHeight) happen only when the size changes, never per scroll
+    // frame; a scroll frame only writes one transform, so the bar adds no layout work while scrolling.
+    let m = metrics();
+    const measure = () => {
+      m = metrics();
       if (m.max <= 1) {
         t.style.display = "none";
         return;
       }
       t.style.display = "block";
       th.style.height = `${m.h}px`;
-      th.style.transform = `translateY(${(window.scrollY / m.max) * m.room}px)`;
+      move_();
     };
+    const move_ = () => {
+      raf = 0;
+      if (m.max <= 1) return;
+      th.style.transform = `translate3d(0,${(window.scrollY / m.max) * m.room}px,0)`;
+    };
+    const update = move_;
     // Max: the bar disappears when the page isn't scrolling. It shows while scrolling and for a
     // moment after; it also stays while the pointer is over it or it is being dragged (CSS).
     let hideTimer = 0;
     const reveal = () => {
-      t.dataset.active = "1";
+      if (t.dataset.active !== "1") t.dataset.active = "1";
       window.clearTimeout(hideTimer);
       hideTimer = window.setTimeout(() => delete t.dataset.active, 900);
     };
@@ -49,10 +57,10 @@ export function FloatingScrollbar() {
       reveal();
       schedule();
     };
-    update();
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", schedule);
-    const ro = new ResizeObserver(schedule);
+    window.addEventListener("resize", measure);
+    const ro = new ResizeObserver(measure);
     ro.observe(de);
     ro.observe(document.body);
 
@@ -88,7 +96,7 @@ export function FloatingScrollbar() {
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.clearTimeout(hideTimer);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", measure);
       ro.disconnect();
       t.removeEventListener("pointerdown", down);
       t.removeEventListener("pointermove", move);
