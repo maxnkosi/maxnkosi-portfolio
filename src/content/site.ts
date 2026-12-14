@@ -21,7 +21,7 @@ export const intro = {
 
 export const contact = {
   headline: "Let's make the next one.",
-  line: "Projects, collabs, talks: DMs open.",
+  line: "Let's talk.",
   links: [
     { label: "Instagram", href: "https://www.instagram.com/maxnkosi_" },
     { label: "TikTok", href: "https://www.tiktok.com/@maxnkosi_" },
@@ -33,7 +33,7 @@ export const contact = {
 /** The contact page (/contact). Rows are label, value and optional link. */
 export const contactPage = {
   headline: "Let's make the next one.",
-  line: "Projects, collabs, talks: DMs open.",
+  line: "Let's talk.",
   rows: [
     { label: "Email", value: "max@maxnkosi.com", href: "mailto:max@maxnkosi.com" },
     { label: "Phone", value: "060 613 8179", href: "tel:+27606138179" },
