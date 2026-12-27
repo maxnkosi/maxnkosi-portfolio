@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: Props) {
   const extra = projectPageExtras[slug] ?? {};
   const meta = [
     { label: "Category", value: p.category ?? "[PROJECT CATEGORY]" },
-    { label: "Scope", value: "[SCOPE]" },
+    { label: "Scope", value: extra.scope ?? "[SCOPE]" },
     { label: "Role", value: p.role },
     { label: "Year", value: p.year },
   ];
@@ -105,7 +105,7 @@ export default async function ProjectPage({ params }: Props) {
         </>
       )}
       <div className="psecs">
-        {projectPageSections.map((s) => (
+        {(extra.sections ?? projectPageSections).map((s) => (
           <div key={s.heading}>
             <h2>{s.heading}</h2>
             <p>{s.body}</p>
