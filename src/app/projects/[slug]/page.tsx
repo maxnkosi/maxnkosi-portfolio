@@ -38,34 +38,56 @@ export default async function ProjectPage({ params }: Props) {
     { label: "Role", value: p.role },
     { label: "Year", value: p.year },
   ];
+  const top = (
+    <div className="dtop">
+      <Logo href="/" />
+      <div className="dtr">
+        <BackLink />
+        <MenuButton />
+      </div>
+    </div>
+  );
+  const title = (
+    <div>
+      <h1>{p.name}</h1>
+      <p className="plead">{p.lead ?? p.summary}</p>
+    </div>
+  );
+  const metaList = (
+    <ul className="pmeta">
+      {meta.map((m) => (
+        <li key={m.label}>
+          <span>{m.label}</span>
+          <span>{m.value}</span>
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <main id="main" className="dpage ppage pgen" data-d={slug}>
-      <div className="dtop">
-        <Logo href="/" />
-        <div className="dtr">
-          <BackLink />
-          <MenuButton />
-        </div>
-      </div>
-      <div className="phead">
-        <div>
-          <h1>{p.name}</h1>
-          <p className="plead">{p.lead ?? p.summary}</p>
-        </div>
-        <ul className="pmeta">
-          {meta.map((m) => (
-            <li key={m.label}>
-              <span>{m.label}</span>
-              <span>{m.value}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      {extra.stage && (
-        <div>
-          <LiveStage src={extra.stage.src} title={extra.stage.title} css={extra.stage.css} pill={extra.stage.pill} ratio={extra.stage.ratio} />
-          <p className="phint">{extra.stage.hint}</p>
-        </div>
+      {extra.stage?.hero ? (
+        <>
+          <div className="phero">
+            <LiveStage src={extra.stage.src} title={extra.stage.title} css={extra.stage.css} pill={extra.stage.pill} />
+            {top}
+            {title}
+          </div>
+          {metaList}
+        </>
+      ) : (
+        <>
+          {top}
+          <div className="phead">
+            {title}
+            {metaList}
+          </div>
+          {extra.stage && (
+            <div>
+              <LiveStage src={extra.stage.src} title={extra.stage.title} css={extra.stage.css} pill={extra.stage.pill} />
+              {extra.stage.hint && <p className="phint">{extra.stage.hint}</p>}
+            </div>
+          )}
+        </>
       )}
       {extra.boards ? (
         <div className="pgal pboards">

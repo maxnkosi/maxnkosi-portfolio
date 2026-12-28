@@ -408,8 +408,9 @@ export const homeProjects = homeOrder
 /** Extras for generic project pages (canvas 1797092859-ce0c). With boards, the cover and the
  *  [PROJECT IMAGES] box are dropped. Boards are 3840x2560, served as-is. */
 export const projectPageExtras: Record<string, {
-  /** ratio: the stage's CSS aspect-ratio when it isn't 16:9. pill: left out when the embed has its own Play button. */
-  stage?: { src: string; title: string; css: string; pill?: string; hint: string; ratio?: string };
+  /** hero: full width behind the navigation and title (2560x1080 loop) instead of a 16:9 stage under them.
+   *  pill: left out when the embed has its own Play button. */
+  stage?: { src: string; title: string; css: string; pill?: string; hint?: string; hero?: boolean };
   /** Scope line and Brief / Process / Outcome text for this page. */
   scope?: string;
   sections?: { heading: string; body: string }[];
@@ -447,10 +448,9 @@ export const projectPageExtras: Record<string, {
     stage: {
       src: "/embeds/alta-live.html",
       title: "ALTA at speed on the sea, day and night loops",
-      ratio: "2560 / 1080",
-      // The stage is the video's own shape, so the whole picture shows. The hint sits under the stage instead.
-      css: ".stage{max-width:none!important;height:100%;aspect-ratio:auto!important}video{object-fit:contain!important}.hint{display:none}",
-      hint: "Play or pause the loop, and switch between Day and Night. With the video selected, Space plays or pauses, D is day and N is night.",
+      hero: true,
+      // The hero box is the video's own shape, so the whole picture shows. Phones get a taller crop centred on the craft.
+      css: ".stage{max-width:none!important;height:100%;aspect-ratio:auto!important}video{object-fit:cover!important}.hint,#big{display:none!important}.bar{left:clamp(20px,5vw,56px);bottom:clamp(20px,3vw,40px);gap:8px}button{font-size:13px;padding:0 16px;min-height:36px}#msg{right:clamp(20px,5vw,56px);bottom:clamp(20px,3vw,40px)}.stage::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,16,28,.66),rgba(4,16,28,0) min(170px,40%)),linear-gradient(90deg,rgba(4,16,28,.68) 24%,rgba(4,16,28,0) 54%)}@media(max-width:860px){video{object-position:92% 50%}.stage::after{background:linear-gradient(180deg,rgba(4,16,28,.66),rgba(4,16,28,0) min(170px,40%))}}",
     },
     boards: [
       { src: "/projects/alta-submersible/alta-submersible-01-main.webp", alt: "Board: ALTA. The ALTA logo over the craft at speed on the sea, seen from above.", height: 1620 },
