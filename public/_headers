@@ -22,6 +22,8 @@
 
 # Project boards, shader stills, the About photo and card logos: static files,
 # replaced only by a new filename or a redeploy; refresh weekly.
+/projects/alta-submersible/*
+  Cache-Control: public, max-age=604800
 /projects/audi/*
   Cache-Control: public, max-age=604800
 /projects/kudusure/*

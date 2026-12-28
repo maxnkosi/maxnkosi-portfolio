@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { MenuButton } from "@/components/Menu";
 import { LiveBoard } from "@/components/LiveBoard";
 import { LiveStage } from "@/components/LiveStage";
+import { designSvg } from "@/lib/design";
 import { ProjectImage } from "@/components/ProjectImage";
 import { projectPageExtras, projectPageSections, projects, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -34,38 +35,62 @@ export default async function ProjectPage({ params }: Props) {
   const extra = projectPageExtras[slug] ?? {};
   const meta = [
     { label: "Category", value: p.category ?? "[PROJECT CATEGORY]" },
-    { label: "Scope", value: "[SCOPE]" },
+    { label: "Scope", value: extra.scope ?? "[SCOPE]" },
     { label: "Role", value: p.role },
     { label: "Year", value: p.year },
   ];
+  const top = (
+    <div className="dtop">
+      <Logo href="/" />
+      <div className="dtr">
+        <BackLink />
+        <MenuButton />
+      </div>
+    </div>
+  );
+  const title = (
+    <div>
+      <h1>{p.name}</h1>
+      <p className="plead">{p.lead ?? p.summary}</p>
+    </div>
+  );
+  const metaList = (
+    <ul className="pmeta">
+      {meta.map((m) => (
+        <li key={m.label}>
+          <span>{m.label}</span>
+          <span>{m.value}</span>
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <main id="main" className="dpage ppage pgen" data-d={slug}>
-      <div className="dtop">
-        <Logo href="/" />
-        <div className="dtr">
-          <BackLink />
-          <MenuButton />
-        </div>
-      </div>
-      <div className="phead">
-        <div>
-          <h1>{p.name}</h1>
-          <p className="plead">{p.lead ?? p.summary}</p>
-        </div>
-        <ul className="pmeta">
-          {meta.map((m) => (
-            <li key={m.label}>
-              <span>{m.label}</span>
-              <span>{m.value}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      {extra.stage && (
-        <div>
+      {extra.stage?.hero ? (
+        <div className="phero">
           <LiveStage src={extra.stage.src} title={extra.stage.title} css={extra.stage.css} pill={extra.stage.pill} />
-          <p className="phint">{extra.stage.hint}</p>
+          {top}
+          <div>
+            <h1 className="pmark" aria-label={p.name} dangerouslySetInnerHTML={{ __html: designSvg("brand", extra.stage.hero.wordmark) }} />
+            <p className="pline">{extra.stage.hero.line}</p>
+            <p className="plead">{p.lead ?? p.summary}</p>
+            {metaList}
+          </div>
         </div>
+      ) : (
+        <>
+          {top}
+          <div className="phead">
+            {title}
+            {metaList}
+          </div>
+          {extra.stage && (
+            <div>
+              <LiveStage src={extra.stage.src} title={extra.stage.title} css={extra.stage.css} pill={extra.stage.pill} />
+              {extra.stage.hint && <p className="phint">{extra.stage.hint}</p>}
+            </div>
+          )}
+        </>
       )}
       {extra.boards ? (
         <div className="pgal pboards">
@@ -75,7 +100,7 @@ export default async function ProjectPage({ params }: Props) {
             <figure className="pwide" key={b.src}>
               {/* The original board stays the largest candidate; smaller copies serve phones (src/lib/boards.ts). */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={b.src} srcSet={boardSrcSet(b.src)} sizes={BOARD_SIZES} alt={b.alt} width={3840} height={2560} loading="lazy" decoding="async" />
+              <img src={b.src} srcSet={boardSrcSet(b.src)} sizes={BOARD_SIZES} alt={b.alt} width={3840} height={b.height ?? 2560} loading="lazy" decoding="async" />
             </figure>
           ))}
         </div>
@@ -105,7 +130,7 @@ export default async function ProjectPage({ params }: Props) {
         </>
       )}
       <div className="psecs">
-        {projectPageSections.map((s) => (
+        {(extra.sections ?? projectPageSections).map((s) => (
           <div key={s.heading}>
             <h2>{s.heading}</h2>
             <p>{s.body}</p>

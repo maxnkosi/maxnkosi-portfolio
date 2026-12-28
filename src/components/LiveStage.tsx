@@ -8,7 +8,7 @@ import { usePauseOffscreen } from "@/lib/pauseFrame";
  * gets the page's CSS, shows the pill until the first press inside, and lets the wheel scroll the
  * page unless the pointer is over the knob (then the wheel turns it; canvas 1797148757-c1ec).
  */
-export function LiveStage({ src, title, css, pill }: { src: string; title: string; css: string; pill: string }) {
+export function LiveStage({ src, title, css, pill }: { src: string; title: string; css: string; pill?: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
   usePauseOffscreen(ref);
   const [ready, setReady] = useState(false);
@@ -58,10 +58,12 @@ export function LiveStage({ src, title, css, pill }: { src: string; title: strin
   return (
     <div className="pstage n1stage">
       <iframe ref={ref} src={src} title={title} className={ready ? "is-ready" : undefined} onLoad={onReady} />
-      <div className="ptry" aria-hidden="true">
-        <span className="ptdot" />
-        {pill}
-      </div>
+      {pill && (
+        <div className="ptry" aria-hidden="true">
+          <span className="ptdot" />
+          {pill}
+        </div>
+      )}
     </div>
   );
 }
