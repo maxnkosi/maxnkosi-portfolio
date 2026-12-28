@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: Props) {
   const extra = projectPageExtras[slug] ?? {};
   const meta = [
     { label: "Category", value: p.category ?? "[PROJECT CATEGORY]" },
-    { label: "Scope", value: "[SCOPE]" },
+    { label: "Scope", value: extra.scope ?? "[SCOPE]" },
     { label: "Role", value: p.role },
     { label: "Year", value: p.year },
   ];
@@ -63,7 +63,7 @@ export default async function ProjectPage({ params }: Props) {
       </div>
       {extra.stage && (
         <div>
-          <LiveStage src={extra.stage.src} title={extra.stage.title} css={extra.stage.css} pill={extra.stage.pill} />
+          <LiveStage src={extra.stage.src} title={extra.stage.title} css={extra.stage.css} pill={extra.stage.pill} ratio={extra.stage.ratio} />
           <p className="phint">{extra.stage.hint}</p>
         </div>
       )}
@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: Props) {
             <figure className="pwide" key={b.src}>
               {/* The original board stays the largest candidate; smaller copies serve phones (src/lib/boards.ts). */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={b.src} srcSet={boardSrcSet(b.src)} sizes={BOARD_SIZES} alt={b.alt} width={3840} height={2560} loading="lazy" decoding="async" />
+              <img src={b.src} srcSet={boardSrcSet(b.src)} sizes={BOARD_SIZES} alt={b.alt} width={3840} height={b.height ?? 2560} loading="lazy" decoding="async" />
             </figure>
           ))}
         </div>
@@ -105,7 +105,7 @@ export default async function ProjectPage({ params }: Props) {
         </>
       )}
       <div className="psecs">
-        {projectPageSections.map((s) => (
+        {(extra.sections ?? projectPageSections).map((s) => (
           <div key={s.heading}>
             <h2>{s.heading}</h2>
             <p>{s.body}</p>
