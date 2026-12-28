@@ -1463,13 +1463,16 @@ article.card[data-soon]>.soon-pill,.drc[data-soon] .drci>.soon-pill{position:abs
 /* N1 live stage: the model fills the stage at its own size, no scaling */
 .ppage .n1stage iframe{width:100%;height:100%;right:0;bottom:0;transform:none}
 /* Project hero: the loop sits full width behind the navigation and title. */
-.ppage .phero{position:relative;box-sizing:border-box;aspect-ratio:2560/1080;margin:calc(-1 * var(--pad-top)) calc(-1 * var(--pad-x)) 0;padding:var(--pad-top) var(--pad-x) calc(clamp(20px,3vw,40px) + 64px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:#14283c;--dim:rgba(255,255,255,.84)}
+.ppage .phero{position:relative;box-sizing:border-box;aspect-ratio:2560/1080;margin:calc(-1 * var(--pad-top)) calc(-1 * var(--pad-x)) 0;padding:var(--pad-top) var(--pad-x) clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:#14283c;--dim:rgba(255,255,255,.84)}
 .ppage .phero>*{position:relative;z-index:1}
 .ppage .phero>:last-child{pointer-events:none}
-@media (min-width:861px){.ppage .phero .plead{max-width:min(44ch,32vw)}}
-.ppage .phero>.pstage{position:absolute;inset:0;z-index:0;height:100%;aspect-ratio:auto;background:none}
-.ppage .phero+.pmeta{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:860px){.ppage .phero{aspect-ratio:auto;padding-bottom:0}.ppage .phero::before{content:"";order:1;height:calc(min(125vw,560px) - var(--pad-top) - 88px)}.ppage .phero>:last-child{order:2}.ppage .phero>.pstage{bottom:auto;height:min(125vw,560px)}.ppage .phero{background:none}.ppage .phero+.pmeta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:861px){.ppage .phero .plead{max-width:min(44ch,32vw)}.ppage .phero .pmeta{max-width:min(560px,40vw)}}
+.ppage .phero>.pstage{position:absolute;inset:0;z-index:0;height:100%;aspect-ratio:auto;background:#14283c}
+.ppage .phero .pmark{line-height:0}.ppage .phero .pmark svg{height:clamp(40px,3.7vw,80px)!important}
+.ppage .phero .pline{margin:clamp(14px,1.3vw,22px) 0 0;font-size:clamp(16px,1.3vw,20px);line-height:1.4}
+.ppage .phero .plead{margin-top:10px}
+.ppage .phero .pmeta{margin-top:clamp(20px,2.2vw,32px);max-width:560px;--rule:rgba(255,255,255,.3)}
+@media (max-width:860px){.ppage .phero{aspect-ratio:auto;padding-bottom:0}.ppage .phero::before{content:"";order:1;height:calc(min(125vw,560px) - var(--pad-top) - 88px)}.ppage .phero>:last-child{order:2}.ppage .phero>.pstage{bottom:auto;height:min(125vw,560px)}.ppage .phero{background:none}.ppage .phero .pmeta{max-width:none;--rule:rgba(255,255,255,.14)}}
 
 /* Wetility project page is white in both themes (canvas 1797093183-f543) */
 .ppage[data-d="wetility"]{background:#fff;color:#111;--fg:#111;--dim:rgba(17,17,17,.6);--rule:rgba(17,17,17,.12);--card:#f2f2f2;color-scheme:light}

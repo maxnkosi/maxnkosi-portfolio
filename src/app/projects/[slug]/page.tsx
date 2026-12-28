@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { MenuButton } from "@/components/Menu";
 import { LiveBoard } from "@/components/LiveBoard";
 import { LiveStage } from "@/components/LiveStage";
+import { designSvg } from "@/lib/design";
 import { ProjectImage } from "@/components/ProjectImage";
 import { projectPageExtras, projectPageSections, projects, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -66,14 +67,16 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <main id="main" className="dpage ppage pgen" data-d={slug}>
       {extra.stage?.hero ? (
-        <>
-          <div className="phero">
-            <LiveStage src={extra.stage.src} title={extra.stage.title} css={extra.stage.css} pill={extra.stage.pill} />
-            {top}
-            {title}
+        <div className="phero">
+          <LiveStage src={extra.stage.src} title={extra.stage.title} css={extra.stage.css} pill={extra.stage.pill} />
+          {top}
+          <div>
+            <h1 className="pmark" aria-label={p.name} dangerouslySetInnerHTML={{ __html: designSvg("brand", extra.stage.hero.wordmark) }} />
+            <p className="pline">{extra.stage.hero.line}</p>
+            <p className="plead">{p.lead ?? p.summary}</p>
+            {metaList}
           </div>
-          {metaList}
-        </>
+        </div>
       ) : (
         <>
           {top}

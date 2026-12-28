@@ -44,6 +44,7 @@ function toggle(){playing?stop():go()}
 function show(v){if(v===cur)return;const o=cur;const t=o.currentTime;o.pause();o.classList.remove('on');v.classList.add('on');try{v.currentTime=t%(v.duration||t+1)}catch(e){}cur=v;bd.setAttribute('aria-pressed',v===day);bn.setAttribute('aria-pressed',v===night);if(playing)go()}
 play.onclick=toggle;big.onclick=go;bd.onclick=()=>show(day);bn.onclick=()=>show(night);
 addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&e.key===' ')return;if(e.key===' '){e.preventDefault();toggle()}if(e.key==='d'||e.key==='D')show(day);if(e.key==='n'||e.key==='N')show(night)});
+$('s').onclick=e=>{if(e.target.tagName!=='BUTTON')toggle()};
 ui();if(!reduce)go();
 // Pause while scrolled out of view, and carry on when back.
 let held=false;

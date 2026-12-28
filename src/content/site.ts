@@ -408,9 +408,9 @@ export const homeProjects = homeOrder
 /** Extras for generic project pages (canvas 1797092859-ce0c). With boards, the cover and the
  *  [PROJECT IMAGES] box are dropped. Boards are 3840x2560, served as-is. */
 export const projectPageExtras: Record<string, {
-  /** hero: full width behind the navigation and title (2560x1080 loop) instead of a 16:9 stage under them.
+  /** hero: full width behind the navigation, wordmark, line and details (2560x1080 loop) instead of a 16:9 stage under them.
    *  pill: left out when the embed has its own Play button. */
-  stage?: { src: string; title: string; css: string; pill?: string; hint?: string; hero?: boolean };
+  stage?: { src: string; title: string; css: string; pill?: string; hint?: string; hero?: { wordmark: string; line: string } };
   /** Scope line and Brief / Process / Outcome text for this page. */
   scope?: string;
   sections?: { heading: string; body: string }[];
@@ -443,38 +443,28 @@ export const projectPageExtras: Record<string, {
     sections: [
       { heading: "Brief", body: "ALTA is a self-initiated concept, not commissioned work. The starting point was a coastal environmental monitoring vehicle shaped like a manta ray. The brief then moved to a fast, uncrewed craft that can float, dive and run at speed, with a seamless exterior that is still serviceable. It had to look deliberate and technical, with hatches, latches and markings that read as a real product." },
       { heading: "Process", body: "The first version was a winged surface craft with folding foils. It was set aside for a second version with no wings, fully submersible and floating at low speed, with a wide delta hull and twin water jets in place of propellers. The hull edges stay curved, tapering and continuous, with full-width hatches and visible fasteners. A rejected first set of marks was redrawn on one grid, with a single stroke width, 0, 45 and 90 degree angles only, and hazard plates in yellow or white. Eleven liveries were then tested, and matte black Stealth and Sand were applied to the full model." },
-      { heading: "Outcome", body: "A complete digital model of the second version: a 14 by 10 metre delta submersible with detailed exterior, engine bays, jets and hatch hardware, and a system of marks and eleven liveries. It is shown in studio, sea and underwater renders and as a looping animation. Nothing has been built. Early flow simulations put drag above the first paper estimate, so performance figures remain open." },
+      { heading: "Outcome", body: "A complete digital model of the second version: a 14 by 10 metre delta submersible with detailed exterior, engine bays, jets and hatch hardware, and a system of marks and eleven liveries. It is shown in studio and sea renders and as a looping animation. Nothing has been built. Early flow simulations put drag above the first paper estimate, so performance figures remain open." },
     ],
     stage: {
       src: "/embeds/alta-live.html",
       title: "ALTA at speed on the sea, day and night loops",
-      hero: true,
+      hero: { wordmark: "alta", line: "Uncrewed submersible concept. 2026." },
       // The hero box is the video's own shape, so the whole picture shows. Phones get a taller crop centred on the craft.
-      css: ".stage{max-width:none!important;height:100%;aspect-ratio:auto!important}video{object-fit:cover!important}.hint,#big{display:none!important}.bar{left:clamp(20px,5vw,56px);bottom:clamp(20px,3vw,40px);gap:8px}button{font-size:13px;padding:0 16px;min-height:36px}#msg{right:clamp(20px,5vw,56px);bottom:clamp(20px,3vw,40px)}.stage::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,16,28,.66),rgba(4,16,28,0) min(170px,40%)),linear-gradient(90deg,rgba(4,16,28,.68) 24%,rgba(4,16,28,0) 54%)}@media(max-width:860px){video{object-position:92% 50%}.stage::after{background:linear-gradient(180deg,rgba(4,16,28,.66),rgba(4,16,28,0) min(170px,40%))}}",
+      css: ".stage{max-width:none!important;height:100%;aspect-ratio:auto!important}video{object-fit:cover!important}.hint,#big,.bar{display:none!important}#msg{right:clamp(20px,5vw,56px);bottom:clamp(20px,3vw,40px)}.stage::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,16,28,.66),rgba(4,16,28,0) min(170px,40%)),linear-gradient(90deg,rgba(4,16,28,.7) 28%,rgba(4,16,28,0) 58%)}@media(max-width:860px){video{object-position:92% 50%}.stage::after{background:linear-gradient(180deg,rgba(4,16,28,.66),rgba(4,16,28,0) min(170px,40%))}}",
     },
     boards: [
-      { src: "/projects/alta-submersible/alta-submersible-01-main.webp", alt: "Board: ALTA. The ALTA logo over the craft at speed on the sea, seen from above.", height: 1620 },
       { src: "/projects/alta-submersible/alta-submersible-02-whole-craft.webp", alt: "Board: Whole craft. Manual-style drawing of the whole craft from the rear three-quarter." },
       { src: "/projects/alta-submersible/alta-submersible-03-exploded.webp", alt: "Board: Exploded assembly. Exploded manual-style drawing of the craft." },
       { src: "/projects/alta-submersible/alta-submersible-04-half-section.webp", alt: "Board: Half section. Render of the craft cut away to show the interior." },
       { src: "/projects/alta-submersible/alta-submersible-05-half-section-drawn.webp", alt: "Board: Half section, drawn. Manual-style drawing of the half cutaway." },
       { src: "/projects/alta-submersible/alta-submersible-06-marks.webp", alt: "Board: Livery marks. Two tall close renders of white marks on the matte black skin, one beside an engine bay and one with a high-voltage plate." },
-      { src: "/projects/alta-submersible/alta-submersible-07-plates.webp", alt: "Board: Information plates. Close render of the spec plate and a warning plate on the stern." },
       { src: "/projects/alta-submersible/alta-submersible-08-hatches.webp", alt: "Board: Hatch hardware. Three tall renders side by side: a hatch and latch, a flush latch plate, and the information plates on the hull." },
-      { src: "/projects/alta-submersible/alta-submersible-09-jets.webp", alt: "Board: Twin water jets. Two tall renders of the twin water jets at the stern, one close and one straight from behind." },
       { src: "/projects/alta-submersible/alta-submersible-10-fins.webp", alt: "Board: Jets and tail fins. Two tall renders of a water jet, tail fin and rear deck." },
       { src: "/projects/alta-submersible/alta-submersible-11-engines.webp", alt: "Board: Engine bays. Two tall renders of an engine bay seen through its glass cover, one from above and one from the side." },
       { src: "/projects/alta-submersible/alta-submersible-12-engine-bay.webp", alt: "Board: Engine bay, from above. Top view of the engine bays and the central spine." },
       { src: "/projects/alta-submersible/alta-submersible-13-studio-views.webp", alt: "Board: Studio views. Three tall studio renders of the craft: rear three-quarter, from above and from behind." },
-      { src: "/projects/alta-submersible/alta-submersible-14-sim-pressure.webp", alt: "Board: Hull pressure and wake. Simulated hull pressure and stern wake speed at 18 knots." },
-      { src: "/projects/alta-submersible/alta-submersible-15-sim-speed.webp", alt: "Board: Water speed at 18 knots. Simulated water speed along the centreline at 18 knots." },
       { src: "/projects/alta-submersible/alta-submersible-16-afloat.webp", alt: "Board: Afloat. Render of the craft floating on the sea surface." },
-      { src: "/projects/alta-submersible/alta-submersible-17-held-low.webp", alt: "Board: Low in the water. Two tall renders of the craft low on the sea surface, seen from above." },
-      { src: "/projects/alta-submersible/alta-submersible-18-below.webp", alt: "Board: Just below the surface. Top view of the craft just below the surface." },
-      { src: "/projects/alta-submersible/alta-submersible-19-submerged.webp", alt: "Board: Submerged. Side view of the craft under water with bubbles rising." },
       { src: "/projects/alta-submersible/alta-submersible-20-top-view.webp", alt: "Board: Top view. Top view of the craft on a yellow-marked pad." },
-      { src: "/projects/alta-submersible/alta-submersible-21-night.webp", alt: "Board: Night. The craft at speed at night." },
-      { src: "/projects/alta-submersible/alta-submersible-22-dark-scenes.webp", alt: "Board: Dark scenes. Three tall renders: the craft from above on black, a light shaft under water, and the stern at night." },
       { src: "/projects/alta-submersible/alta-submersible-23-mark-system.webp", alt: "Board: Mark system. Information tags, hazard plates and the four brand colours." },
       { src: "/projects/alta-submersible/alta-submersible-24-liveries.webp", alt: "Board: Eleven liveries. Eleven liveries of the craft seen from above on a light ground." },
       { src: "/projects/alta-submersible/alta-submersible-25-sand.webp", alt: "Board: Sand livery. Render of the Sand livery on a tiled floor." },
