@@ -3,13 +3,13 @@ import { BackLink } from "@/components/BackLink";
 import { Logo } from "@/components/Logo";
 import { MenuButton } from "@/components/Menu";
 import { ShaderBand } from "@/components/ShaderBand";
-import { aboutPage, disciplines, intro, site } from "@/content/site";
+import { aboutDescription, aboutPage, disciplines, intro, site } from "@/content/site";
 import { designSvg } from "@/lib/design";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: `About, ${site.name}`,
-  description: intro.bio,
+  description: aboutDescription,
   path: "/about",
 });
 

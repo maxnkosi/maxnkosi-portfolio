@@ -16,7 +16,7 @@ export const site = {
 
 export const intro = {
   headline: "Design Generalist.",
-  bio: "Max Nkosi is a design generalist living in Johannesburg. For ten years he has moved between product, interface and brand work, because what matters to him is whether something works for the person using it, not which discipline it belongs to. He thinks by making: sketch, build, test, repeat.",
+  bio: "I'm a design generalist living in Johannesburg. For ten years I've moved between product, interface and brand work, because what matters to me is whether something works for the person using it, not which discipline it belongs to. I think by making: sketch, build, test, repeat.",
 } as const;
 
 export const contact = {
@@ -46,9 +46,13 @@ export const contactPage = {
   ] as { label: string; value: string; href?: string }[],
 } as const;
 
-/** Meta description for the home page (the first sentence of the bio). */
+/** Meta description for the home page. */
 export const homeDescription =
   "Max Nkosi is a design generalist in Johannesburg.";
+
+/** Meta description for the About page: third person, so search results name Max (the bio on the page is first person). */
+export const aboutDescription =
+  "Max Nkosi is a design generalist living in Johannesburg. For ten years he has moved between product, interface and brand work, because what matters to him is whether something works for the person using it, not which discipline it belongs to. He thinks by making: sketch, build, test, repeat.";
 
 // ---------------------------------------------------------------------------
 // Projects: the work grid, two per row. See README "Adding a project".
