@@ -116,7 +116,7 @@ export const projects: Project[] = [
     slug: "n1-ai-controller", href: "/projects/n1-ai-controller", name: "N1 AI controller", cats: ["product"],
     wordmark: "normol",
     role: "Product Designer",
-    category: "3D product",
+    category: "Product design",
     summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
     year: "2026",
     image: "n1-ai-controller",
@@ -197,7 +197,7 @@ export const projects: Project[] = [
   {
     name: "AC Wines", cats: ["product"],
     role: "Product Designer",
-    category: "3D product",
+    category: "Product design",
     summary: "AC Wines", lead: "[ONE LINE ABOUT AC WINES]",
     year: "2022",
     image: "ac-wines",
