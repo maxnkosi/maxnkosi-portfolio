@@ -255,8 +255,8 @@ export const disciplines: Discipline[] = [
     heroDrawing: "brand-sheet",
     title: "Brand design",
     description:
-      "Engineering turns a design into something that works. It covers how the parts are built, how they fit together and how the result is tested against the brief.",
-    practices: ["Feasibility and constraints", "Build and assembly", "Testing against the brief"],
+      "Identity systems built to outlast the launch, backed by ten years across product, interface and brand. Mark, colour, type and motion are defined as rules and design tokens, so the brand stays consistent from signage to software. New products, channels and screens plug into the same system.",
+    practices: ["Identity systems with motion built in", "Design tokens shared by brand and product", "Guidelines that scale to new products and teams"],
     tools: [
       { icon: "affinity", name: "Affinity" },
       { icon: "figma", name: "Figma family" },
