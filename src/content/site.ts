@@ -16,7 +16,7 @@ export const site = {
 
 export const intro = {
   headline: "Design Generalist.",
-  bio: "Max Nkosi is a design generalist living in Johannesburg. For ten years he has moved between product, interface and brand work, because what matters to him is whether something works for the person using it, not which discipline it belongs to. He thinks by making: sketch, build, test, repeat.",
+  bio: "I'm a design generalist living in Johannesburg. For ten years I've moved between product, interface and brand work, because what matters to me is whether something works for the person using it, not which discipline it belongs to. I think by making: sketch, build, test, repeat.",
 } as const;
 
 export const contact = {
@@ -46,9 +46,13 @@ export const contactPage = {
   ] as { label: string; value: string; href?: string }[],
 } as const;
 
-/** Meta description for the home page (the first sentence of the bio). */
+/** Meta description for the home page. */
 export const homeDescription =
   "Max Nkosi is a design generalist in Johannesburg.";
+
+/** Meta description for the About page: third person, so search results name Max (the bio on the page is first person). */
+export const aboutDescription =
+  "Max Nkosi is a design generalist living in Johannesburg. For ten years he has moved between product, interface and brand work, because what matters to him is whether something works for the person using it, not which discipline it belongs to. He thinks by making: sketch, build, test, repeat.";
 
 // ---------------------------------------------------------------------------
 // Projects: the work grid, two per row. See README "Adding a project".
@@ -116,7 +120,7 @@ export const projects: Project[] = [
     slug: "n1-ai-controller", href: "/projects/n1-ai-controller", name: "N1 AI controller", cats: ["product"],
     wordmark: "normol",
     role: "Product Designer",
-    category: "3D product",
+    category: "Product design",
     summary: "[ONE LINE ABOUT N1 AI CONTROLLER]",
     year: "2026",
     image: "n1-ai-controller",
@@ -197,7 +201,7 @@ export const projects: Project[] = [
   {
     name: "AC Wines", cats: ["product"],
     role: "Product Designer",
-    category: "3D product",
+    category: "Product design",
     summary: "AC Wines", lead: "[ONE LINE ABOUT AC WINES]",
     year: "2022",
     image: "ac-wines",
@@ -251,13 +255,16 @@ export const disciplines: Discipline[] = [
     heroDrawing: "brand-sheet",
     title: "Brand design",
     description:
-      "Engineering turns a design into something that works. It covers how the parts are built, how they fit together and how the result is tested against the brief.",
-    practices: ["Feasibility and constraints", "Build and assembly", "Testing against the brief"],
+      "Identity systems built to outlast the launch, backed by ten years across product, interface and brand. Mark, colour, type and motion are defined as rules and design tokens, so the brand stays consistent from signage to software. New products, channels and screens plug into the same system.",
+    practices: ["Identity systems with motion built in", "Design tokens shared by brand and product", "Guidelines that scale to new products and teams"],
     tools: [
-      { icon: "github", name: "GitHub" },
-      { icon: "xcode", name: "Xcode" },
-      { icon: "chatgpt", name: "ChatGPT" },
+      { icon: "affinity", name: "Affinity" },
+      { icon: "figma", name: "Figma family" },
+      { icon: "procreate", name: "Procreate" },
+      { icon: "autodesk-sketchbook", name: "Autodesk Sketchbook" },
       { icon: "claude", name: "Claude" },
+      { icon: "blender", name: "Blender" },
+      { icon: "notion", name: "Notion" },
     ],
     // KUDUSURE here is pending Max's confirmation (canvas 1797059210-e3f7).
     projects: ["KUDUSURE", "ALTA"],
@@ -270,10 +277,14 @@ export const disciplines: Discipline[] = [
       "Interaction design sets out how a product responds to the person using it. It covers states, gestures, feedback and motion timing, and makes each response clear enough to build and to test.",
     practices: ["Flows, states and edge cases", "Gestures, feedback and motion timing", "Component states and interaction rules"],
     tools: [
-      { icon: "figma", name: "Figma" },
+      { icon: "affinity", name: "Affinity" },
+      { icon: "figma", name: "Figma family" },
       { icon: "notion", name: "Notion" },
-      { icon: "obsidian", name: "Obsidian" },
       { icon: "github", name: "GitHub" },
+      { icon: "rive", name: "Rive" },
+      { icon: "blender", name: "Blender" },
+      { icon: "claude", name: "Claude" },
+      { icon: "chatgpt", name: "ChatGPT" },
     ],
     projects: ["Wetility", "Capitec Bank App", "Skye.ai"],
   },
@@ -286,9 +297,13 @@ export const disciplines: Discipline[] = [
     practices: ["Clickable and coded prototypes", "Hardware and electronics mock-ups", "Testing and iteration"],
     tools: [
       { icon: "figma", name: "Figma" },
+      { icon: "blender", name: "Blender" },
+      { icon: "shapr3d", name: "Shapr3D" },
+      { icon: "affinity", name: "Affinity" },
+      { icon: "claude", name: "Claude" },
       { icon: "xcode", name: "Xcode" },
-      { icon: "chatgpt", name: "ChatGPT" },
-      { icon: "freecad", name: "FreeCAD" },
+      { icon: "autocad", name: "AutoCAD" },
+      { icon: "cinema-4d", name: "Cinema 4D" },
     ],
     projects: ["Audi eTron"],
   },
@@ -300,10 +315,12 @@ export const disciplines: Discipline[] = [
       "Business design tests whether a product can pay for itself. It covers who the customer is, what they will pay for, what it costs to deliver and how the product grows.",
     practices: ["Business model and value proposition", "Pricing and unit costs", "Growth and channels"],
     tools: [
-      { icon: "notion", name: "Notion" },
-      { icon: "google-sheets", name: "Google Sheets" },
-      { icon: "google-slides", name: "Google Slides" },
       { icon: "figma", name: "Figma" },
+      { icon: "google-workspace", name: "Google Workspace" },
+      { icon: "notion", name: "Notion" },
+      { icon: "obsidian", name: "Obsidian" },
+      { icon: "anytype", name: "Anytype" },
+      { icon: "claude", name: "Claude" },
     ],
     projects: ["KUDUSURE"],
   },
@@ -316,10 +333,18 @@ export const disciplines: Discipline[] = [
       "3D product work shows a product as a physical object before it exists. It covers modelling the parts, fitting them together and rendering the result for review or launch.",
     practices: ["Part and assembly modelling", "Exploded and section views", "Renders and animation"],
     tools: [
+      { icon: "figma", name: "Figma" },
       { icon: "blender", name: "Blender" },
+      { icon: "shapr3d", name: "Shapr3D" },
+      { icon: "affinity", name: "Affinity" },
+      { icon: "claude", name: "Claude" },
+      { icon: "rive", name: "Rive" },
       { icon: "cinema-4d", name: "Cinema 4D" },
-      { icon: "freecad", name: "FreeCAD" },
-      { icon: "davinci-resolve", name: "DaVinci Resolve" },
+      { icon: "procreate", name: "Procreate" },
+      { icon: "autodesk-sketchbook", name: "Autodesk Sketchbook" },
+      { icon: "notion", name: "Notion" },
+      { icon: "xcode", name: "Xcode" },
+      { icon: "autocad", name: "AutoCAD" },
     ],
     projects: ["N1 AI controller", "ALTA", "Grandeur Gin", "AC Wines"],
   },
